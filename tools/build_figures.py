@@ -32,7 +32,7 @@ EN = {
     "Trợ lý: thả tệp vào, BidProof tự đi qua các bước trên và chỉ dừng khi cần người quyết định": "Assistant: drop in the files; BidProof runs these steps and stops only when a person must decide",
     "Sáu tính năng chính của BidProof": "Six key features of BidProof",
     "1. Tìm và chọn gói": "1. Find and choose", "2. Đọc và hỏi lại": "2. Read and clarify", "3. Lập và nộp hồ sơ": "3. Prepare and submit",
-    "Tìm gói": "Tender finder", "gói đang mời thầu, hợp nhất đứng trước": "open tenders, best match first", "Hồ sơ năng lực": "Company profile", "khai một lần, đánh giá mức phù hợp": "entered once, used to assess fit",
+    "Tìm gói": "Tender finder", "tự lấy mỗi ngày, hợp nhất đứng trước": "collected daily, best match first", "Hồ sơ năng lực": "Company profile", "khai một lần, đánh giá mức phù hợp": "entered once, used to assess fit",
     "Kế hoạch nhiều gói": "Multi-tender plan", "trùng nhân sự, thiết bị giữa các gói": "clashes in staff and equipment", "Lịch sử thị trường": "Market history", "mức giảm giá, nhà thầu từng gặp": "past discounts and bidders",
     "Lịch và mốc": "Calendar", "tính lùi từ ngày đóng thầu": "counted back from bid closing", "Đọc nhanh": "Quick read", "chỉ phần riêng của gói": "only what is specific to the tender",
     "Bảng đáp ứng": "Compliance matrix", "từng yêu cầu: đạt, thiếu, chưa làm": "each item: met, missing, to do", "Hỏi hồ sơ": "Ask the document", "gõ hoặc nói, trả lời kèm số trang": "type or speak, answers cite pages",
@@ -46,11 +46,11 @@ EN = {
     "Dữ liệu": "Data", "có sẵn, cập nhật được": "built in, updatable", "Gói đang mời thầu": "Open tenders", "16 văn bản luật": "16 legal texts", "8 luật kiểm": "8 check rules", "38 mẫu hồ sơ": "38 forms", "292 gói kết quả": "292 awards",
     "Năm lớp công nghệ của BidProof": "The five technology layers of BidProof",
     "Điểm nghi vấn": "Suspected issue", "kèm đoạn trích": "with its quote", "Tầng 1": "Stage 1", "Tầng 2": "Stage 2", "Tầng 3": "Stage 3", "Trích dẫn có thật?": "Is the quote real?", "Đủ căn cứ kết luận?": "Does it prove it?", "Mô hình đồng thuận?": "Do models agree?",
-    "đối chiếu đúng trang,": "matched to the exact page", "đúng dòng trong tài liệu": "and line of the file", "mô hình chỉ thấy đoạn trích": "model sees the quote only", "cần ít nhất hai phiếu": "at least two votes", "Không đạt: loại bỏ, không hiện cho người dùng": "Failed: dropped, never shown to the user",
+    "đối chiếu đúng trang,": "matched to the exact page", "đúng dòng trong tài liệu": "and line of the file", "mô hình chỉ thấy đoạn trích": "model sees the quote only", "cần ít nhất hai phiếu": "at least two votes", "Trích dẫn sai: loại bỏ. AI trái ý nhau: ghi Chưa chắc": "False quote: dropped. AI steps disagree: Uncertain",
     "Đã xác định": "Confirmed", "theo quy tắc": "by rule", "Đáng hỏi": "Worth asking", "bằng chứng đủ": "well supported", "Chưa chắc": "Uncertain", "cần đọc kỹ": "read carefully", "Cổng kiểm chứng ba tầng": "Three-stage verification gate",
     "Đọc đúng yêu cầu": "Requirements read correctly", "7 bộ hồ sơ thật, 845 trang": "7 real documents, 845 pages", "Phát hiện lỗi thật": "Real errors detected", "từ báo chí, tập giữ riêng": "from the press, held-out set", "Bản đầu": "First version", "Bản hiện tại": "Current version",
     "Kết quả trước và sau khi cải tiến": "Results before and after improvement",
-    "Việc chính": "Main work", "Kết quả cần có": "Expected output", "Hỏi 3 đến 5 nhà thầu; gắn nhãn 60 điều khoản": "Interview 3 to 5 bidders; label 60 clauses", "Bản ghi, bộ nhãn": "Notes, label set",
+    "Việc chính": "Main work", "Kết quả cần có": "Expected output", "Gắn nhãn 60 điều khoản từ hồ sơ thật": "Label 60 clauses from real documents", "Bộ câu kiểm mới": "New test set",
     "Nối dịch vụ VNPT AI thật, chạy trọn luồng": "Connect live VNPT AI, run the full flow", "Luồng chính chạy thật": "Main flow live", "Đo có và không có mô hình, chỉnh câu lệnh": "Measure with and without the model", "Bảng số so sánh": "Comparison table",
     "Dùng thử với người làm thầu, ghi thời gian": "Trial with bid staff, record time", "Giờ trước và sau": "Hours before, after", "Đưa lên máy chủ, tài liệu, nộp": "Deploy, document, submit", "Đường dẫn chạy được": "Working link",
     "Tối 30/12: quyết định cách dùng mô hình": "Evening of 30/12: decide how the model is used", "Kế hoạch làm MVP từ 27/12/2026 đến 02/01/2027": "MVP plan, 27/12/2026 to 02/01/2027",
@@ -134,8 +134,11 @@ def highlights():
     save("highlights.svg", 440, "Sáu tính năng chính của BidProof", body)
 
 
+MAIN = {"Tìm gói", "Hồ sơ năng lực", "Bảng đáp ứng", "Soát điều khoản", "Kiểm thư bảo lãnh"}
+
+
 def feature_map():
-    cols = [("1", "Tìm và chọn gói", [("Tìm gói", "gói đang mời thầu, hợp nhất đứng trước"), ("Hồ sơ năng lực", "khai một lần, đánh giá mức phù hợp"), ("Kế hoạch nhiều gói", "trùng nhân sự, thiết bị giữa các gói"), ("Lịch sử thị trường", "mức giảm giá, nhà thầu từng gặp"), ("Lịch và mốc", "tính lùi từ ngày đóng thầu")]),
+    cols = [("1", "Tìm và chọn gói", [("Tìm gói", "tự lấy mỗi ngày, hợp nhất đứng trước"), ("Hồ sơ năng lực", "khai một lần, đánh giá mức phù hợp"), ("Kế hoạch nhiều gói", "trùng nhân sự, thiết bị giữa các gói"), ("Lịch sử thị trường", "mức giảm giá, nhà thầu từng gặp"), ("Lịch và mốc", "tính lùi từ ngày đóng thầu")]),
             ("2", "Đọc và hỏi lại", [("Đọc nhanh", "chỉ phần riêng của gói"), ("Bảng đáp ứng", "từng yêu cầu: đạt, thiếu, chưa làm"), ("Hỏi hồ sơ", "gõ hoặc nói, trả lời kèm số trang"), ("Soát điều khoản", "tìm điều cần hỏi, soạn văn bản Word"), ("So bản sửa đổi", "câu nào, con số nào đã đổi")]),
             ("3", "Lập và nộp hồ sơ", [("Soạn giấy tờ", "thư bảo lãnh, giấy ủy quyền"), ("Kiểm thư bảo lãnh", "số tiền, hiệu lực, tên, cam kết"), ("Kiểm bảng giá Excel", "nhân, cộng, thiếu hạng mục"), ("Kiểm đơn, liên danh", "hiệu lực, tỷ lệ công việc"), ("Rà soát thiếu sót", "sai tên đơn vị, mục chưa điền")])]
     b = []
@@ -144,6 +147,8 @@ def feature_map():
         b += [f'<path d="M{x + .6} .6H{x + 307 - tip}L{x + 307} 22 {x + 307 - tip} 44H{x + .6}z" fill="{FILL}" stroke="{LINE}" stroke-width="1.2"/>', tx(x + 16, 29, f"{n}. {h}", "h"), rc(x + .6, 44, 307 - (0 if i == 2 else 13), 5 * 54 + 8, "#fff", LINE)]
         for k, (a, d) in enumerate(items):
             y = 52 + k * 54
+            if a in MAIN:           # luồng chính của MVP: nền xám và vạch đậm bên trái
+                b += [rc(x + 1.2, y - 1, 306 - (0 if i == 2 else 13) - .6, 53, PALE), rc(x + 1.2, y - 1, 5, 53, DARK)]
             b += [tx(x + 16, y + 21, a), tx(x + 16, y + 41, d, "s"), ln(x + 16, y + 52, x + 278, y + 52, RULE) if k < 4 else ""]
     b += [rc(1, 336, 938, 40, DARK), tx(470, 362, "Trợ lý: thả tệp vào, BidProof tự đi qua các bước trên và chỉ dừng khi cần người quyết định", "m w", 16)]
     save("feature-map.svg", 377, "Tính năng theo ba bước của một gói thầu", b)
@@ -187,7 +192,7 @@ def gate():
     for i, (a, q, d) in enumerate(steps):
         x = 180 + i * 206
         b += [ln(x - 26, 95, x - 4, 95, DARK, 2.2, True) if i == 0 else ln(x - 22, 95, x - 4, 95, DARK, 2.2, True), rc(x, 40, 182, 110, PALE, DARK, 1.6), tx(x + 12, 64, a, "s", 14.5), tx(x + 12, 92, q, "b", 14.6), *(tx(x + 12, 114 + k * 19, t, "s", 12.6) for k, t in enumerate(d))]
-    b += [ln(774, 95, 792, 95, DARK, 2.2, True), ln(271, 150, 271, 178, INK, 2), ln(477, 150, 477, 178, INK, 2), tx(374, 198, "Không đạt: loại bỏ, không hiện cho người dùng", "m", 15), ln(271, 178, 477, 178, INK, 2)]
+    b += [ln(774, 95, 792, 95, DARK, 2.2, True), ln(271, 150, 271, 178, INK, 2), ln(477, 150, 477, 178, INK, 2), tx(374, 198, "Trích dẫn sai: loại bỏ. AI trái ý nhau: ghi Chưa chắc", "m", 15), ln(271, 178, 477, 178, INK, 2)]
     for i, (t, d) in enumerate((("Đã xác định", "theo quy tắc"), ("Đáng hỏi", "bằng chứng đủ"), ("Chưa chắc", "cần đọc kỹ"))):
         b += [rc(796, 14 + i * 56, 143, 48, "#fff", DARK, 1.6), tx(808, 34 + i * 56, t, "", 15), tx(808, 53 + i * 56, d, "s", 13)]
     save("gate.svg", 206, "Cổng kiểm chứng ba tầng", b)
@@ -205,7 +210,7 @@ def results():
 def plan():
     days = ["27/12", "28/12", "29/12", "30/12", "31/12", "01/01", "02/01"]
     X, W = 330, 58
-    rows = [("Hỏi 3 đến 5 nhà thầu; gắn nhãn 60 điều khoản", 0, 3, "Bản ghi, bộ nhãn"), ("Nối dịch vụ VNPT AI thật, chạy trọn luồng", 2, 4, "Luồng chính chạy thật"), ("Đo có và không có mô hình, chỉnh câu lệnh", 3, 5, "Bảng số so sánh"),
+    rows = [("Gắn nhãn 60 điều khoản từ hồ sơ thật", 0, 3, "Bộ câu kiểm mới"), ("Nối dịch vụ VNPT AI thật, chạy trọn luồng", 2, 4, "Luồng chính chạy thật"), ("Đo có và không có mô hình, chỉnh câu lệnh", 3, 5, "Bảng số so sánh"),
             ("Dùng thử với người làm thầu, ghi thời gian", 4, 6, "Giờ trước và sau"), ("Đưa lên máy chủ, tài liệu, nộp", 5, 7, "Đường dẫn chạy được")]
     end = X + 7 * W
     b = [rc(0, 0, 940, 34, FILL), tx(12, 23, "Việc chính", "b"), tx(end + 16, 23, "Kết quả cần có", "b")] + [tx(X + k * W + W / 2, 22, d, "m", 14) for k, d in enumerate(days)]
