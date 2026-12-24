@@ -27,7 +27,7 @@ BROWSERS = [os.getenv("CHROME", ""), r"C:\Program Files\Google\Chrome\Applicatio
             r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe", "/usr/bin/google-chrome", "/usr/bin/chromium"]
 FONT, WIDE, GREY = "Times New Roman", 165, RGBColor(0x55, 0x55, 0x55)
 SHARE = {3: (26, 36, 38), 4: (24, 24, 26, 26), 2: (30, 70), 5: (21, 16, 16, 23, 24)}
-SIZE = {"feature-map": 150, "screen-find": 130}  # hai hình này thu nhỏ để nằm chung một trang
+SIZE = {"feature-map": 130, "screen-find": 108, "screen-bid-check": 124, "screen-review": 138}  # thu nhỏ để các hình của cùng một bước nằm chung trang
 NOTE = {"vi": "Tài liệu gồm hai phần cùng nội dung: tiếng Việt, sau đó là tiếng Anh (Part 2: English).", "en": "Part 2: English version, with the same content as the Vietnamese part."}
 
 
@@ -109,7 +109,7 @@ class Book:
         h.append(r._r)
         p._p.append(h)
 
-    def inline(self, p, tok, size=None, bold=False, lang="vi"):
+    def inline(self, p, tok, size=None, bold=False, lang="vi", plain=False):
         it, href, held = False, "", ""
         for t in tok.children or []:
             if t.type in ("em_open", "em_close"):
@@ -117,7 +117,10 @@ class Book:
             elif t.type == "link_open":
                 href, held = t.attrGet("href"), ""
             elif t.type == "link_close":
-                self.link(p, href, held, size)
+                if plain:  # danh mục tham khảo: tên để chữ thường, địa chỉ in ở cuối dòng
+                    p.add_run(held).font.size = size
+                else:
+                    self.link(p, href, held, size)
                 href = ""
             elif t.type in ("text", "softbreak", "code_inline"):
                 s = " " if t.type == "softbreak" else t.content
@@ -276,7 +279,7 @@ class Book:
                     p._p.append(el("w:bookmarkStart", id=self.mark, name=f"ref_{lang}_{n}"))
                     p.add_run(f"{n}.\t").font.size = Pt(9.5)
                     p._p.append(el("w:bookmarkEnd", id=self.mark))
-                    self.inline(p, t, Pt(9.5), lang=lang)
+                    self.inline(p, t, Pt(9.5), lang=lang, plain=True)
                     url = next(c.attrGet("href") for c in t.children if c.type == "link_open")
                     r = p.add_run(" " + url)
                     r.font.size, r.font.color.rgb = Pt(8), GREY

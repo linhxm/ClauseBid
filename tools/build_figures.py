@@ -18,14 +18,19 @@ EN = {
     "Tìm gói hợp với công ty": "Find tenders that fit", "Xếp gói đang mời thầu theo việc đã": "Ranks open tenders by past work,", "làm, địa phương và quy mô.": "location and contract size.",
     "Đường nội buôn": "Village road", "Trường 12 phòng": "12-room school", "Kênh thủy lợi": "Irrigation canal", "Mua xe ô tô": "Car purchase",
     "Đọc 34 trang thay vì 171": "Read 34 pages, not 171", "Ẩn nội dung theo mẫu ban hành, giữ": "Hides standard-form text and keeps", "phần chủ đầu tư viết riêng.": "what the buyer actually wrote.",
-    "Phát hiện lỗi khiến bị loại": "Catch disqualifying errors", "Đối chiếu số tiền bằng số và bằng": "Checks amounts in figures and in", "chữ, bảng giá và đơn dự thầu.": "words, price tables and bid forms.",
+    "Phát hiện lỗi khiến bị loại": "Catch disqualifying errors", "So từng chữ thư bảo lãnh với mẫu;": "Bid bonds matched word by word;", "kiểm số tiền, bảng giá, đơn dự thầu.": "amounts, prices, bid forms checked.",
     "2.500.000.000 đồng": "VND 2,500,000,000", "“hai tỷ, năm triệu đồng”": "“two billion, five million”",
     "Luật đúng ngày của từng gói": "The right law for each date", "Văn bản đổi thì luật kiểm liên quan": "When a law changes, affected rules", "tự khóa, chờ người rà lại.": "lock until a person reviews them.",
     "Luật 22/2023": "Law 22/2023", "Gói phát hành 14/12/2026": "Tender issued 14/12/2026",
     "Bằng chứng mở được ngay": "Evidence one click away", "Bấm vào là tới đúng dòng trên trang": "Opens the exact line on the source", "gốc. Trích không khớp thì bị loại.": "page. Unmatched quotes are dropped.",
     "Kết luận": "Finding", "đúng trang,": "right page,", "đúng dòng": "right line",
-    "Chọn nhóm gói nên tham dự": "Pick the best set of tenders", "Tìm gói trùng nhân sự, thiết bị,": "Spots clashing staff and machines,", "rồi chọn nhóm gói có giá trị lớn nhất.": "then picks the highest-value set.",
-    "Gói A": "Tender A", "Gói B": "Tender B", "cần 3 máy đào": "3 excavators needed", "công ty có 2": "company has 2", "Sáu tính năng chính của BidProof": "Six key features of BidProof",
+    "Trợ lý tự làm phần việc tay": "An agent does the legwork", "Tự đọc, kiểm, soạn văn bản; chỉ": "Reads, checks and drafts, and stops", "dừng lại khi cần người quyết định.": "only when a person must decide.",
+    "3 tệp thả vào": "3 files in", "8 bước, tự đọc lại bằng chứng": "8 steps, evidence re-read", "văn bản": "documents", "soạn sẵn": "drafted", "việc cần": "decisions", "người quyết": "for you",
+    "Giao việc": "Assign", "tệp hoặc một câu": "files or a request", "Lập kế hoạch": "Plan", "chọn việc, thứ tự": "tasks and order", "Thực hiện": "Act", "9 công cụ có sẵn": "9 built-in tools", "Tự kiểm": "Self-check", "đọc lại bằng chứng": "re-reads evidence", "Người quyết định": "Human decision", "duyệt, tải, nộp": "approve, export, file",
+    "Chưa đạt hoặc hồ sơ thay đổi: lập lại kế hoạch": "Failed check or changed file: plan again", "Vòng làm việc của Trợ lý": "The Assistant's working loop",
+    "Trợ lý": "Assistant", "tự làm, tự kiểm, biết dừng": "acts, checks, knows its limits", "Gọi công cụ": "Use tools", "Chuyển người": "Hand over",
+    "Trợ lý: thả tệp vào, BidProof tự đi qua các bước trên và chỉ dừng khi cần người quyết định": "Assistant: drop in the files; BidProof runs these steps and stops only when a person must decide",
+    "Sáu tính năng chính của BidProof": "Six key features of BidProof",
     "1. Tìm và chọn gói": "1. Find and choose", "2. Đọc và hỏi lại": "2. Read and clarify", "3. Lập và nộp hồ sơ": "3. Prepare and submit",
     "Tìm gói": "Tender finder", "gói đang mời thầu, hợp nhất đứng trước": "open tenders, best match first", "Hồ sơ năng lực": "Company profile", "khai một lần, đánh giá mức phù hợp": "entered once, used to assess fit",
     "Kế hoạch nhiều gói": "Multi-tender plan", "trùng nhân sự, thiết bị giữa các gói": "clashes in staff and equipment", "Lịch sử thị trường": "Market history", "mức giảm giá, nhà thầu từng gặp": "past discounts and bidders",
@@ -38,8 +43,8 @@ EN = {
     "Giao diện": "Interface", "web, xuất Word, Excel, lịch": "web, Word, Excel, calendar", "Tìm và chọn gói": "Find and choose", "Đọc và hỏi": "Read and ask", "Lập hồ sơ": "Prepare the bid", "Kiểm trước khi nộp": "Check before filing",
     "Kiểm chứng": "Verification", "phần riêng của BidProof": "built by BidProof", "Đối chiếu trích dẫn": "Quote matching", "Kiểm tra số liệu": "Figure checks", "Luật theo ngày": "Law by date", "Người dùng duyệt": "Human approval",
     "AI đọc hiểu": "AI reading", "VNPT AI, dự phòng tại máy": "VNPT AI, local fallback", "Mô hình ngôn ngữ": "Language model", "Embedding": "Embedding", "SmartReader": "SmartReader", "SmartVoice": "SmartVoice", "SmartBot": "SmartBot",
-    "Dữ liệu": "Data", "có sẵn, cập nhật được": "built in, updatable", "Gói đang mời thầu": "Open tenders", "14 văn bản luật": "14 legal texts", "8 luật kiểm": "8 check rules", "38 mẫu hồ sơ": "38 forms", "292 gói kết quả": "292 awards",
-    "Bốn lớp công nghệ của BidProof": "The four technology layers of BidProof",
+    "Dữ liệu": "Data", "có sẵn, cập nhật được": "built in, updatable", "Gói đang mời thầu": "Open tenders", "16 văn bản luật": "16 legal texts", "8 luật kiểm": "8 check rules", "38 mẫu hồ sơ": "38 forms", "292 gói kết quả": "292 awards",
+    "Năm lớp công nghệ của BidProof": "The five technology layers of BidProof",
     "Điểm nghi vấn": "Suspected issue", "kèm đoạn trích": "with its quote", "Tầng 1": "Stage 1", "Tầng 2": "Stage 2", "Tầng 3": "Stage 3", "Trích dẫn có thật?": "Is the quote real?", "Đủ căn cứ kết luận?": "Does it prove it?", "Mô hình đồng thuận?": "Do models agree?",
     "đối chiếu đúng trang,": "matched to the exact page", "đúng dòng trong tài liệu": "and line of the file", "mô hình chỉ thấy đoạn trích": "model sees the quote only", "cần ít nhất hai phiếu": "at least two votes", "Không đạt: loại bỏ, không hiện cho người dùng": "Failed: dropped, never shown to the user",
     "Đã xác định": "Confirmed", "theo quy tắc": "by rule", "Đáng hỏi": "Worth asking", "bằng chứng đủ": "well supported", "Chưa chắc": "Uncertain", "cần đọc kỹ": "read carefully", "Cổng kiểm chứng ba tầng": "Three-stage verification gate",
@@ -110,15 +115,18 @@ def highlights():
             out += [tx(x, y + 18 + i * 29, t, "s"), rc(x + 128, y + 5 + i * 29, 144, 16, "#fff", LINE), rc(x + 128, y + 5 + i * 29, n * 144 / 250, 16, DARK if i < 2 else "#8a8a8a" if i < 3 else RULE)]
         return out
 
-    def clash(x, y):
-        return [rc(x, y + 6, 190, 24, DARK), tx(x + 10, y + 24, "Gói A", "s w"), rc(x + 72, y + 40, 190, 24, "#8a8a8a"), tx(x + 82, y + 58, "Gói B", "s w"),
-                rc(x + 72, y + 2, 118, 66, "none", INK, 2.2), tx(x + 272, y + 90, "cần 3 máy đào", "s e"), tx(x + 272, y + 109, "công ty có 2", "s e")]
+    def agent(x, y):
+        out = [rc(x, y + 6, 272, 28, "#fff", LINE), tx(x + 136, y + 26, "3 tệp thả vào", "s m"), ln(x + 136, y + 35, x + 136, y + 47, DARK, 1.8, True),
+               rc(x, y + 49, 272, 28, DARK), tx(x + 136, y + 69, "8 bước, tự đọc lại bằng chứng", "s m w")]
+        for k, (n, t1, t2) in enumerate((("5", "văn bản", "soạn sẵn"), ("7", "việc cần", "người quyết"))):
+            out += [tx(x + 4 + k * 138, y + 108, n, "b", 27), tx(x + 28 + k * 138, y + 96, t1, "s", 14), tx(x + 28 + k * 138, y + 112, t2, "s", 14)]
+        return out
     tiles = [("Tìm gói hợp với công ty", ("Xếp gói đang mời thầu theo việc đã", "làm, địa phương và quy mô."), find),
              ("Đọc 34 trang thay vì 171", ("Ẩn nội dung theo mẫu ban hành, giữ", "phần chủ đầu tư viết riêng."), pages),
-             ("Phát hiện lỗi khiến bị loại", ("Đối chiếu số tiền bằng số và bằng", "chữ, bảng giá và đơn dự thầu."), mismatch),
+             ("Phát hiện lỗi khiến bị loại", ("So từng chữ thư bảo lãnh với mẫu;", "kiểm số tiền, bảng giá, đơn dự thầu."), mismatch),
+             ("Trợ lý tự làm phần việc tay", ("Tự đọc, kiểm, soạn văn bản; chỉ", "dừng lại khi cần người quyết định."), agent),
              ("Luật đúng ngày của từng gói", ("Văn bản đổi thì luật kiểm liên quan", "tự khóa, chờ người rà lại."), laws),
-             ("Bằng chứng mở được ngay", ("Bấm vào là tới đúng dòng trên trang", "gốc. Trích không khớp thì bị loại."), proof),
-             ("Chọn nhóm gói nên tham dự", ("Tìm gói trùng nhân sự, thiết bị,", "rồi chọn nhóm gói có giá trị lớn nhất."), clash)]
+             ("Bằng chứng mở được ngay", ("Bấm vào là tới đúng dòng trên trang", "gốc. Trích không khớp thì bị loại."), proof)]
     body = []
     for i, (h, t, pic) in enumerate(tiles):
         x, y = (i % 3) * 318, (i // 3) * 226
@@ -137,18 +145,20 @@ def feature_map():
         for k, (a, d) in enumerate(items):
             y = 52 + k * 54
             b += [tx(x + 16, y + 21, a), tx(x + 16, y + 41, d, "s"), ln(x + 16, y + 52, x + 278, y + 52, RULE) if k < 4 else ""]
-    save("feature-map.svg", 324, "Tính năng theo ba bước của một gói thầu", b)
+    b += [rc(1, 336, 938, 40, DARK), tx(470, 362, "Trợ lý: thả tệp vào, BidProof tự đi qua các bước trên và chỉ dừng khi cần người quyết định", "m w", 16)]
+    save("feature-map.svg", 377, "Tính năng theo ba bước của một gói thầu", b)
 
 
 def architecture():
     rows = [("Giao diện", "web, xuất Word, Excel, lịch", PALE, ["Tìm và chọn gói", "Đọc và hỏi", "Lập hồ sơ", "Kiểm trước khi nộp"]),
+            ("Trợ lý", "tự làm, tự kiểm, biết dừng", PALE, ["Lập kế hoạch", "Gọi công cụ", "Tự kiểm", "Chuyển người"]),
             ("Kiểm chứng", "phần riêng của BidProof", FILL, ["Đối chiếu trích dẫn", "Kiểm tra số liệu", "Luật theo ngày", "Người dùng duyệt"]),
             ("AI đọc hiểu", "VNPT AI, dự phòng tại máy", PALE, ["Mô hình ngôn ngữ", "Embedding", "SmartReader", "SmartVoice", "SmartBot"]),
-            ("Dữ liệu", "có sẵn, cập nhật được", PALE, ["Gói đang mời thầu", "14 văn bản luật", "8 luật kiểm", "38 mẫu hồ sơ", "292 gói kết quả"])]
+            ("Dữ liệu", "có sẵn, cập nhật được", PALE, ["Gói đang mời thầu", "16 văn bản luật", "8 luật kiểm", "38 mẫu hồ sơ", "292 gói kết quả"])]
     b = []
     for i, (h, sub, fill, cells) in enumerate(rows):
         y = i * 78
-        b += [rc(1.5, y + 1, 937, 62, "#fff", INK if i == 1 else LINE, 2.8 if i == 1 else 1.2), ln(237, y + 1, 237, y + 63),
+        b += [rc(1.5, y + 1, 937, 62, "#fff", INK if i == 2 else LINE, 2.8 if i == 2 else 1.2), ln(237, y + 1, 237, y + 63),
               tx(16, y + 28, h, "h"), tx(16, y + 50, sub, "s", 14.5)]
         w = (938 - 236 - 10 * (len(cells) + 1)) / len(cells)
         for k, c in enumerate(cells):
@@ -156,7 +166,19 @@ def architecture():
             b += [rc(x, y + 12, w, 40, fill, LINE), tx(x + w / 2, y + 38, c, "m", 15 if len(cells) < 5 else 13.6)]
         if i:
             b.append(ln(588, y - 1, 588, y - 13, DARK, 2.2, True))
-    save("architecture.svg", 298, "Bốn lớp công nghệ của BidProof", b)
+    save("architecture.svg", 376, "Năm lớp công nghệ của BidProof", b)
+
+
+def loop():
+    steps = [("Giao việc", "tệp hoặc một câu"), ("Lập kế hoạch", "chọn việc, thứ tự"), ("Thực hiện", "9 công cụ có sẵn"), ("Tự kiểm", "đọc lại bằng chứng"), ("Người quyết định", "duyệt, tải, nộp")]
+    b = []
+    for i, (h, d) in enumerate(steps):
+        x, mid = i * 193, 0 < i < 4
+        b += [rc(x + 1.5, 2, 164, 66, PALE if mid else "#fff", DARK if mid else LINE, 1.8 if mid else 1.2), tx(x + 83, 31, h, "m b"), tx(x + 83, 53, d, "m s", 14)]
+        if i:
+            b.append(ln(x - 26, 35, x - 2, 35, DARK, 2.2, True))
+    b += [f'<path d="M662 69V98H276V72" fill="none" stroke="{DARK}" stroke-width="2.2" marker-end="url(#a)"/>', tx(469, 119, "Chưa đạt hoặc hồ sơ thay đổi: lập lại kế hoạch", "m", 15)]
+    save("agent-loop.svg", 126, "Vòng làm việc của Trợ lý", b)
 
 
 def gate():
@@ -197,7 +219,7 @@ def plan():
 
 
 for LANG in ("vi", "en"):
-    for f in (highlights, feature_map, architecture, gate, results, plan):
+    for f in (highlights, feature_map, architecture, loop, gate, results, plan):
         f()
 if (left := set(EN) - USED):
     print("Bản dịch không dùng tới:", left)
