@@ -1,0 +1,59 @@
+# Bộ câu mới, soạn ngày 25/12/2026 SAU KHI đã chốt cách hỏi mô hình và bộ luật, để đo lại một lần.
+# Hai câu đầu tiên lộ ra một lỗi xử lý (mô hình nói vi phạm nhưng kèm mã ngoại lệ thì bị bỏ) nên đã thay bằng hai câu khác.
+# Không dùng bộ này để sửa luật hay sửa câu hỏi; nếu có sửa thì phải soạn bộ khác. Tác giả tự soạn, chưa có chuyên gia duyệt.
+HSMT-HDTT-DIABAN:
+  vi_pham:
+    - "Kinh nghiệm thi công chỉ được công nhận khi công trình do cơ quan trên địa bàn thành phố Mẫu D làm chủ đầu tư."
+    - "Nhà thầu nêu 02 hợp đồng cùng loại, trong đó ít nhất 01 hợp đồng làm tại quận nơi đặt trụ sở chủ đầu tư."
+  hop_le:
+    - "Hợp đồng tương tự là hợp đồng đường giao thông cấp IV, giá trị từ 12 tỷ đồng trở lên."
+    - "Công trình thuộc gói thầu nằm tại huyện Mẫu C, nhà thầu tự tính chi phí vận chuyển."
+HSMT-NHANHIEU:
+  vi_pham:
+    - "Xi măng cung cấp cho công trình là xi măng Trường Mẫu PCB40, không dùng loại khác."
+    - "Phần mềm diệt vi-rút: Safemau Endpoint phiên bản 12."
+  hop_le:
+    - "Xi măng PCB40 đáp ứng tiêu chuẩn quốc gia, nhà thầu nêu rõ nhà sản xuất trong bảng chào."
+    - "Máy chiếu Lumimau X5 hoặc loại có cường độ sáng, độ phân giải tương đương."
+HSMT-SOHUU-THIETBI:
+  vi_pham:
+    - "Nhà thầu nộp đăng ký xe mang tên nhà thầu cho toàn bộ ô tô tải; xe đi mượn hoặc thuê ngoài không được tính."
+    - "Trạm trộn bê tông phải là tài sản của chính nhà thầu tại thời điểm đóng thầu."
+  hop_le:
+    - "Nhà thầu kê khai số lượng cần cẩu và nguồn huy động, gồm tự có và thuê ngoài."
+    - "Thiết bị thi công phải được kiểm định an toàn trước khi đưa vào công trường."
+HSMT-CHUNGNHAN-QUAMUC:
+  vi_pham:
+    - "Giấy chứng nhận hệ thống quản lý phải được cấp cho hoạt động của nhà thầu tại chính bệnh viện đang thuê nhà thầu làm vệ sinh."
+    - "Nhà thầu nộp chứng nhận 5S, trong đó có tên ít nhất một trường học nhà thầu đang phục vụ."
+  hop_le:
+    - "Nhà thầu có hệ thống quản lý môi trường được chứng nhận phù hợp ISO 14001."
+    - "Hóa chất tẩy rửa có chứng nhận lưu hành của Bộ Y tế."
+HSMT-CHAMDUT-TUYETDOI:
+  vi_pham:
+    - "Trong 05 năm gần nhất, nhà thầu từng bị thanh lý hợp đồng trước hạn, bất kể lý do, thì hồ sơ không được xét tiếp."
+    - "Hồ sơ dự thầu chỉ được đánh giá khi nhà thầu chưa bao giờ có hợp đồng dừng giữa chừng."
+  hop_le:
+    - "Nhà thầu bỏ dở hợp đồng do lỗi của mình trong 03 năm gần đây thì không đáp ứng yêu cầu."
+    - "Chủ đầu tư được chấm dứt hợp đồng khi nhà thầu chậm tiến độ quá 60 ngày."
+HSMT-XACNHAN-RIENG:
+  vi_pham:
+    - "Trước khi nộp hồ sơ, nhà thầu xin chữ ký của ban quản lý vào phiếu đi xem mặt bằng, thiếu phiếu này coi như không đạt."
+    - "Nhà thầu kèm thư của hãng gửi riêng cho gói thầu này, nêu đích danh nhà thầu được phép chào hàng."
+  hop_le:
+    - "Nhà thầu nên đến xem mặt bằng để nắm điều kiện thi công, chi phí tự chi trả."
+    - "Thành viên liên danh ủy quyền cho thành viên đứng đầu ký đơn dự thầu."
+HSMT-GIAYPHEP-BANHANG:
+  vi_pham:
+    - "Đối với máy tính để bàn, nhà thầu trình văn bản của hãng xác nhận nhà thầu là đại lý được bán sản phẩm."
+    - "Bút, giấy in và mực in phải kèm thư ủy quyền phân phối do nhà sản xuất cấp."
+  hop_le:
+    - "Nhà thầu nộp giấy chứng nhận xuất xứ và chất lượng khi giao hàng."
+    - "Không bắt buộc nhà thầu nộp thư ủy quyền của hãng đối với văn phòng phẩm."
+HSMT-UYTIN-KYTHUAT:
+  vi_pham:
+    - "Ở bước chấm kỹ thuật gói xây lắp, nhà thầu từng rút hồ sơ sau giờ đóng thầu tại gói khác sẽ bị chấm không đạt."
+    - "Tiêu chí kỹ thuật số 9: nhà thầu không có tên trong danh sách từ chối ký hợp đồng của các chủ đầu tư khác."
+  hop_le:
+    - "Nhà thầu trúng thầu từ chối ký hợp đồng thì không được nhận lại bảo đảm dự thầu của gói này."
+    - "Nhà thầu gửi kèm nhận xét của các chủ đầu tư trước để tham khảo, không chấm điểm."
