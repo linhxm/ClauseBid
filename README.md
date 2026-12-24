@@ -5,7 +5,7 @@ Trợ lý kiểm chứng hồ sơ thầu cho nhà thầu (Track 1) và harness c
 - **BidProof** giúp nhà thầu tìm gói hợp với công ty, tìm điều khoản cần hỏi trong hồ sơ mời thầu, soạn và kiểm giấy tờ trước khi nộp. **Trợ lý** nối các bước đó lại, tự kiểm kết quả của mình và chỉ dừng khi cần người quyết định.
 - **Harness** chỉ cho agent báo xong khi cổng kiểm lại từng điều kiện của đề và đều đạt.
 
-Bản đề xuất song ngữ để nộp: [Word](docs/BidProof-Proposal.docx), bản [PDF](docs/BidProof-Proposal.pdf) để xem. Nguồn là [tiếng Việt](docs/BidProof-Proposal.md) và [tiếng Anh](docs/BidProof-Proposal-EN.md). Câu hỏi phỏng vấn nhà thầu: [Interview-Guide](docs/Interview-Guide.md).
+Bản đề xuất song ngữ để nộp: [Word](docs/BidProof-Proposal.docx), bản [PDF](docs/BidProof-Proposal.pdf) để xem. Nguồn là [tiếng Việt](docs/BidProof-Proposal.md) và [tiếng Anh](docs/BidProof-Proposal-EN.md).
 
 ## Cài và chạy
 
@@ -33,7 +33,7 @@ So nghĩa bằng AI khi chưa có khóa VNPT (không bắt buộc, tải khoản
 
 ## Thử nhanh
 
-1. **Tìm gói**: 64 gói thật do Báo Đấu thầu đăng, xếp theo hồ sơ năng lực và nêu lý do. Bấm **Tải hồ sơ** để thêm gói với thông tin điền sẵn.
+1. **Tìm gói**: gói thật do Báo Đấu thầu đăng, tự lấy tin mới mỗi ngày, xếp theo hồ sơ năng lực và nêu lý do. Bấm **Tải hồ sơ** để thêm gói với thông tin điền sẵn.
 2. Thử Trợ lý: ở **Gói thầu**, thả cùng lúc ba tệp `data/samples/01-road-a.pdf`, `data/bids/guarantee-missing-words.pdf`, `data/bids/price-table-errors.xlsx`. Mở gói vừa tạo, khối **Trợ lý** ở thẻ **Tổng quan** nêu việc cần quyết và các tệp đã soạn. Có thể gõ thêm một việc, ví dụ “soạn thư gửi ngân hàng”.
    Hoặc bấm **Nạp 5 gói mẫu**, rồi mở gói “đường giao thông xã Mẫu A”.
 3. Thẻ **Soát HSMT**: danh sách phát hiện cạnh trang gốc. Bấm **Đưa vào đề nghị làm rõ** ở hai mục, rồi tải bản Word ở thẻ **Đề nghị làm rõ**.
@@ -90,7 +90,17 @@ Mặc định không có đăng nhập và chỉ máy đang chạy mở được
 - **Văn bản:** tải toàn văn, công cụ điền sẵn số hiệu, ngày hiệu lực và các điều bị sửa; bạn xem lại rồi lưu. Luật kiểm dựa vào điều bị sửa tự khóa vào ngày văn bản có hiệu lực.
 - **Luật kiểm:** soạn bằng cụm từ, không cần viết mã. Bản nháp phải qua ví dụ tự kiểm, trích dẫn khớp với toàn văn (nếu đã nạp) và được duyệt mới chạy.
 - Phần người dùng thêm nằm trong `var/`; bộ gốc ở `rules/` và `data/` không bị ghi đè.
-- Công cụ không tự biết có văn bản mới.
+- **Văn bản mới:** mỗi ngày công cụ đọc danh sách trên Cổng văn bản Chính phủ và Công báo, văn bản về đấu thầu chưa có trong bảng thì hiện ở mục **Văn bản mới cần xem**. Bấm **Đọc và điền sẵn** để tải toàn văn; chỉ thành căn cứ soát sau khi bạn lưu.
+
+## Tự cập nhật
+
+| Nguồn | Lấy gì | Ghi chú |
+| --- | --- | --- |
+| baodauthau.vn | Gói đang mời thầu | Giữ dữ kiện và liên kết, không giữ bài. Bài không ghi giá hoặc ngày thì để trống |
+| vanban.chinhphu.vn | Luật, nghị định, thông tư mới | Đăng trong ngày; tệp thường là bản ký số, có khi chỉ là ảnh |
+| congbao.chinhphu.vn | Cùng loại văn bản | Đăng chậm hơn, có tệp Word và ngày hiệu lực |
+
+Cả ba trang cho phép đọc tự động theo `robots.txt` (kiểm ngày 25/12/2026). Mỗi lượt khoảng nửa phút, có nghỉ giữa hai lần gọi, không gửi dữ liệu của công ty đi. Tắt bằng ô **Tự cập nhật mỗi ngày** hoặc đặt `BIDPROOF_OFFLINE=1`. Mã ở `bidproof/tender/feed.py`, dữ liệu lấy về nằm trong `var/tu-dong/`.
 
 Giao diện viết bằng HTML, CSS và JavaScript thuần, không cần bước build và không tải gì từ Internet. Chữ dùng phông IBM Plex Sans đóng kèm (giấy phép OFL, `static/fonts/LICENSE.txt`), chỉ bốn cỡ 22, 16, 14, 12 px khai báo ở đầu `static/app.css`. Track 2 chạy qua dòng lệnh, không có giao diện.
 
@@ -127,15 +137,16 @@ python -m bidproof.harness --task task.txt --workdir /app --out /app/output --lo
 ## Kiểm tra và dựng tài liệu
 
 ```powershell
-.venv\Scripts\python tests\run_all.py       # 349 test
+.venv\Scripts\python tests\run_all.py       # 375 bài kiểm
 .venv\Scripts\python bench\eval_real.py     # hồ sơ thật và lỗi thật do báo chỉ ra
 .venv\Scripts\python bench\eval_letter.py   # thư bảo lãnh bị bỏ từng chữ
 .venv\Scripts\python bench\eval_ai.py       # tìm gói, và vì sao quy tắc cần thêm mô hình ngôn ngữ
+.venv\Scripts\python bench\eval_llm.py       # soát điều khoản có và không có mô hình, cần llama-server chạy tại máy, xem đầu tệp
 .venv\Scripts\python bench\eval_rules.py    # precision và recall trên bộ câu tự soạn
 .venv\Scripts\python bench\run_samples.py   # kết quả trên toàn bộ dữ liệu mẫu
 ```
 
-Kết quả đo ngoại tuyến, chưa có mô hình:
+Kết quả đo ngoại tuyến. Qwen3.5 4B chỉ thay thế tạm cho mô hình của VNPT; các dòng không ghi mô hình là chạy không có mô hình:
 
 | Phép đo | Kết quả |
 | --- | --- |
@@ -143,11 +154,18 @@ Kết quả đo ngoại tuyến, chưa có mô hình:
 | Cùng bộ đó: trích đúng; báo nhầm vi phạm | 70/70; 0 |
 | Lỗi thật báo nêu, tập giữ riêng: giấy phép bán hàng, uy tín, hợp đồng tương tự, nguồn lực | 21/21, 17/17, 25/35, 1/1 |
 | Hỏi hồ sơ: trả lời đúng; từ chối đúng khi hồ sơ không có | 22/22; 28/28 |
-| Tìm gói, 100 lần thử, gói đúng nằm trong 10 trên 60 gói: ghép tất cả, chỉ so từ, chỉ so nghĩa, ngẫu nhiên | 66, 41, 39, 17 |
-| 116 thư bảo lãnh bị bỏ một chữ “hoặc, không, từ, chối, phải”: báo lỗi; chuyển người xem; lọt | 112; 4; 0 |
-| 1.042 thư bị bỏ một chữ bất kỳ: báo lỗi; chuyển người xem; không báo (chữ phụ, tên riêng) | 786; 162; 94 |
-| 48 thư viết khác cách nhưng đủ ý: báo nhầm | 0 |
-| Bộ câu tự soạn: cảnh báo đúng; phát hiện vi phạm | 17/17; 17/32 |
+| Tìm gói, 100 lần thử, gói đúng nằm trong 10 trên 60 gói: ghép tất cả, chỉ địa phương và quy mô, chỉ so từ, chỉ so nghĩa, ngẫu nhiên | 66, 66, 41, 39, 17 |
+| 272 thư bảo lãnh bị bỏ một chữ “hoặc, không, từ, chối, phải”: báo lỗi; chuyển người xem; lọt | 264; 8; 0 |
+| 2.284 thư bị bỏ một chữ bất kỳ trong phần cam kết: báo lỗi; chuyển người xem; ghi chú chữ phụ; không báo | 1.740; 376; 156; 12 |
+| Tên bên mời thầu, tên gói, tên nhà thầu của 16 gói thật: bỏ một chữ; sai dấu một chữ | báo lỗi 1.364/1.364; 1.055/1.055 |
+| 112 thư viết khác cách nhưng đủ ý, hoặc ghi đúng tên: báo nhầm | 0 |
+| Tìm văn bản mới: giấu 5 văn bản đã biết rồi cho tự tìm trong 266 văn bản | thấy 4, đề xuất thừa 0; 1 văn bản cũ hơn khoảng danh sách hiển thị |
+| Bộ câu tự soạn, chỉ quy tắc: cảnh báo đúng; phát hiện vi phạm | 17/17; 17/32 |
+| 32 câu mới (`bench/labels-fresh.yaml`), chỉ quy tắc: phát hiện; nhắc thừa | 0/16; 0/16 |
+| 32 câu mới, thêm Qwen3.5 4B chạy tại máy, tính cả mức “Chưa chắc”: phát hiện; nhắc thừa | 15/16; 4/16 |
+| 32 câu mới, chỉ tính cảnh báo đã qua cổng kiểm chứng: phát hiện; nhắc thừa | 3/16; 0/16 |
+| 7 câu hồ sơ thật báo nêu: chỉ quy tắc; thêm mô hình | 4/7; 7/7 |
+| 62 điều khoản từ 7 hồ sơ thật, không có vi phạm đã biết, thêm mô hình: nhắc thừa | 10/62 |
 | Dự báo đối thủ, kiểm ngược 192 gói: nhà thầu trúng nằm trong 8 tên | 30/192, tính riêng nhà thầu từng xuất hiện: 30/57 |
 | Khoảng giảm giá 80% chứa đúng kết quả | 135/177 |
 
@@ -171,7 +189,7 @@ Dựng lại bản đề xuất (cần Chrome hoặc Edge; có Microsoft Word th
 | API VNPT | **Chưa gọi thật dịch vụ nào.** Viết theo tài liệu công bố, thử bằng máy chủ giả. Sửa ở `bidproof/core/vnpt.py` |
 | Giọng nói, chữ viết tay | Chưa thử với bản ghi âm và ảnh chữ viết tay thật |
 | Docker | `Dockerfile` và `Dockerfile.harness` **chưa build thử** |
-| Gói đang mời thầu | 64 gói Báo Đấu thầu đăng từ 15 đến 24/12/2026, nhiều gói báo không ghi giá và ngày đóng. Không lấy tự động từ Hệ thống mạng đấu thầu quốc gia vì ô tìm kiếm có captcha |
+| Gói đang mời thầu | 64 gói có sẵn, thêm gói tự lấy từ Báo Đấu thầu; nhiều gói báo không ghi giá và ngày đóng. Trang đổi cấu trúc thì phải sửa bộ đọc. Không lấy tự động từ Hệ thống mạng đấu thầu quốc gia vì ô tìm kiếm có captcha |
 | Bộ luật có sẵn | 8 luật kiểm, 16 văn bản theo dõi. Chưa có chuyên gia duyệt |
 | Kết quả thầu có sẵn | 292 gói từ bài công khai của Báo Đấu thầu, chủ yếu xây lắp. Đây là gói báo chọn đăng, không phải toàn thị trường |
 | Dự báo đối thủ | Đếm từ gói đã có kết quả, không phải xác suất trúng thầu |
