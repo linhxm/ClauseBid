@@ -169,3 +169,11 @@ def test_api_rejects_junk(c):
 def test_sample_profile_matches_generator():
     p = json.loads((ROOT / "data/profiles/sample-company.json").read_text(encoding="utf-8"))
     assert all(h["dia_phuong"] in market.PLACES for h in p["hop_dong"])
+
+
+def test_unknown_field_is_not_called_a_match():
+    """Gói chưa rõ lĩnh vực đứng một mình trong nhóm của nó: không được so với chính nó rồi báo hợp."""
+    g = ranked(n(1, "Nâng cấp đường giao thông liên xã Ea Kar", "Đắk Lắk"), n(2, "Phần còn lại của kế hoạch năm", kind="", price=200_000_000))["2"]
+    assert g["muc"] not in ("NEN_XEM", "DANG_XEM") and "lĩnh vực" in g["chua_ro"]
+    assert find.kind_of("Thẩm định giá hàng tồn kho") == "tu_van" and find.kind_of("Gói thầu Thuốc generic") == "hang_hoa"
+    assert find.kind_of("Sửa chữa trường học thuộc dự án A") == "xay_lap"

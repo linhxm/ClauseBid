@@ -58,7 +58,9 @@ def _core(s: str) -> str:
 def kind_of(text: str) -> str:
     """Đoán lĩnh vực từ tên gói. Không đủ dấu hiệu thì để trống."""
     s = market.plain(nfc(text))
-    if re.search(r"tu van|giam sat|khao sat|tham tra|lap (?:ho so|quy hoach|de an)", s):
+    if re.search(r"thuoc (?:generic|biet duoc|duoc lieu|co truyen)|sinh pham|vac ?xin", s):
+        return "hang_hoa"
+    if re.search(r"tu van|giam sat|khao sat|tham tra|tham dinh|kiem toan|lap (?:ho so|quy hoach|de an)", s):
         return "tu_van"
     if re.search(r"xay lap|thi cong|xay dung(?! nong thon moi)|sua chua|cai tao|nang cap (?:duong|cau|kenh|truong)|kenh va cong trinh", s):
         return "xay_lap"
@@ -191,9 +193,9 @@ def rank(rows: list[Notice], prof: dict, awards: list[market.Award], today: dt.d
     out = []
     for i, (x, left) in enumerate(live):
         same = x.kind in kinds if x.kind and kinds else None
-        big = max((h["gia_tri"] for h in done if h.get("gia_tri") and (not x.kind or h.get("loai") == x.kind)), default=None)
+        big = max((h["gia_tri"] for h in done if h.get("gia_tri") and x.kind and h.get("loai") == x.kind), default=None)          # chưa rõ lĩnh vực thì không so quy mô
         why, met, ask, hard = [], 0, [], False
-        if s and same is not False and s["viec"][i] >= bar[x.kind]:
+        if s and same is not False and s["viec"][i] >= (bar[x.kind] if x.kind else max(bar.values())):
             met += 1
             why.append({"ok": True, "chu": f"Giống việc “{past[s['gan'][i]].name}”"})
         elif same is False:
@@ -210,6 +212,8 @@ def rank(rows: list[Notice], prof: dict, awards: list[market.Award], today: dt.d
             why.append({"ok": r >= .5, "chu": f"Hợp đồng lớn nhất đã xong bằng {r:.0%} giá gói" if r < 1 else "Đã làm xong hợp đồng lớn hơn gói này"})
         elif not x.price:
             ask.append("giá gói")
+        if not x.kind:
+            ask.append("lĩnh vực")
         if left is None:
             ask.append("ngày đóng thầu")
         near = [a for a in awards if x.buyer and a.n and market.key(a.buyer) == market.key(x.buyer)]
