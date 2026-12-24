@@ -384,6 +384,24 @@ class Service:
                 r["hsdt"] = got
                 return self.save(r)
 
+    def add_bid(self, rid: str, paths: list[str], company: str = "") -> dict:
+        """Thêm tệp hồ sơ dự thầu. Thư mới thay thư cũ cùng loại, loại khác giữ nguyên."""
+        kind = lambda x: bid.kind_of(ingest.load(x))        # noqa: E731
+        fresh = {kind(x) for x in paths} - {"khac"}
+        old = [d["path"] for d in (self.get(rid)["hsdt"] or {}).get("tai_lieu", []) if d["loai"] not in fresh and Path(d["path"]).is_file()]
+        return self.check_bid(rid, [*old, *paths], company)
+
+    @staticmethod
+    def sort_files(paths: list[str]) -> tuple[list[str], list[str]]:
+        """Người dùng thả mọi tệp vào một chỗ: tách hồ sơ mời thầu và hồ sơ dự thầu theo nội dung trang đầu."""
+        mine = []
+        for x in paths:
+            d = ingest.load(x)
+            head = " ".join(d.pages[0].text[:700].lower().split()) if d.pages else ""
+            if "hồ sơ mời thầu" not in nfc(head)[:200] and bid.kind_of(d) != "khac":
+                mine.append(x)
+        return [x for x in paths if x not in mine], mine
+
     # ---- bước 3: quy định đổi ----
     def law_change(self, van_ban: str, dieu: list[str], ly_do: str) -> dict:
         """Khóa mọi luật dựa vào điều bị sửa; đánh dấu biên bản đã dùng các luật đó."""

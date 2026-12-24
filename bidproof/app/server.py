@@ -302,9 +302,15 @@ async def create(request: Request, files: list[UploadFile], goi: str = Form("", 
     n = next((x for x in svc.notices() if x.id == goi), None) if goi else None
     if goi and not n:
         raise HTTPException(404, "Không còn gói này trong danh sách")
-    paths = sorted([str(await keep(f)) for f in files], key=lambda x: not x.lower().endswith((".pdf", ".docx")))
+    paths = [str(await keep(f)) for f in files]
     try:
-        r = await guarded(svc.review, paths[0], profile(), None, told(n) if n else None, paths[1:])
+        main, mine = await guarded(svc.sort_files, paths)
+        if not main:
+            raise HTTPException(422, "Các tệp này là hồ sơ dự thầu. Hãy thả kèm hồ sơ mời thầu, hoặc mở gói thầu đã có rồi thêm ở thẻ Hồ sơ dự thầu")
+        main.sort(key=lambda x: not x.lower().endswith((".pdf", ".docx")))
+        r = await guarded(svc.review, main[0], profile(), None, told(n) if n else None, main[1:])
+        if mine:
+            r = await guarded(svc.check_bid, r["id"], mine, profile()["ten"])
     except HTTPException:
         drop_files(paths)
         raise
@@ -328,7 +334,10 @@ async def add_files(rid: str, files: list[UploadFile]):
     r = fetch(rid)
     paths = [str(await keep(f)) for f in files]
     try:
-        return await guarded(svc.review, r["path"], profile(), rid, None, [x["path"] for x in r["tep_kem"]] + paths)
+        main, mine = await guarded(svc.sort_files, paths)
+        if main:
+            r = await guarded(svc.review, r["path"], profile(), rid, None, [x["path"] for x in r["tep_kem"]] + main)
+        return await guarded(svc.add_bid, rid, mine, profile()["ten"]) if mine else r
     except HTTPException:
         drop_files(paths)
         raise
