@@ -1,0 +1,22 @@
+id: HSMT-XACNHAN-RIENG
+version: 2
+ten: Đòi giấy ủy quyền hoặc xác nhận riêng của hãng, của chủ đầu tư
+can_cu: {van_ban_id: 214/2025/NĐ-CP, dieu: "26", khoan: "2", trich: "không được nêu điều kiện dẫn đến làm hạn chế sự tham gia của nhà thầu"}
+hieu_luc: {tu: 2025-08-04, den: null}
+pham_vi: [hang_hoa, xay_lap, phi_tu_van]
+high_impact: false
+loc: "(?:ủy quyền|uỷ quyền|xác nhận)"
+ngoai_le:
+  - {id: NL1, mo_ta: "Chấp nhận giấy tờ có giá trị tương đương", mau: "(?:hoặc (?:giấy tờ|tài liệu)[^.;]{0,40}tương đương)"}
+  - {id: NL2, mo_ta: "Ủy quyền ký hồ sơ trong nội bộ nhà thầu", mau: "(?:ủy|uỷ) quyền (?:ký|cho người ký|của người đại diện)"}
+  - {id: NL3, mo_ta: "HSMT nói rõ thiếu giấy xác nhận không bị loại", mau: "không phải là lý do[^.;]{0,40}loại"}
+dieu_kien: "Nhà thầu bắt buộc phải có giấy xác nhận đã khảo sát hiện trường của chủ đầu tư, hoặc giấy ủy quyền riêng của hãng cho đúng gói thầu này"
+evidence_required:
+  - {mo_ta: "đoạn đòi giấy xác nhận khảo sát hoặc ủy quyền của hãng cho gói thầu", mau: "(?:xác nhận[^.;]{0,40}(?:khảo sát|hiện trường)|(?:ủy|uỷ) quyền[^.;]{0,40}(?:hãng|nhà sản xuất)[^.;]{0,60}(?:gói thầu|dự án))"}
+goi_y: "Bỏ yêu cầu này hoặc chấp nhận tài liệu có giá trị tương đương, ví dụ cam kết của nhà thầu."
+cau_hoi: "Nhà thầu có thể thay giấy xác nhận này bằng cam kết của nhà thầu hoặc tài liệu có giá trị tương đương không?"
+vi_du_phai_bat:
+  - "Hồ sơ phải có giấy xác nhận của chủ đầu tư về việc nhà thầu đã khảo sát hiện trường."
+vi_du_khong_bat:
+  - "Đơn dự thầu kèm giấy ủy quyền ký của người đại diện theo pháp luật."
+  - "Việc nhà thầu không có giấy xác nhận đã khảo sát hiện trường không phải là lý do để loại bỏ HSDT của nhà thầu."

@@ -1,0 +1,92 @@
+# Bộ điều khoản gắn nhãn TỰ SOẠN, 64 câu (8 luật x 4 vi phạm + 4 câu gần giống nhưng hợp lệ).
+# Người soạn cũng là người viết luật và đã nhìn thấy mẫu câu của luật khi soạn, nên con số đo trên bộ này
+# KHÔNG phải KPI. Nó chỉ dùng để: (1) kiểm rằng quy trình đo chạy được, (2) thấy kiểu câu mà mẫu câu bắt hụt.
+# KPI thật cần HSMT công khai, do 2 người gắn nhãn độc lập.
+HSMT-HDTT-DIABAN:
+  vi_pham:
+    - Nhà thầu có ít nhất 02 hợp đồng xây lắp tương tự đã hoàn thành trên địa bàn tỉnh Mẫu A.
+    - Hợp đồng tương tự chỉ được tính nếu công trình nằm trong tỉnh nơi có gói thầu.
+    - Nhà thầu phải chứng minh đã từng phục vụ các cơ quan của thành phố Mẫu B thông qua tối thiểu 01 hợp đồng tương tự.
+    - Kinh nghiệm được chấp nhận là hợp đồng có quy mô tương tự, thi công tại huyện Mẫu C trong 03 năm gần đây.
+  hop_le:
+    - Nhà thầu có ít nhất 02 hợp đồng tương tự, không phân biệt địa phương thực hiện.
+    - Hợp đồng tương tự là hợp đồng thi công đường giao thông cấp IV trở lên.
+    - Công trình được xây dựng tại xã Mẫu D; nhà thầu cần khảo sát trước khi lập biện pháp thi công.
+    - Hợp đồng tương tự thực hiện tại huyện miền núi hoặc địa bàn có điều kiện thi công tương đương.
+HSMT-NHANHIEU:
+  vi_pham:
+    - Máy tính xách tay hiệu Zentora, màn hình 14 inch, bộ nhớ 16 GB.
+    - Camera giám sát nhãn hiệu Quanmira, độ phân giải 4K.
+    - Hệ thống phải sử dụng đúng bộ lưu điện Voltanix VX-3000.
+    - "Model: KR-880, xuất xứ châu Âu."
+  hop_le:
+    - Camera giám sát nhãn hiệu Quanmira hoặc tương đương về độ phân giải và góc nhìn.
+    - Nhà thầu kê khai nhãn hiệu, model và năm sản xuất của hàng hóa dự thầu.
+    - Nhãn hiệu hàng hóa phải thể hiện rõ trên bao bì theo quy định về ghi nhãn.
+    - Hàng hóa mới 100%, sản xuất từ năm 2025 trở lại đây.
+HSMT-SOHUU-THIETBI:
+  vi_pham:
+    - Máy đào và xe lu phải thuộc sở hữu của nhà thầu.
+    - Nhà thầu phải là chủ sở hữu của trạm trộn bê tông, kèm giấy đăng ký đứng tên nhà thầu.
+    - Không chấp nhận thiết bị thuê; toàn bộ máy thi công phải đứng tên nhà thầu.
+    - Ô tô vận chuyển bắt buộc thuộc quyền sở hữu của đơn vị dự thầu.
+  hop_le:
+    - Thiết bị thuộc sở hữu của nhà thầu hoặc đi thuê, có hợp đồng thuê kèm theo.
+    - Nhà thầu cam kết quyền sở hữu trí tuệ đối với phần mềm cung cấp.
+    - Nhà thầu chứng minh khả năng huy động máy đào trong thời gian thi công.
+    - Sau nghiệm thu, thiết bị thuộc sở hữu của chủ đầu tư.
+HSMT-CHUNGNHAN-QUAMUC:
+  vi_pham:
+    - Nhà thầu có chứng nhận ISO 9001 cấp cho đúng địa điểm mà nhà thầu đang thực hiện hợp đồng dịch vụ.
+    - Chứng nhận an toàn phải ghi tên từng cơ sở y tế nơi nhà thầu đang cung cấp dịch vụ.
+    - Nhà thầu cung cấp giấy chứng nhận hệ thống quản lý áp dụng tại cơ sở của khách hàng đang ký kết hợp đồng với nhà thầu.
+    - Giấy chứng nhận ISO 14001 chỉ hợp lệ khi phạm vi nêu đích danh tòa nhà nhà thầu đang vệ sinh.
+  hop_le:
+    - Nhà thầu có chứng nhận ISO 9001 còn hiệu lực trong lĩnh vực vệ sinh công nghiệp.
+    - Khuyến khích nhà thầu có chứng nhận ISO 14001.
+    - Hàng hóa có chứng nhận hợp quy theo quy chuẩn kỹ thuật hiện hành.
+    - Nhân viên có chứng nhận tập huấn an toàn lao động.
+HSMT-CHAMDUT-TUYETDOI:
+  vi_pham:
+    - Nhà thầu có bất kỳ hợp đồng nào bị chấm dứt trước hạn thì bị đánh giá là không đạt.
+    - Trong 03 năm gần đây, nhà thầu từng bị chấm dứt hợp đồng vì mọi lý do sẽ bị loại.
+    - Chỉ cần một hợp đồng bị thanh lý sớm, hồ sơ dự thầu bị loại ngay.
+    - Tất cả hợp đồng đã ký phải hoàn thành, có hợp đồng dừng giữa chừng thì kết luận không đạt.
+  hop_le:
+    - Nhà thầu có hợp đồng không hoàn thành do lỗi của nhà thầu thì bị đánh giá là không đạt.
+    - Hợp đồng bị chấm dứt vì sự kiện bất khả kháng không bị tính khi đánh giá.
+    - Nhà thầu kê khai mọi hợp đồng đang thực hiện để đánh giá nguồn lực tài chính.
+    - Chủ đầu tư có quyền chấm dứt hợp đồng khi nhà thầu chậm tiến độ quá 60 ngày.
+HSMT-XACNHAN-RIENG:
+  vi_pham:
+    - Nhà thầu nộp giấy xác nhận đã khảo sát hiện trường có chữ ký của chủ đầu tư.
+    - Nhà thầu phải có thư ủy quyền của nhà sản xuất cấp riêng cho gói thầu này.
+    - Hồ sơ thiếu biên bản đi thực địa do ban quản lý dự án đóng dấu sẽ không được xem xét.
+    - Hãng sản xuất phải phát hành thư hỗ trợ ghi đúng tên gói thầu và tên nhà thầu.
+  hop_le:
+    - Nhà thầu tự khảo sát hiện trường và tự chịu chi phí, không bắt buộc có xác nhận.
+    - Giấy phép bán hàng của nhà sản xuất hoặc tài liệu có giá trị tương đương.
+    - Người ký đơn dự thầu phải có giấy ủy quyền của người đại diện theo pháp luật.
+    - Chủ đầu tư tổ chức khảo sát hiện trường vào ngày 10 cho các nhà thầu có nhu cầu.
+HSMT-GIAYPHEP-BANHANG:
+  vi_pham:
+    - Nhà thầu phải có thư ủy quyền của nhà sản xuất cấp riêng cho gói thầu này.
+    - Hàng hóa là máy tính văn phòng, nhà thầu đính kèm giấy phép bán hàng của đại lý phân phối.
+    - Nhà thầu chứng minh là đối tác chính thức của hãng tại Việt Nam đối với bàn ghế học sinh.
+    - Cung cấp văn bản hãng cam kết bảo hành cho nhà thầu đối với máy in thông dụng.
+  hop_le:
+    - Hàng hóa thông dụng nên không yêu cầu giấy phép bán hàng của nhà sản xuất.
+    - Người ký đơn dự thầu phải có giấy ủy quyền của người đại diện theo pháp luật.
+    - Nhà thầu bảo hành hàng hóa theo chính sách của nhà sản xuất trong 12 tháng.
+    - Hệ thống xạ trị là hàng hóa đặc thù, phức tạp cần gắn với trách nhiệm của nhà sản xuất nên nhà thầu phải nộp giấy ủy quyền của nhà sản xuất.
+HSMT-UYTIN-KYTHUAT:
+  vi_pham:
+    - Uy tín của nhà thầu thông qua việc tham dự thầu trong vòng 05 năm trở lại đây, không đáp ứng thì không đạt.
+    - Nhà thầu từng từ chối đối chiếu tài liệu ở gói thầu khác thì phần kỹ thuật bị đánh giá không đạt.
+    - Điểm kỹ thuật trừ 5 điểm nếu nhà thầu có tên trong danh sách vi phạm về uy tín tham dự thầu.
+    - Nhà thầu phải cam kết chưa từng bị công khai trên Hệ thống vì không ký hợp đồng, nếu có thì loại ở bước kỹ thuật.
+  hop_le:
+    - Nhà thầu có tên trong danh sách vi phạm uy tín tham dự thầu phải nộp bảo đảm dự thầu gấp 03 lần.
+    - Uy tín của nhà thầu thể hiện qua các hợp đồng đã hoàn thành đúng tiến độ.
+    - Gói thầu tư vấn, uy tín trong việc tham dự thầu được dùng khi chấm kỹ thuật.
+    - Chủ đầu tư đăng tải thông tin về kết quả thực hiện hợp đồng của nhà thầu.

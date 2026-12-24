@@ -1,0 +1,29 @@
+id: HSMT-UYTIN-KYTHUAT
+version: 1
+ten: Chấm uy tín tham dự thầu trong phần kỹ thuật
+can_cu: {van_ban_id: 214/2025/NĐ-CP, dieu: "20", khoan: "2", trich: "mà không bị xem xét, đánh giá về kỹ thuật trong quá trình lựa chọn nhà thầu"}
+hieu_luc: {tu: 2025-08-04, den: null}
+pham_vi: [xay_lap, hang_hoa, phi_tu_van]
+high_impact: true
+bo_vai: [cdnt]          # Chỉ dẫn nhà thầu là chữ của mẫu, không phải tiêu chí chấm
+loc: "(?:uy tín|từ chối (?:đối chiếu|thương thảo|hoàn thiện|tiến hành|hoặc không))"
+ngoai_le:
+  - {id: NL1, mo_ta: "Chép lại quy định bảo đảm dự thầu gấp 03 lần", mau: "gấp (?:0?3|ba) lần"}
+  - {id: NL2, mo_ta: "Gói tư vấn được dùng để chấm kỹ thuật", mau: "gói thầu (?:dịch vụ )?tư vấn"}
+  - {id: NL3, mo_ta: "Hệ quả của việc rút hồ sơ theo mẫu, không phải tiêu chí chấm", mau: "(?:rút hsdt|rút hồ sơ dự thầu)[^.;]{0,60}sau thời điểm[^.;]{0,160}(?:hoàn trả|không bảo đảm uy tín)"}
+  - {id: NL4, mo_ta: "Quy định không hoàn trả bảo đảm dự thầu, hủy kết quả hoặc hủy hợp đồng", mau: "(?:không được hoàn trả|không hoàn trả|hoàn trả hoặc giải tỏa|tịch thu|hủy (?:kết quả|quyết định)|xếp hạng tiếp theo|bảo đảm dự thầu sẽ)"}
+dieu_kien: "Hồ sơ mời thầu gói xây lắp, hàng hóa hoặc phi tư vấn chấm đạt hay không đạt về kỹ thuật dựa vào uy tín trong việc tham dự thầu"
+evidence_required:
+  - {mo_ta: "đoạn xét uy tín trong việc tham dự thầu", mau: "(?:uy tín (?:của )?(?:nhà thầu )?(?:thông qua |trong )?(?:việc )?tham dự thầu|(?:không tiến hành|từng|đã) (?:hoặc )?từ chối (?:đối chiếu|thương thảo|tiến hành|hoàn thiện))"}
+  - {mo_ta: "đoạn cho thấy đang chấm điểm", mau: "(?:(?<!\\w)đạt(?!\\w)|đáp ứng|chấm điểm|điểm kỹ thuật|đánh giá|cam kết|thông qua việc|trong vòng)"}
+goi_y: "Bỏ tiêu chí này khỏi phần kỹ thuật. Nhà thầu có tên trong danh sách vi phạm chỉ phải nộp bảo đảm dự thầu gấp 03 lần."
+cau_hoi: "Theo khoản 2 Điều 20 Nghị định 214/2025/NĐ-CP, uy tín trong việc tham dự thầu không được dùng để đánh giá về kỹ thuật đối với gói thầu này. Đề nghị chủ đầu tư bỏ tiêu chí."
+vi_du_phai_bat:
+  - "Nhà thầu không tiến hành hoặc từ chối thương thảo hợp đồng ở các gói thầu trước đó thì đánh giá là không đạt."
+  - "7.2. Uy tín của nhà thầu thông qua việc tham dự thầu và thực hiện các hợp đồng tương tự trước đó trong vòng 05 năm. Đạt / Không đạt."
+  - "Đánh giá uy tín trong việc tham dự thầu: có hành vi vi phạm thì không đạt."
+vi_du_khong_bat:
+  - "Bảo đảm dự thầu không được hoàn trả khi nhà thầu không tiến hành hoặc từ chối đối chiếu tài liệu trong thời hạn 05 ngày làm việc."
+  - "Trường hợp rút HSDT sau thời điểm đóng thầu thì nhà thầu không được hoàn trả bảo đảm dự thầu, bị đánh giá là không bảo đảm uy tín tham dự thầu."
+  - "Nhà thầu bị đánh giá về uy tín trong việc tham dự thầu phải nộp bảo đảm dự thầu gấp 03 lần giá trị yêu cầu."
+  - "Uy tín của nhà thầu thể hiện qua các hợp đồng đã hoàn thành đúng tiến độ."

@@ -1,0 +1,115 @@
+# Bảng hiệu lực văn bản. `kiem` là ngày đối chiếu nguồn; bỏ trống = chưa kiểm -> không được dùng cho CONFIRMED.
+# `den` là ngày CUỐI CÙNG còn hiệu lực.
+van_ban:
+  - id: 22/2023/QH15
+    tep: data/laws/22-2023-QH15.txt
+    ten: Luật Đấu thầu 2023
+    tu: 2024-01-01
+    den: 2027-02-28
+    thay_boi: 60/2026/QH16
+    sua_boi:
+      - {id: 57/2024/QH15}
+      - {id: 90/2025/QH15}
+      - {id: 116/2025/QH15}
+      - {id: 133/2025/QH15}
+      - {id: 142/2025/QH15}
+    nguon: https://xaydungchinhsach.chinhphu.vn/toan-van-luat-dau-thau-so-60-2026-qh16-119261216165431284.htm
+    kiem: 2026-12-23
+    ghi_chu: Danh sách luật sửa đổi và ngày hết hiệu lực lấy từ khoản 2 Điều 58 Luật 60/2026. Gói đã phát hành HSMT trước 01/03/2027 vẫn theo luật này (điểm b khoản 1 Điều 59).
+  - id: 60/2026/QH16
+    tep: data/laws/60-2026-QH16.txt
+    ten: Luật Đấu thầu 2026
+    tu: 2027-03-01
+    nguon: https://xaydungchinhsach.chinhphu.vn/toan-van-luat-dau-thau-so-60-2026-qh16-119261216165431284.htm
+    kiem: 2026-12-23
+    ghi_chu: Riêng khoản 4 Điều 35 có hiệu lực từ 01/07/2027.
+  - id: 24/2024/NĐ-CP
+    ten: Nghị định hướng dẫn Luật Đấu thầu về lựa chọn nhà thầu (cũ)
+    tu: 2024-02-27
+    den: 2025-08-03
+    thay_boi: 214/2025/NĐ-CP
+    nguon: https://cdn.haiphong.gov.vn/gov-hpg/6874/tintuc/2025/8/nghi-dinh-214-4.8.2025.signed638921834575839494.pdf
+    kiem: 2026-12-23
+    ghi_chu: Hết hiệu lực theo điều khoản thi hành của NĐ 214/2025. Ngày bắt đầu lấy theo ngày ban hành, chưa đối chiếu riêng.
+  - id: 214/2025/NĐ-CP
+    tep: data/laws/214-2025-ND-CP.txt
+    ten: Nghị định hướng dẫn Luật Đấu thầu về lựa chọn nhà thầu
+    tu: 2025-08-04
+    sua_boi:
+      - {id: 165/2026/NĐ-CP, dieu: ["78", "84"], ghi_chu: "Khoản 6 Điều 94 của NĐ 165/2026. Đã đối chiếu qua văn bản hợp nhất 36/2026."}
+      - {id: 170/2026/NĐ-CP, dieu: ["78", "84"], ghi_chu: "Điều 42 của NĐ 170/2026. Đã đối chiếu qua văn bản hợp nhất 36/2026."}
+      - {id: 349/2026/NĐ-CP, tu: 2026-09-09, dieu: ["18", "21", "35", "78", "79", "80", "84", "85", "89", "98", "106", "109", "117", "122", "128", "131", "132", "138", "139", "140", "141", "146"]}
+    nguon: https://cdn.thuvienphapluat.vn/Uploads/danluat/FileAttack/BA/388729/N%C4%90%20349%20ngay%2009-9-2026.pdf
+    kiem: 2026-12-23
+    ghi_chu: Toàn văn lấy từ bản hợp nhất 36/2026. Điều 20, 26, 28, 30, 31 giống hệt bản ký số năm 2025, tức chưa bị sửa.
+  - id: 349/2026/NĐ-CP
+    ten: Nghị định sửa đổi NĐ 214/2025 và NĐ 32/2019
+    tu: 2026-09-09
+    nguon: https://cdn.thuvienphapluat.vn/Uploads/danluat/FileAttack/BA/388729/N%C4%90%20349%20ngay%2009-9-2026.pdf
+    kiem: 2026-12-23
+  - id: 22/2024/TT-BKHĐT
+    ten: Thông tư về mẫu hồ sơ đấu thầu qua mạng (cũ)
+    tu: 2025-01-01
+    den: 2025-08-03
+    thay_boi: 79/2025/TT-BTC
+    nguon: https://thuviennhadat.vn/phap-luat/hieu-luc-thi-hanh-thong-tu-79-2025-tt-btc-dau-thau-qua-mang-698740.html
+    kiem:
+    ghi_chu: Mới thấy qua kết quả tìm kiếm, chưa mở văn bản gốc.
+  - id: 79/2025/TT-BTC
+    tep: data/laws/79-2025-TT-BTC.txt
+    ten: Thông tư về mẫu hồ sơ đấu thầu qua mạng
+    tu: 2025-08-04
+    sua_boi:
+      - {id: 134/2026/TT-BTC, tu: 2026-09-09, mau: ["04A", "04B"]}
+    nguon: https://baodauthau.vn/thong-tu-1342026tt-btc-mot-so-goi-thau-chua-cap-nhat-quy-dinh-moi-post209324.html
+    kiem: 2026-12-23
+    ghi_chu: Mẫu bảo lãnh dự thầu được sửa bởi TT 134/2026.
+  - id: 80/2025/TT-BTC
+    ten: Thông tư về mẫu hồ sơ yêu cầu (cũ)
+    tu: 2025-08-08
+    den: 2026-09-08
+    thay_boi: 134/2026/TT-BTC
+    nguon: https://baodauthau.vn/ban-hanh-thong-tu-1342026tt-btc-so-hoa-quy-trinh-thu-tuc-chi-dinh-thau-post207080.html
+    kiem: 2026-12-23
+  - id: 134/2026/TT-BTC
+    ten: Thông tư về mẫu hồ sơ yêu cầu, sửa mẫu bảo lãnh dự thầu
+    tu: 2026-09-09
+    nguon: https://baodauthau.vn/ban-hanh-thong-tu-1342026tt-btc-so-hoa-quy-trinh-thu-tuc-chi-dinh-thau-post207080.html
+    kiem: 2026-12-23
+    ghi_chu: Chưa đọc được điều khoản chuyển tiếp của thông tư; công cụ áp dụng theo ngày phát hành HSMT.
+  - id: 50/2014/QH13
+    ten: Luật Xây dựng 2014 (cũ)
+    tu: 2015-01-01
+    den: 2026-06-30
+    thay_boi: 135/2025/QH15
+    nguon: https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/9/91-vbhn-bxd.signed.pdf
+    kiem: 2026-12-24
+    ghi_chu: Thay bởi Luật Xây dựng 135/2025/QH15 từ 01/07/2026.
+  - id: 135/2025/QH15
+    ten: Luật Xây dựng 2025
+    tu: 2026-07-01
+    nguon: https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/9/91-vbhn-bxd.signed.pdf
+    kiem: 2026-12-24
+  - id: 175/2024/NĐ-CP
+    ten: Nghị định về quản lý hoạt động xây dựng (cũ)
+    tu: 2024-12-30
+    den: 2026-06-30
+    thay_boi: 217/2026/NĐ-CP
+    nguon: https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/9/91-vbhn-bxd.signed.pdf
+    kiem: 2026-12-24
+    ghi_chu: Hết hiệu lực theo điều khoản thi hành của NĐ 217/2026. Điều kiện hành nghề và chứng chỉ năng lực nay ở NĐ 212/2026.
+  - id: 217/2026/NĐ-CP
+    tep: data/laws/217-2026-ND-CP.txt
+    ten: Nghị định về quản lý hoạt động xây dựng
+    tu: 2026-07-01
+    sua_boi:
+      - {id: 347/2026/NĐ-CP}
+    nguon: https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/9/91-vbhn-bxd.signed.pdf
+    kiem: 2026-12-24
+    ghi_chu: Toàn văn lấy từ văn bản hợp nhất 91/2026 của Bộ Xây dựng.
+  - id: 212/2026/NĐ-CP
+    ten: Nghị định về điều kiện năng lực hoạt động xây dựng
+    tu: 2026-07-01
+    nguon: https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/6/212-ndcp.signed.pdf
+    kiem:
+    ghi_chu: Bản công bố là ảnh quét nên chưa có toàn văn. Chưa dùng làm căn cứ cho luật kiểm nào.

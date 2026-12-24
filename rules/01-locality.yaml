@@ -1,0 +1,24 @@
+id: HSMT-HDTT-DIABAN
+version: 1
+ten: Hợp đồng tương tự bị giới hạn địa bàn
+can_cu: {van_ban_id: 214/2025/NĐ-CP, dieu: "26", khoan: "2", trich: "không được nêu điều kiện dẫn đến làm hạn chế sự tham gia của nhà thầu"}
+hieu_luc: {tu: 2025-08-04, den: null}
+pham_vi: [xay_lap, hang_hoa, phi_tu_van, tu_van]
+high_impact: true
+loc: "hợp đồng"
+ngoai_le:
+  - {id: NL1, mo_ta: "Địa danh chỉ mô tả dự án, không phải điều kiện", mau: "(?:thuộc dự án|tên gói thầu|địa điểm (?:thực hiện|xây dựng))"}
+  - {id: NL2, mo_ta: "Nêu rõ không giới hạn địa bàn, hoặc chấp nhận địa bàn có điều kiện tương tự", mau: "(?:không (?:giới hạn|phân biệt|yêu cầu)[^.;]{0,30}(?:địa bàn|địa phương|tỉnh)|hoặc (?:tại )?(?:địa bàn|khu vực|địa phương)[^.;]{0,30}tương (?:tự|đương))"}
+dieu_kien: "Hợp đồng tương tự của nhà thầu bị giới hạn ở một địa bàn hoặc địa phương cụ thể"
+evidence_required:
+  - {mo_ta: "đoạn nêu yêu cầu hợp đồng tương tự", mau: "hợp đồng[^.;]{0,60}tương tự"}
+  - {mo_ta: "đoạn nêu điều kiện địa bàn", mau: "(?:thực hiện|thi công|hoàn thành|cung cấp|ký kết)[^.;]{0,60}(?:tại|trên địa bàn|trong phạm vi)[^.;]{0,12}(?:tỉnh|thành phố|tp\\.|huyện|xã|phường|địa phương)"}
+goi_y: "Bỏ điều kiện về địa bàn; chỉ nêu tính chất, quy mô và loại, cấp công trình tương tự."
+cau_hoi: "Yêu cầu hợp đồng tương tự phải thực hiện trên một địa bàn cụ thể được xác định theo căn cứ nào? Đề nghị xem xét bỏ điều kiện này để không hạn chế sự tham gia của nhà thầu."
+vi_du_phai_bat:
+  - "Nhà thầu có tối thiểu 02 hợp đồng xây lắp tương tự đã thực hiện tại tỉnh Mẫu A trong 3 năm gần đây."
+  - "Hợp đồng tương tự phải được nhà thầu hoàn thành trên địa bàn thành phố Mẫu B."
+vi_du_khong_bat:
+  - "Gói thầu thuộc dự án đường giao thông xã X, tỉnh Y. Nhà thầu nộp hợp đồng tương tự."
+  - "Nhà thầu có tối thiểu 02 hợp đồng tương tự đã hoàn thành trong 3 năm gần đây."
+  - "Hợp đồng tương tự đã thực hiện tại tỉnh Mẫu A hoặc địa bàn có điều kiện tương tự."

@@ -1,0 +1,20 @@
+id: HSMT-CHAMDUT-TUYETDOI
+version: 1
+ten: Loại nhà thầu vì mọi hợp đồng từng bị chấm dứt
+can_cu: {van_ban_id: 214/2025/NĐ-CP, dieu: "26", khoan: "2", trich: "không được nêu điều kiện dẫn đến làm hạn chế sự tham gia của nhà thầu"}
+hieu_luc: {tu: 2025-08-04, den: null}
+pham_vi: [phi_tu_van, xay_lap, hang_hoa, tu_van]
+high_impact: false
+loc: "chấm dứt"
+ngoai_le:
+  - {id: NL1, mo_ta: "Có giới hạn theo lỗi của nhà thầu", mau: "do lỗi (?:của )?nhà thầu"}
+dieu_kien: "Nhà thầu bị đánh giá không đạt nếu có bất kỳ hợp đồng nào bị chấm dứt, không phân biệt lỗi của bên nào"
+evidence_required:
+  - {mo_ta: "lượng từ tuyệt đối", mau: "(?:bất kỳ|mọi|tất cả|bất cứ)[^.;]{0,40}hợp đồng"}
+  - {mo_ta: "hậu quả bị loại", mau: "(?:không đạt|bị loại|loại hồ sơ)"}
+goi_y: 'Giới hạn lại thành "hợp đồng bị chấm dứt do lỗi của nhà thầu" và nêu khoảng thời gian xét.'
+cau_hoi: "Hợp đồng chấm dứt không do lỗi của nhà thầu (ví dụ theo thỏa thuận hoặc bất khả kháng) có bị đánh giá “không đạt” không?"
+vi_du_phai_bat:
+  - "Nhà thầu có bất kỳ hợp đồng nào bị chấm dứt trước thời hạn thì bị đánh giá không đạt."
+vi_du_khong_bat:
+  - "Nhà thầu có hợp đồng bị chấm dứt do lỗi của nhà thầu trong 3 năm gần đây thì bị đánh giá không đạt."

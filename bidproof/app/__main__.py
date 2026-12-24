@@ -1,0 +1,32 @@
+import getpass
+import os
+import sys
+import webbrowser
+from pathlib import Path
+
+import uvicorn
+
+
+def load_env(path: Path = Path(".env")) -> None:
+    if path.is_file():
+        for line in path.read_text(encoding="utf-8").splitlines():
+            k, sep, v = line.partition("=")
+            if sep and not k.strip().startswith("#"):
+                os.environ.setdefault(k.strip(), v.strip())
+
+
+load_env()                  # phải trước khi server tạo Service
+from .server import LOGIN, app     # noqa: E402
+
+if len(sys.argv) == 3 and sys.argv[1] == "reset-password":      # quản trị quên mật khẩu: đặt lại ngay trên máy chạy BidProof
+    from .server import users
+    try:
+        users.update(sys.argv[2], password=getpass.getpass("Mật khẩu tạm, ít nhất 10 ký tự: "))
+        sys.exit("Đã đặt lại. Khởi động lại BidProof rồi đăng nhập bằng mật khẩu tạm.")
+    except (KeyError, ValueError) as e:
+        sys.exit(f"Không đặt lại được: {e}")
+
+host, port = os.getenv("BIDPROOF_HOST", "127.0.0.1") if LOGIN else "127.0.0.1", int(os.getenv("PORT", "8010"))
+if os.getenv("BIDPROOF_BROWSER", "1") == "1":
+    webbrowser.open(f"http://127.0.0.1:{port}")
+uvicorn.run(app, host=host, port=port, log_level="warning", proxy_headers=False)

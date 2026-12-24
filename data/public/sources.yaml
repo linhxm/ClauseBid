@@ -1,0 +1,10 @@
+# Hồ sơ mời thầu, hồ sơ yêu cầu THẬT do chính chủ đầu tư công bố trên trang của họ. Tải ngày 24/12/2026, giữ nguyên tệp gốc.
+# Dùng để kiểm công cụ, không phải mẫu để sao chép. Không có hồ sơ dự thầu thật nào trong thư mục này.
+tep:
+  - {tep: pvsm.pdf, don_vi: "Công ty Đóng tàu và Công nghiệp Cơ khí Dầu khí", sha256: 6e41f27e311f5f87fc28b139aaa969cbbf36da63e4af4041b77be786bb7a57ce, nguon: "https://pvsm.vn/uploads/files/HSMT%20-%20THIET%20BI%20PHUN%20BI%2C%20DIEU%20AM.pdf"}
+  - {tep: petrolimex.pdf, don_vi: "Petrolimex Nghệ Tĩnh", sha256: 00866d4a905fde79e068785b6bd9c818433ac759bcd093cf4787782689db52af, nguon: "https://files.petrolimex.com.vn/pdfs/a8e86c8de389445d8ef71cb1f55c7292/04b24c24c58e4eaa81ca793fe0adfd0d/5.%20HSMT%20Tham%20quan%20hoc%20tap%20kinh%20nghiem%20LBN%202026%20-%20Chuan.pdf"}
+  - {tep: vietsov.pdf, don_vi: "Vietsovpetro", sha256: 7b8c8e138b05bf335de79667f0b242cd7d76dbcf5a9668d513766177f5a3d9a3, nguon: "https://tender.vietsov.com.vn/PublishingImages/Lists/Tender/AllItems/HSMT%20g%C3%B3i%20th%E1%BA%A7u%2025-DV-1739.25-KT-TTH.pdf"}
+  - {tep: jeta1.pdf, don_vi: "Petrolimex Quảng Ninh", sha256: 762f2d412a89c681152195e673e3e0eb56fe3a0148051ac2edb6ed62655839be, nguon: "https://files.petrolimex.com.vn/pdfs/8979031a9e8d408eae68805cd22442fb/9e0d389d8b6946d8baa8d6a263ebe7a4/1.%20HSMT%20GT03%20Thi%20cong%20XL-Jet%20A1%20(1).pdf"}
+  - {tep: hsyc.pdf, don_vi: "Petrolimex Quảng Trị", sha256: 364276faa1d27a354bd89933bf8dd32e8bdaece818835746377f81d19d822a38, nguon: "https://files.petrolimex.com.vn/pdfs/33284ee3d5de41f5a42ae9b4e1048ee9/cf0c7f2475744a63a426e2b97739a296/HSYC%20ph%C3%A1t%20h%C3%A0nh.pdf"}
+  - {tep: vista-dieutra.pdf, don_vi: "Cục Thông tin, Thống kê", sha256: 986a942fc8a02085d2beed9d779a3a571c16da9faed2519503c26cb64a225dc0, nguon: "https://vista.gov.vn/vn-uploads/dau-thau/2025_07/hsmt-phieu-dieu-tra-dn-nam-2025-chinh-thuc.pdf"}
+  - {tep: vista-phanmem.pdf, don_vi: "Cục Thông tin, Thống kê", sha256: 9049020376734c378f8e83788ce3f0b0f06197e8475fdc9d3fdc8470989d144b, nguon: "https://vista.gov.vn/vn-uploads/dau-thau/2025_07/e-hsmt-ban-quyen-pm.pdf"}

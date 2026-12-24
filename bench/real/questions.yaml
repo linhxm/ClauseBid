@@ -1,0 +1,35 @@
+# Câu hỏi tự soạn trên hồ sơ thật. `co` là cụm phải xuất hiện trong câu trả lời hoặc 3 đoạn trích đầu, đã đọc lại trong hồ sơ.
+ho_so:
+  pvsm:
+    - {hoi: "bảo lãnh dự thầu bao nhiêu tiền", co: "524.475.000"}
+    - {hoi: "hồ sơ dự thầu phải có hiệu lực bao nhiêu ngày", co: "90 ngày"}
+    - {hoi: "có cần giấy phép bán hàng không", co: "không yêu cầu giấy phép bán hàng"}
+    - {hoi: "hàng hóa phải sản xuất từ năm nào", co: "sản xuất từ năm 2025"}
+    - {hoi: "doanh thu bình quân tối thiểu", co: "48.562.500.000"}
+  petrolimex:
+    - {hoi: "hướng dẫn viên cần mấy năm kinh nghiệm", co: "5 năm"}
+    - {hoi: "doanh thu tối thiểu là bao nhiêu", co: "2.686.500.000"}
+    - {hoi: "đoàn đi thăm thành phố Pushkin ngày thứ mấy", co: "ngày 5"}
+    - {hoi: "hop dong tuong tu gia tri bao nhieu", co: "810.000.000"}
+  vietsov:
+    - {hoi: "hạn nộp thầu khi nào", co: "20/06/2025"}
+    - {hoi: "bảo đảm dự thầu hiệu lực bao lâu", co: "120 ngày"}
+    - {hoi: "thuê thiết bị phục vụ việc gì", co: "bình áp lực"}
+  jeta1:
+    - {hoi: "chỉ huy trưởng cần mấy năm kinh nghiệm", co: "7 năm"}
+    - {hoi: "bảo hành công trình bao nhiêu tháng", co: "24 tháng"}
+    - {hoi: "nguồn lực tài chính cần chứng minh", co: "910.000.000"}
+    - {hoi: "không cam kết bảo hành thì có bị loại không", co: "sẽ bị loại"}
+    - {hoi: "nhà thầu phụ được làm tối đa bao nhiêu phần trăm", co: "nhà thầu phụ"}
+  vista-dieutra:
+    - {hoi: "chủ đầu tư là ai", co: "cục thông tin, thống kê"}
+    - {hoi: "hợp đồng tương tự giá trị bao nhiêu", co: "450"}
+  vista-phanmem:
+    - {hoi: "nhân viên kỹ thuật mấy người", co: "3 nhân viên kỹ thuật"}
+    - {hoi: "có yêu cầu giấy ủy quyền bán hàng của nhà sản xuất không", co: "có yêu cầu giấy phép"}
+    - {hoi: "cần gia hạn những phần mềm nào", co: "next gen"}
+khong_co:
+  - giá vàng hôm nay
+  - ai là tổng thống Mỹ
+  - cách nấu phở bò
+  - lãi suất tiết kiệm tháng này

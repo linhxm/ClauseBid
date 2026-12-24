@@ -1,0 +1,11 @@
+# Dùng để tính ngày làm việc. [GIẢ ĐỊNH] với các ngày có `gia_dinh: true`: phải thay bằng thông báo chính thức.
+ngay_nghi:
+  - {ngay: 2026-09-01, ten: Quốc khánh, gia_dinh: true}
+  - {ngay: 2026-09-02, ten: Quốc khánh}
+  - {ngay: 2027-01-01, ten: Tết Dương lịch}
+  - {ngay: 2027-02-05, ten: Tết Nguyên đán, gia_dinh: true}
+  - {ngay: 2027-02-08, ten: Tết Nguyên đán, gia_dinh: true}
+  - {ngay: 2027-02-09, ten: Tết Nguyên đán, gia_dinh: true}
+  - {ngay: 2027-02-10, ten: Tết Nguyên đán, gia_dinh: true}
+  - {ngay: 2027-04-16, ten: Giỗ Tổ Hùng Vương, gia_dinh: true}
+  - {ngay: 2027-04-30, ten: Ngày Chiến thắng}

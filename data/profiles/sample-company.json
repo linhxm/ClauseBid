@@ -1,0 +1,54 @@
+{
+ "ten": "Công ty Xây dựng Mẫu (hư cấu)",
+ "doanh_thu_binh_quan": 96000000000,
+ "hop_dong": [
+  {
+   "ten": "Đường liên xã Mẫu 1",
+   "loai": "xay_lap",
+   "gia_tri": 61000000000,
+   "hoan_thanh": true
+  },
+  {
+   "ten": "Trường THCS Mẫu 2",
+   "loai": "xay_lap",
+   "gia_tri": 14000000000,
+   "hoan_thanh": true
+  },
+  {
+   "ten": "Kè sông Mẫu 3",
+   "loai": "xay_lap",
+   "gia_tri": 58000000000,
+   "hoan_thanh": false
+  }
+ ],
+ "nhan_su": [
+  {
+   "ten": "chỉ huy trưởng",
+   "so_luong": 2
+  },
+  {
+   "ten": "kỹ sư giao thông",
+   "so_luong": 3
+  },
+  {
+   "ten": "cán bộ an toàn lao động",
+   "so_luong": 1
+  }
+ ],
+ "thiet_bi": [
+  {
+   "ten": "máy đào",
+   "so_luong": 2
+  },
+  {
+   "ten": "ô tô tự đổ",
+   "so_luong": 3
+  }
+ ],
+ "chung_chi": [
+  {
+   "ten": "ISO 9001:2015",
+   "het_han": "2027-06-30"
+  }
+ ]
+}

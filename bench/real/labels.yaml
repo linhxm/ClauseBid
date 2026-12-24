@@ -1,0 +1,61 @@
+# Nhãn đọc tay từ 7 bộ hồ sơ thật trong data/public. Một người đọc, chưa có người thứ hai kiểm chéo.
+# Trường không ghi ở đây nghĩa là hồ sơ không nêu. `phat_hien` là các vấn đề đã đọc lại nguyên văn và thấy có thật.
+pvsm:
+  loai: hang_hoa
+  ten_goi: hệ thống thiết bị phun bi
+  chu_dau_tu: Công ty TNHH một thành viên Đóng tàu và Công nghiệp Cơ khí Dầu Khí
+  hsdt_ngay: [90]
+  bao_dam_ngay: [120]
+  bao_dam_gia_tri: [524475000]
+  doanh_thu: [48562500000]
+  hop_dong_tt: [17500000000]
+petrolimex:
+  loai: phi_tu_van
+  ten_goi: Tham quan học tập kinh nghiệm
+  chu_dau_tu: Công ty cổ phần vận tải và dịch vụ Petrolimex Nghệ Tĩnh
+  hsdt_ngay: [60]
+  bao_dam_ngay: [90]
+  doanh_thu: [2686500000]
+  hop_dong_tt: [810000000]
+  nhan_su: 1
+vietsov:
+  loai: phi_tu_van
+  ten_goi: Thuê thiết bị phục vụ kiểm tra bên trong các bình áp lực
+  chu_dau_tu: Liên doanh Việt - Nga Vietsovpetro
+  phat_hanh: 2025-06-05
+  dong_thau: 2025-06-20
+  hsdt_ngay: [90]
+  bao_dam_ngay: [120]
+  bao_dam_gia_tri: [1900000]
+  doanh_thu: [123700000]
+  hop_dong_tt: [95100000]
+jeta1:
+  loai: xay_lap
+  ten_goi: "Gói thầu số 03: Thi công xây lắp công trình"
+  chu_dau_tu: Công ty TNHH MTV Petrolimex Quảng Ninh
+  hsdt_ngay: [90]
+  bao_dam_ngay: [120]
+  bao_dam_gia_tri: [45000000]
+  doanh_thu: [4200000000]
+  nguon_luc: [910000000]
+  hop_dong_tt: [1100000000, 280000000, 170000000]
+  nhan_su: 4
+  thiet_bi: 16
+hsyc:                       # phông chữ hỏng, mất chữ số: đúng nhất là không trích bừa con số nào
+  loai: xay_lap
+  chu_dau_tu: Công ty TNHH MTV Petrolimex Quảng Trị
+vista-dieutra:
+  loai: phi_tu_van
+  ten_goi: Thu thập phiếu Điều tra Đổi mới sáng tạo trong doanh nghiệp năm 2025
+  chu_dau_tu: Cục Thông tin, Thống kê
+  hsdt_ngay: [60]
+  hop_dong_tt: [450000000]
+vista-phanmem:
+  loai: hang_hoa
+  ten_goi: Gia hạn bản quyền phần mềm
+  chu_dau_tu: Cục Thông tin, Thống kê
+  hsdt_ngay: [60]
+  doanh_thu: [1900000000]
+  hop_dong_tt: [900000000]
+  nhan_su: 1
+  phat_hien: [HSMT-GIAYPHEP-BANHANG]

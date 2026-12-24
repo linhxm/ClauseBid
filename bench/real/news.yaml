@@ -1,0 +1,548 @@
+# Lỗi thật trong HSMT do Báo Đấu thầu chỉ ra (chuyên mục "nội dung cần lưu ý", các bài 17/11, 5, 9, 13, 15, 18 đến 21/12/2026).
+# Người ngoài gắn nhãn, không phải nhóm phát triển. Chỉ giữ tên gói, con số hoặc câu bị nêu và liên kết bài gốc.
+- goi: Mua vật tư cho khí tài đặc chủng số 01
+  loai: hop_dong_tt
+  yeu_cau: 1200000000
+  gia: 1600000000
+  nguon: https://twitter.com/intent/tweet?url=https://baodauthau.vn/cac-goi-thau-phat-hanh-hsmt-ngay-1711-co-noi-dung-can-luu-y-post213344.html
+- goi: 1 Đại tu, sửa chữa MBA 110kV
+  loai: hop_dong_tt
+  yeu_cau: 2148000000
+  gia: 4641680649
+  nguon: https://twitter.com/intent/tweet?url=https://baodauthau.vn/cac-goi-thau-phat-hanh-hsmt-ngay-1711-co-noi-dung-can-luu-y-post213344.html
+- goi: Mua xe ô tô phục vụ công tác chung của Văn phòng Tỉnh ủy Tuyên Quang
+  loai: HSMT-GIAYPHEP-BANHANG
+  cau: 'yêu cầu về tài liệu để chứng minh năng lực thực hiện hợp đồng của nhà thầu: có yêu cầu giấy phép bán hàng, giấy ủy quyền bán hàng của nhà sản xuất hoặc của đại lý phân phối hoặc giấy chứng nhận quan hệ đối tác hoặc giấy cam kết hỗ trợ kỹ thuật, bảo hành
+    của nhà sản xuất hoặc của đại lý phân phối hoặc tài liệu khác có giá trị tương đương (sau đây gọi là giấy phép bán hàng).'
+  nguon: https://baodauthau.vn/cac-hsmt-phat-hanh-ngay-0912-co-noi-dung-can-luu-y-post215399.html
+- goi: Lắp đặt 03 màn hình Led tại Hội trường A
+  loai: HSMT-GIAYPHEP-BANHANG
+  cau: 'yêu cầu về tài liệu để chứng minh năng lực thực hiện hợp đồng của nhà thầu: có yêu cầu giấy phép bán hàng, giấy ủy quyền bán hàng của nhà sản xuất hoặc của đại lý phân phối hoặc giấy chứng nhận quan hệ đối tác hoặc giấy cam kết hỗ trợ kỹ thuật, bảo hành
+    của nhà sản xuất hoặc của đại lý phân phối hoặc tài liệu khác có giá trị tương đương (sau đây gọi là giấy phép bán hàng).'
+  nguon: https://baodauthau.vn/cac-hsmt-phat-hanh-ngay-0912-co-noi-dung-can-luu-y-post215399.html
+- goi: Xây lắp
+  loai: HSMT-UYTIN-KYTHUAT
+  cau: 'Uy tín của nhà thầu thông qua việc tham dự thầu (không thương thảo hợp đồng, có quyết định trúng thầu nhưng không tiến hành hoàn thiện, ký kết hợp đồng,…) và thực hiện các hợp đồng tương tự trước đó trong vòng 05 năm trở lại đây. Thông tin về kết quả thực
+    hiện hợp đồng gói thầu xây lắp, EPC, EC, PC của nhà thầu theo quy định tại Điều 19 và Điều 20 của Nghị định số 214/2025/NĐ-CP - Có văn bản cam kết kèm theo: a) Nhà thầu không tiến hành hoặc từ chối đối chiếu tài liệu hoặc đã đối chiếu tài liệu nhưng từ chối
+    hoặc không ký biên bản đối chiếu tài liệu trong thời gian có hiệu lực của hồ sơ dự thầu, hồ sơ đề xuất khi được mời đối chiếu tài liệu; b) Nhà thầu không tiến hành hoặc từ chối thương thảo hợp đồng (nếu có) hoặc đã tiến hành nhưng từ chối hoặc không ký kết biên
+    bản thương thảo hợp đồng trong thời gian có hiệu lực của hồ sơ dự thầu, hồ sơ đề xuất khi được mời vào thương thảo hợp đồng, trừ trường hợp quy định tại khoản 7 Điều 45 của Nghị định này; c) Nhà thầu được lựa chọn trúng thầu nhưng không tiến hành hoặc từ chối
+    tiến hành hoàn thiện hợp đồng, thỏa thuận khung hoặc không ký kết hợp đồng, thỏa thuận khung, trừ trường hợp quy định tại khoản 4 Điều 34 của Nghị định này; d) Nhà thầu rút hồ sơ dự thầu, hồ sơ đề xuất sau thời điểm đóng thầu và trong thời gian có hiệu lực của
+    hồ sơ dự thầu, hồ sơ đề xuất; e) Nhà thầu không nộp bản gốc bảo đảm dự thầu theo yêu cầu của chủ đầu tư hoặc không nộp tiền mặt, séc bảo chi, thư bảo lãnh dự thầu hoặc giấy chứng nhận bảo hiểm bảo lãnh theo quy định của pháp luật về đấu thầu; g) Nhà thầu không
+    thực hiện biện pháp bảo đảm thực hiện hợp đồng; h) Nhà thầu từ chối hoặc không xác nhận về việc chấp thuận được trao hợp đồng trong thời gian tối đa 03 ngày làm việc kể từ ngày chủ đầu tư mời nhà thầu xác nhận về việc chấp thuận được trao hợp'
+  nguon: https://baodauthau.vn/cac-hsmt-phat-hanh-ngay-0912-co-noi-dung-can-luu-y-post215399.html
+- goi: 02 Thi công xây dựng công trình + mua sắm lắp đặt thiết bị
+  loai: HSMT-UYTIN-KYTHUAT
+  cau: 'Uy tín của nhà thầu thông qua việc tham dự thầu. Nhà thầu không có gói thầu mà có hành vi vi phạm sau: a) Nhà thầu không tiến hành hoặc từ chối đối chiếu tài liệu, thương thảo hợp đồng (nếu có) trong thời gian có hiệu lực của hồ sơ dự thầu, hồ sơ đề xuất
+    khi được mời vào đối chiếu tài liệu, thương thảo hợp đồng (nếu có); b) Nhà thầu đã đối chiếu tài liệu, thương thảo hợp đồng (nếu có) nhưng từ chối hoặc không ký kết biên bản thương thảo hợp đồng, trừ trường hợp quy định tại của Nghị định 214/2025/NĐ-CP ngày
+    04/8/2025; c) Nhà thầu được lựa chọn trúng thầu nhưng không tiến hành hoặc từ chối tiến hành hoàn thiện hợp đồng, thỏa thuận khung hoặc không ký kết hợp đồng, thỏa thuận khung. Đạt Nhà thầu có gói thầu mà có hành vi vi phạm sau: a) Nhà thầu không tiến hành hoặc
+    từ chối đối chiếu tài liệu, thương thảo hợp đồng (nếu có) trong thời gian có hiệu lực của hồ sơ dự thầu, hồ sơ đề xuất khi được mời vào đối chiếu tài liệu, thương thảo hợp đồng (nếu có); b) Nhà thầu đã đối chiếu tài liệu, thương thảo hợp đồng (nếu có) nhưng
+    từ chối hoặc không ký kết biên bản thương thảo hợp đồng, trừ trường hợp quy định tại của Nghị định 214/2025/NĐ -CP ngày 04/8/2025; c) Nhà thầu được lựa chọn trúng thầu nhưng không tiến hành hoặc từ chối tiến hành hoàn thiện hợp đồng, thỏa thuận khung hoặc không
+    ký kết hợp đồng, thỏa thuận khung. Không đạt'
+  nguon: https://baodauthau.vn/cac-hsmt-phat-hanh-ngay-0912-co-noi-dung-can-luu-y-post215399.html
+- goi: Thi công xây dựng công trình
+  loai: HSMT-UYTIN-KYTHUAT
+  cau: 'Uy tín của nhà thầu thông qua việc tham dự thầu (không thương thảo hợp đồng, có quyết định trúng thầu nhưng không tiến hành hoàn thiện, ký kết hợp đồng,…) và thực hiện các hợp đồng tương tự trước đó trong vòng 05 năm trở lại đây. Thông tin về kết quả thực
+    hiện hợp đồng gói thầu xây lắp, EPC, EC, PC của nhà thầu theo quy định tại Điều 19 và Điều 20 của Nghị định số 214/2025/NĐ-CP - Có văn bản cam kết kèm theo: a) Nhà thầu không tiến hành hoặc từ chối đối chiếu tài liệu hoặc đã đối chiếu tài liệu nhưng từ chối
+    hoặc không ký biên bản đối chiếu tài liệu trong thời gian có hiệu lực của hồ sơ dự thầu, hồ sơ đề xuất khi được mời đối chiếu tài liệu; b) Nhà thầu không tiến hành hoặc từ chối thương thảo hợp đồng (nếu có) hoặc đã tiến hành nhưng từ chối hoặc không ký kết biên
+    bản thương thảo hợp đồng trong thời gian có hiệu lực của hồ sơ dự thầu, hồ sơ đề xuất khi được mời vào thương thảo hợp đồng, trừ trường hợp quy định tại khoản 7 Điều 45 của Nghị định này; c) Nhà thầu được lựa chọn trúng thầu nhưng không tiến hành hoặc từ chối
+    tiến hành hoàn thiện hợp đồng, thỏa thuận khung hoặc không ký kết hợp đồng, thỏa thuận khung, trừ trường hợp quy định tại khoản 4 Điều 34 của Nghị định này; d) Nhà thầu rút hồ sơ dự thầu, hồ sơ đề xuất sau thời điểm đóng thầu và trong thời gian có hiệu lực của
+    hồ sơ dự thầu, hồ sơ đề xuất; e) Nhà thầu không nộp bản gốc bảo đảm dự thầu theo yêu cầu của chủ đầu tư hoặc không nộp tiền mặt, séc bảo chi, thư bảo lãnh dự thầu hoặc giấy chứng nhận bảo hiểm bảo lãnh theo quy định của pháp luật về đấu thầu; g) Nhà thầu không
+    thực hiện biện pháp bảo đảm thực hiện hợp đồng; h) Nhà thầu từ chối hoặc không xác nhận về việc chấp thuận được trao hợp đồng trong thời gian tối đa 03 ngày làm việc kể từ ngày chủ đầu tư mời nhà thầu xác nhận về việc chấp thuận được trao hợp'
+  nguon: https://baodauthau.vn/cac-hsmt-phat-hanh-ngay-0912-co-noi-dung-can-luu-y-post215399.html
+- goi: 1 Xây lắp công trình
+  loai: HSMT-UYTIN-KYTHUAT
+  cau: 'Uy tín của nhà thầu thông qua việc tham dự thầu và thực hiện các hợp đồng tương tự trước đó (thời gian từ ngày 01 tháng 01 năm 2023 đến nay). - Tất cả các hợp đồng xây lắp tương tự (ở mục 4-Tiêu chuẩn đánh giá về năng lực, kinh nghiệm) đạt chất lượng và
+    tiến độ: biên bản nghiệm thu hoàn thành hoặc có xác nhận của chủ đầu tư có nội dung công trình đạt về chất lượng và đáp ứng tiến độ. - Nhà thầu có cam kết về việc: + Không có trường hợp nhà thầu không tiến hành hoặc từ chối đối chiếu tài liệu hoặc đã đối chiếu
+    tài liệu nhưng từ chối hoặc không ký biên bản đối chiếu tài liệu trong thời gian có hiệu lực của hồ sơ dự thầu, hồ sơ đề xuất khi được mời đối chiếu tài liệu. + Không có trường hợp nhà thầu không tiến hành hoặc từ chối thương thảo hợp đồng (nếu có) hoặc đã tiến
+    hành nhưng từ chối hoặc không ký kết biên bản thương thảo hợp đồng trong thời gian có hiệu lực của hồ sơ dự thầu, hồ sơ đề xuất khi được mời vào thương thảo hợp đồng, trừ trường hợp quy định tại khoản 7 Điều 45 của Nghị định 214/2025/NĐ-CP ngày 04/8/2025 của
+    Chính phủ. + Không có trường hợp nhà thầu được lựa chọn trúng thầu nhưng không tiến hành hoặc từ chối tiến hành hoàn thiện hợp đồng, thỏa thuận khung hoặc không ký kết hợp đồng, thỏa thuận khung, trừ trường hợp quy định tại khoản 4 Điều 34 của Nghị định 214/2025/NĐ-CP
+    ngày 04/8/2025 của Chính phủ. + Không có trường hợp nhà thầu đã ký thỏa thuận khung nhưng không tiến hành hoặc từ chối hoàn thiện hợp đồng hoặc không ký kết hợp đồng. + Không có trường hợp nhà thầu rút hồ sơ dự thầu, hồ sơ đề xuất sau thời điểm đóng thầu và
+    trong thời gian có hiệu lực của hồ sơ dự thầu, hồ sơ đề xuất. + Không có trường hợp nhà thầu không nộp bản gốc bảo đảm dự thầu theo yêu cầu của chủ đầu tư hoặc không nộp tiền mặt, séc bảo chi, thư bảo lãnh dự thầu hoặc giấy chứng nhận bả'
+  nguon: https://baodauthau.vn/cac-hsmt-phat-hanh-ngay-0912-co-noi-dung-can-luu-y-post215399.html
+- goi: 03 Mua sắm 01 xe ô tô nâng người làm việc trên cao, chiều cao nâng 18-20m.
+  loai: HSMT-UYTIN-KYTHUAT
+  cau: 'Uy tín của nhà thầu thông qua việc tham dự thầu Trường hợp Chủ đầu tư phát hiện: Nhà thầu bị xử phạt trong quá trình thực hiện hợp đồng trước đó hoặc vi phạm pháp luật về đấu thầu theo quy định của pháp luật thì được đánh giá là không đạt ở mục này. Nhà
+    thầu không bị kết luận: - Không tiến hành hoặc từ chối đối chiếu tài liệu, thương thảo hợp đồng (nếu có) trong thời gian có hiệu lực của hồ sơ dự thầu, hồ sơ đề xuất khi được mời vào đối chiếu tài liệu, thương thảo hợp đồng (nếu có); - Nhà thầu đã đối chiếu
+    tài liệu, thương thảo hợp đồng (nếu có) nhưng từ chối hoặc không ký kết biên bản thương thảo hợp đồng; - Nhà thầu được lựa chọn trúng thầu nhưng không tiến hành hoặc từ chối tiến hành hoàn thiện hợp đồng, thỏa thuận khung hoặc không ký kết hợp đồng, thỏa thuận
+    khung; - Nhà thầu đã ký thỏa thuận khung nhưng không tiến hành hoặc từ chối hoàn thiện hợp đồng hoặc không ký kết hợp đồng. (Nhà thầu phải có cam kết đính kèm) Đạt Không đáp ứng các yêu cầu trên hoặc không có cam kết đính kèm. Không đạt'
+  nguon: https://baodauthau.vn/cac-hsmt-phat-hanh-ngay-0912-co-noi-dung-can-luu-y-post215399.html
+- goi: 01 Dịch vụ Duy trì, chăm sóc cây xanh, vệ sinh lòng đường, vỉa hè Khu vực Trung tâm xã Tân Quới giai đoạn 2027
+  loai: HSMT-UYTIN-KYTHUAT
+  cau: 'uy tín trong việc tham dự thầu khi thực hiện các hành vi sau: a) Nhà thầu không tiến hành hoặc từ chối đối chiếu tài liệu hoặc đã đối chiếu tài liệu nhưng từ chối hoặc không ký biên bản đối chiếu tài liệu trong thời gian có hiệu lực của hồ sơ dự thầu, hồ
+    sơ đề xuất khi được mời đối chiếu tài liệu; b) Nhà thầu không tiến hành hoặc từ chối thương thảo hợp đồng (nếu có) hoặc đã tiến hành nhưng từ chối hoặc không ký kết biên bản thương thảo hợp đồng trong thời gian có hiệu lực của hồ sơ dự thầu, hồ sơ đề xuất khi
+    được mời vào thương thảo hợp đồng, trừ trường hợp quy định tại khoản 7 Điều 45 của Nghị định này; c) Nhà thầu được lựa chọn trúng thầu nhưng không tiến hành hoặc từ chối tiến hành hoàn thiện hợp đồng, thỏa thuận khung hoặc không ký kết hợp đồng, thỏa thuận khung,
+    trừ trường hợp quy định tại khoản 4 Điều 34 của Nghị định này; d) Nhà thầu đã ký thỏa thuận khung nhưng không tiến hành hoặc từ chối hoàn thiện hợp đồng hoặc không ký kết hợp đồng; đ) Nhà thầu rút hồ sơ dự thầu, hồ sơ đề xuất sau thời điểm đóng thầu và trong
+    thời gian có hiệu lực của hồ sơ dự thầu, hồ sơ đề xuất; e) Nhà thầu không nộp bản gốc bảo đảm dự thầu theo yêu cầu của chủ đầu tư hoặc không nộp tiền mặt, séc bảo chi, thư bảo lãnh dự thầu hoặc giấy chứng nhận bảo hiểm bảo lãnh theo quy định của pháp luật về
+    đấu thầu; g) Nhà thầu không thực hiện biện pháp bảo đảm thực hiện hợp đồng; h) Nhà thầu từ chối hoặc không xác nhận về việc chấp thuận được trao hợp đồng trong thời gian tối đa 03 ngày làm việc kể từ ngày chủ đầu tư mời nhà thầu xác nhận về việc chấp thuận được
+    trao hợp đồng trên Hệ thống mạng đấu thầu quốc gia hoặc đã trúng thầu nhưng không thực hiện theo cam kết trong đơn dự thầu đối với chào giá trực tuyến rút gọn. 9.2.2. Thông tin về kết quả thực hiện hợp đồng và tham dự thầu của nhà thầu gồm: '
+  nguon: https://baodauthau.vn/cac-hsmt-phat-hanh-ngay-0912-co-noi-dung-can-luu-y-post215399.html
+- goi: 04 Toàn bộ phần xây dựng, đảm bảo ATGT và lán trại
+  loai: hop_dong_tt
+  yeu_cau: 10095129000
+  gia: 12683298000
+  nguon: https://baodauthau.vn/cac-hsmt-phat-hanh-ngay-1512-co-noi-dung-can-luu-y-post215920.html
+- goi: 03 Thi công xây dựng công trình
+  loai: nguon_luc
+  yeu_cau: 23767823000
+  gia: 7922608000
+  nguon: https://baodauthau.vn/cac-hsmt-phat-hanh-ngay-1512-co-noi-dung-can-luu-y-post215920.html
+- goi: 01 Mua sắm 2 xe ô tô cho chức danh Phó Tổng Biên tập Tạp chí Cộng sản
+  loai: HSMT-GIAYPHEP-BANHANG
+  cau: 'yêu cầu về tài liệu để chứng minh năng lực thực hiện hợp đồng của nhà thầu: có yêu cầu giấy phép bán hàng, giấy ủy quyền bán hàng của nhà sản xuất hoặc của đại lý phân phối hoặc giấy chứng nhận quan hệ đối tác hoặc giấy cam kết hỗ trợ kỹ thuật, bảo hành
+    của nhà sản xuất hoặc của đại lý phân phối hoặc tài liệu khác có giá trị tương đương (sau đây gọi là giấy phép bán hàng).'
+  nguon: https://baodauthau.vn/cac-hsmt-phat-hanh-ngay-1512-co-noi-dung-can-luu-y-post215920.html
+- goi: Mua sắm xe ô tô phục vụ công tác chung
+  loai: HSMT-GIAYPHEP-BANHANG
+  cau: 'yêu cầu về tài liệu để chứng minh năng lực thực hiện hợp đồng của nhà thầu: có yêu cầu giấy phép bán hàng, giấy ủy quyền bán hàng của nhà sản xuất hoặc của đại lý phân phối hoặc giấy chứng nhận quan hệ đối tác hoặc giấy cam kết hỗ trợ kỹ thuật, bảo hành
+    của nhà sản xuất hoặc của đại lý phân phối hoặc tài liệu khác có giá trị tương đương (sau đây gọi là giấy phép bán hàng).'
+  nguon: https://baodauthau.vn/cac-hsmt-phat-hanh-ngay-1512-co-noi-dung-can-luu-y-post215920.html
+- goi: Mua ô tô 7 chỗ
+  loai: HSMT-GIAYPHEP-BANHANG
+  cau: 'yêu cầu về tài liệu để chứng minh năng lực thực hiện hợp đồng của nhà thầu: có yêu cầu giấy phép bán hàng, giấy ủy quyền bán hàng của nhà sản xuất hoặc của đại lý phân phối hoặc giấy chứng nhận quan hệ đối tác hoặc giấy cam kết hỗ trợ kỹ thuật, bảo hành
+    của nhà sản xuất hoặc của đại lý phân phối hoặc tài liệu khác có giá trị tương đương (sau đây gọi là giấy phép bán hàng).'
+  nguon: https://baodauthau.vn/cac-hsmt-phat-hanh-ngay-21122026-co-noi-dung-can-luu-y-post216382.html
+- goi: MS.01
+  loai: hop_dong_tt
+  yeu_cau: 1395797500
+  gia: 1521752000
+  nguon: https://baodauthau.vn/cac-hsmt-phat-hanh-ngay-21122026-co-noi-dung-can-luu-y-post216382.html
+- goi: Mua xe cẩu tải 13 tấn phục vụ hoạt động sản xuất kinh doanh của Công ty PVChem-ITS
+  loai: hop_dong_tt
+  yeu_cau: 2365300000
+  gia: 3379814815
+  nguon: https://baodauthau.vn/cac-hsmt-phat-hanh-ngay-21122026-co-noi-dung-can-luu-y-post216382.html
+- goi: Trang bị hệ thống Camera quan sát kho tiền và trụ sở làm việc NHNN Chi nhánh Khu vực 6 tại Quảng Ninh
+  loai: hop_dong_tt
+  yeu_cau: 1100000000
+  gia: 2062651721
+  nguon: https://baodauthau.vn/cac-hsmt-phat-hanh-ngay-21122026-co-noi-dung-can-luu-y-post216382.html
+- goi: TH2.G09 Xây lắp đường dây và TBA 110kV
+  loai: hop_dong_tt
+  yeu_cau: 32000000000
+  gia: 62694500135
+  nguon: https://baodauthau.vn/cac-hsmt-phat-hanh-ngay-21122026-co-noi-dung-can-luu-y-post216382.html
+- goi: Xây lắp + thiết bị
+  loai: HSMT-UYTIN-KYTHUAT
+  cau: 'Uy tín của nhà thầu thông qua việc tham dự thầu (không thương thảo hợp đồng, có quyết định trúng thầu nhưng không tiến hành hoàn thiện, ký kết hợp đồng,…) và thực hiện các hợp đồng tương tự trước đó trong vòng 05 năm trở lại đây. Thông tin về kết quả thực
+    hiện hợp đồng gói thầu xây lắp, EPC, EC, PC của nhà thầu theo quy định tại Điều 19 và Điều 20 của Nghị định số 214/2025/NĐ-CP. - Có văn bản cam kết kèm theo: a) Nhà thầu không tiến hành hoặc từ chối đối chiếu tài liệu hoặc đã đối chiếu tài liệu nhưng từ chối
+    hoặc không ký biên bản đối chiếu tài liệu trong thời gian có hiệu lực của hồ sơ dự thầu, hồ sơ đề xuất khi được mời đối chiếu tài liệu; b) Nhà thầu không tiến hành hoặc từ chối thương thảo hợp đồng (nếu có) hoặc đã tiến hành nhưng từ chối hoặc không ký kết biên
+    bản thương thảo hợp đồng trong thời gian có hiệu lực của hồ sơ dự thầu, hồ sơ đề xuất khi được mời vào thương thảo hợp đồng, trừ trường hợp quy định tại khoản 7 Điều 45 của Nghị định này; c) Nhà thầu được lựa chọn trúng thầu nhưng không tiến hành hoặc từ chối
+    tiến hành hoàn thiện hợp đồng, thỏa thuận khung hoặc không ký kết hợp đồng, thỏa thuận khung, trừ trường hợp quy định tại khoản 4 Điều 34 của Nghị định này; d) Nhà thầu rút hồ sơ dự thầu, hồ sơ đề xuất sau thời điểm đóng thầu và trong thời gian có hiệu lực của
+    hồ sơ dự thầu, hồ sơ đề xuất; e) Nhà thầu không nộp bản gốc bảo đảm dự thầu theo yêu cầu của chủ đầu tư hoặc không nộp tiền mặt, séc bảo chi, thư bảo lãnh dự thầu hoặc giấy chứng nhận bảo hiểm bảo lãnh theo quy định của pháp luật về đấu thầu; g) Nhà thầu không
+    thực hiện biện pháp bảo đảm thực hiện hợp đồng; h) Nhà thầu từ chối hoặc không xác nhận về việc chấp thuận được trao hợp đồng trong thời gian tối đa 03 ngày làm việc kể từ ngày chủ đầu tư mời nhà thầu xác nhận về việc chấp thuận được trao hợ'
+  nguon: https://baodauthau.vn/cac-hsmt-phat-hanh-ngay-21122026-co-noi-dung-can-luu-y-post216382.html
+- goi: Mua sắm bổ sung trang thiết bị các trường học trên địa xã Bù Đăng năm 2026
+  loai: HSMT-GIAYPHEP-BANHANG
+  cau: 'yêu cầu về tài liệu để chứng minh năng lực thực hiện hợp đồng của nhà thầu: có yêu cầu giấy phép bán hàng, giấy ủy quyền bán hàng của nhà sản xuất hoặc của đại lý phân phối hoặc giấy chứng nhận quan hệ đối tác hoặc giấy cam kết hỗ trợ kỹ thuật, bảo hành
+    của nhà sản xuất hoặc của đại lý phân phối hoặc tài liệu khác có giá trị tương đương (sau đây gọi là giấy phép bán hàng).'
+  nguon: https://baodauthau.vn/cac-hsmt-phat-hanh-ngay-tu-ngay-1812-den-ngay-20122026-co-noi-dung-can-luu-y-post216292.html
+- goi: Đầu tư thay thế 01 hệ thống máy in kỹ thuật số 4 màu
+  loai: HSMT-GIAYPHEP-BANHANG
+  cau: 'yêu cầu về tài liệu để chứng minh năng lực thực hiện hợp đồng của nhà thầu: có yêu cầu giấy phép bán hàng, giấy ủy quyền bán hàng của nhà sản xuất hoặc của đại lý phân phối hoặc giấy chứng nhận quan hệ đối tác hoặc giấy cam kết hỗ trợ kỹ thuật, bảo hành
+    của nhà sản xuất hoặc của đại lý phân phối hoặc tài liệu khác có giá trị tương đương (sau đây gọi là giấy phép bán hàng).'
+  nguon: https://baodauthau.vn/cac-hsmt-phat-hanh-ngay-tu-ngay-1812-den-ngay-20122026-co-noi-dung-can-luu-y-post216292.html
+- goi: Mua sắm sách in đợt 1 theo đề cương môn học chương trình đào tạo năm 2025 - các ngành Kỹ thuật - Công nghệ
+  loai: HSMT-UYTIN-KYTHUAT
+  cau: không tiến hành hoặc từ chối đối chiếu tài liệu hoặc đã đối chiếu tài liệu nhưng từ chối hoặc không ký biên bản đối chiếu tài liệu trong thời gian có hiệu lực của hồ sơ dự thầu, hồ sơ đề xuất khi được mời đối chiếu tài liệu; b) Nhà thầu không tiến hành hoặc
+    từ chối thương thảo hợp đồng (nếu có) hoặc đã tiến hành nhưng từ chối hoặc không ký kết biên bản thương thảo hợp đồng trong thời gian có hiệu lực của hồ sơ dự thầu, hồ sơ đề xuất khi được mời vào thương thảo hợp đồng, trừ trường hợp quy định tại khoản 7 Điều
+    45 của Nghị định 214/2025/NĐ-CP; c) Nhà thầu được lựa chọn trúng thầu nhưng không tiến hành hoặc từ chối tiến hành hoàn thiện hợp đồng, thỏa thuận khung hoặc không ký kết hợp đồng, thỏa thuận khung, trừ trường hợp quy định tại khoản 4 Điều 34 của Nghị định 214/2025/NĐ-CP;
+    d) Nhà thầu đã ký thỏa thuận khung nhưng không tiến hành hoặc từ chối hoàn thiện hợp đồng hoặc không ký kết hợp đồng; đ) Nhà thầu rút hồ sơ dự thầu, hồ sơ đề xuất sau thời điểm đóng thầu và trong thời gian có hiệu lực của hồ sơ dự thầu, hồ sơ đề xuất; e) Nhà
+    thầu không nộp bản gốc bảo đảm dự thầu theo yêu cầu của chủ đầu tư hoặc không nộp tiền mặt, séc bảo chi, thư bảo lãnh dự thầu hoặc giấy chứng nhận bảo hiểm bảo lãnh theo quy định của pháp luật về đấu thầu; g) Nhà thầu không thực hiện biện pháp bảo đảm thực hiện
+    hợp đồng; h) Nhà thầu từ chối hoặc không xác nhận về việc chấp thuận được trao hợp đồng trong thời gian tối đa 03 ngày làm việc kể từ ngày chủ đầu tư mời nhà thầu xác nhận về việc chấp thuận được trao hợp đồng trên Hệ thống mạng đấu thầu quốc gia hoặc đã trúng
+    thầu nhưng không thực hiện theo cam kết trong đơn dự thầu đối với chào giá trực tuyến rút gọn. Đạt Không đáp ứng yêu cầu nêu trên. Không đạt
+  nguon: https://baodauthau.vn/cac-hsmt-phat-hanh-ngay-tu-ngay-1812-den-ngay-20122026-co-noi-dung-can-luu-y-post216292.html
+- goi: 'Mua sắm sách in đợt 1 theo đề cương môn học chương trình đào tạo năm 2025 - các ngành Kinh tế - Xã hội - Nhân '
+  loai: HSMT-UYTIN-KYTHUAT
+  cau: không tiến hành hoặc từ chối đối chiếu tài liệu hoặc đã đối chiếu tài liệu nhưng từ chối hoặc không ký biên bản đối chiếu tài liệu trong thời gian có hiệu lực của hồ sơ dự thầu, hồ sơ đề xuất khi được mời đối chiếu tài liệu; b) Nhà thầu không tiến hành hoặc
+    từ chối thương thảo hợp đồng (nếu có) hoặc đã tiến hành nhưng từ chối hoặc không ký kết biên bản thương thảo hợp đồng trong thời gian có hiệu lực của hồ sơ dự thầu, hồ sơ đề xuất khi được mời vào thương thảo hợp đồng, trừ trường hợp quy định tại khoản 7 Điều
+    45 của Nghị định 214/2025/NĐ-CP; c) Nhà thầu được lựa chọn trúng thầu nhưng không tiến hành hoặc từ chối tiến hành hoàn thiện hợp đồng, thỏa thuận khung hoặc không ký kết hợp đồng, thỏa thuận khung, trừ trường hợp quy định tại khoản 4 Điều 34 của Nghị định 214/2025/NĐ-CP;
+    d) Nhà thầu đã ký thỏa thuận khung nhưng không tiến hành hoặc từ chối hoàn thiện hợp đồng hoặc không ký kết hợp đồng; đ) Nhà thầu rút hồ sơ dự thầu, hồ sơ đề xuất sau thời điểm đóng thầu và trong thời gian có hiệu lực của hồ sơ dự thầu, hồ sơ đề xuất; e) Nhà
+    thầu không nộp bản gốc bảo đảm dự thầu theo yêu cầu của chủ đầu tư hoặc không nộp tiền mặt, séc bảo chi, thư bảo lãnh dự thầu hoặc giấy chứng nhận bảo hiểm bảo lãnh theo quy định của pháp luật về đấu thầu; g) Nhà thầu không thực hiện biện pháp bảo đảm thực hiện
+    hợp đồng; h) Nhà thầu từ chối hoặc không xác nhận về việc chấp thuận được trao hợp đồng trong thời gian tối đa 03 ngày làm việc kể từ ngày chủ đầu tư mời nhà thầu xác nhận về việc chấp thuận được trao hợp đồng trên Hệ thống mạng đấu thầu quốc gia hoặc đã trúng
+    thầu nhưng không thực hiện theo cam kết trong đơn dự thầu đối với chào giá trực tuyến rút gọn. Đạt Không đáp ứng yêu cầu nêu trên. Không đạt
+  nguon: https://baodauthau.vn/cac-hsmt-phat-hanh-ngay-tu-ngay-1812-den-ngay-20122026-co-noi-dung-can-luu-y-post216292.html
+- goi: Sửa chữa trang thiết bị bảo đảm cho các dây chuyền tại Nhà máy A34
+  loai: HSMT-UYTIN-KYTHUAT
+  cau: Uy tín trong việc tham dự thầu. - Nhà thầu không tiến hành hoặc từ chối đối chiếu tài liệu hoặc đã đối chiếu tài liệu nhưng từ chối hoặc không ký biên bản đối chiếu tài liệu trong thời gian có hiệu lực của hồ sơ dự thầu, hồ sơ đề xuất khi được mời đối chiếu
+    tài liệu; - Nhà thầu không tiến hành hoặc từ chối thương thảo hợp đồng (nếu có) hoặc đã tiến hành nhưng từ chối hoặc không ký kết biên bản thương thảo hợp đồng trong thời gian có hiệu lực của hồ sơ dự thầu, hồ sơ đề xuất khi được mời vào thương thảo hợp đồng,
+    trừ trường hợp quy định tại khoản 7 Điều 45 của Nghị định số 214/2025/NĐ-CP; - Nhà thầu được lựa chọn trúng thầu nhưng không tiến hành hoặc từ chối tiến hành hoàn thiện hợp đồng, thỏa thuận khung hoặc không ký kết hợp đồng, thỏa thuận khung, trừ trường hợp quy
+    định tại khoản 4 Điều 34 của Nghị định số 214/2025/NĐ-CP; - Nhà thầu đã ký thỏa thuận khung nhưng không tiến hành hoặc từ chối hoàn thiện hợp đồng hoặc không ký kết hợp đồng; - Nhà thầu rút hồ sơ dự thầu, hồ sơ đề xuất sau thời điểm đóng thầu và trong thời gian
+    có hiệu lực của hồ sơ dự thầu, hồ sơ đề xuất; - Nhà thầu không nộp bản gốc bảo đảm dự thầu theo yêu cầu của chủ đầu tư hoặc không nộp tiền mặt, séc bảo chi, thư bảo lãnh dự thầu hoặc giấy chứng nhận bảo hiểm bảo lãnh theo quy định của pháp luật về đấu thầu;
+    - Nhà thầu không thực hiện biện pháp bảo đảm thực hiện hợp đồng; - Nhà thầu từ chối hoặc không xác nhận về việc chấp thuận được trao hợp đồng trong thời gian tối đa 03 ngày làm việc kể từ ngày chủ đầu tư mời nhà thầu xác nhận về việc chấp thuận được trao hợp
+    đồng trên Hệ thống mạng đấu thầu quốc gia hoặc đã trúng thầu nhưng không thực hiện theo cam kết trong đơn dự thầu đối với chào giá trực tuyến rút gọn; - Nhà thầu không bố trí được nhân sự chủ chốt, thiết bị thi công chủ yếu để thực hiện gói t
+  nguon: https://baodauthau.vn/cac-hsmt-phat-hanh-ngay-tu-ngay-1812-den-ngay-20122026-co-noi-dung-can-luu-y-post216292.html
+- goi: 04 Toàn bộ phần thi công xây dựng và đảm bảo an toàn giao thông
+  loai: HSMT-UYTIN-KYTHUAT
+  cau: không tiến hành hoặc từ chối tiến hành đối chiếu tài liệu, thương thảo hợp đồng (nếu có). + Không có trường hợp đã đối chiếu tài liệu, thương thảo hợp đồng (nếu có) nhưng từ chối hoặc không ký kết biên bản thương thảo hợp đồng, thỏa thuận khung. + Không có
+    trường hợp được lựa chọn trúng thầu nhưng không tiến hành hoặc từ chối tiến hành hoàn thiện hợp đồng, thỏa thuận khung hoặc không ký kết hợp đồng, thỏa thuận khung. + Không có hợp đồng tương tự chậm tiến độ hoặc bỏ dở do lỗi của nhà thầu. + Không có tên trong
+    danh sách nhà thầu vi phạm trên Hệ thống mạng đấu thầu quốc gia. Đạt - Không đáp ứng hoặc không có cam kết theo yêu cầu. Không đạt
+  nguon: https://baodauthau.vn/cac-hsmt-phat-hanh-ngay-tu-ngay-1812-den-ngay-20122026-co-noi-dung-can-luu-y-post216292.html
+- goi: Mua sắm vật tư hàng hóa
+  loai: hop_dong_tt
+  yeu_cau: 972201175
+  gia: 1854402350
+  nguon: https://twitter.com/intent/tweet?url=https://baodauthau.vn/cac-hsmt-phat-hanh-tu-ngay-0412-den-0512-co-noi-dung-can-luu-y-post214960.html
+- goi: Nâng cấp hệ thống WiFi tập trung tại tòa nhà 8 tầng số 57A Huỳnh Thúc Kháng
+  loai: hop_dong_tt
+  yeu_cau: 647375050
+  gia: 998807220
+  nguon: https://twitter.com/intent/tweet?url=https://baodauthau.vn/cac-hsmt-phat-hanh-tu-ngay-0412-den-0512-co-noi-dung-can-luu-y-post214960.html
+- goi: 39/26/PCTL-PTV Cung cấp dịch vụ bảo vệ, lái xe, vệ sinh tại các trụ sở Công ty năm 2027, 2028
+  loai: hop_dong_tt
+  yeu_cau: 3267057364
+  gia: 4667224804
+  nguon: https://twitter.com/intent/tweet?url=https://baodauthau.vn/cac-hsmt-phat-hanh-tu-ngay-0412-den-0512-co-noi-dung-can-luu-y-post214960.html
+- goi: 08 Thi công xây dựng và lắp đặt thiết bị công trình (bao gồm chi phí xử lý chất thải rắn)
+  loai: hop_dong_tt
+  yeu_cau: 20252000000
+  gia: 34501395000
+  nguon: https://twitter.com/intent/tweet?url=https://baodauthau.vn/cac-hsmt-phat-hanh-tu-ngay-0412-den-0512-co-noi-dung-can-luu-y-post214960.html
+- goi: Xây lắp 02
+  loai: hop_dong_tt
+  yeu_cau: 7243090000
+  gia: 14252406909
+  nguon: https://twitter.com/intent/tweet?url=https://baodauthau.vn/cac-hsmt-phat-hanh-tu-ngay-0412-den-0512-co-noi-dung-can-luu-y-post214960.html
+- goi: 03 Mua sắm và lắp đặt thiết bị công trình thuộc Dự án Lắp đặt hệ thống điều hòa tại các cơ sở giáo dục công lậ
+  loai: HSMT-GIAYPHEP-BANHANG
+  cau: 'yêu cầu về tài liệu để chứng minh năng lực thực hiện hợp đồng của nhà thầu: có yêu cầu giấy phép bán hàng, giấy ủy quyền bán hàng của nhà sản xuất hoặc của đại lý phân phối hoặc giấy chứng nhận quan hệ đối tác hoặc giấy cam kết hỗ trợ kỹ thuật, bảo hành
+    của nhà sản xuất hoặc của đại lý phân phối hoặc tài liệu khác có giá trị tương đương (sau đây gọi là giấy phép bán hàng).'
+  nguon: https://twitter.com/intent/tweet?url=https://baodauthau.vn/cac-hsmt-phat-hanh-tu-ngay-0412-den-0512-co-noi-dung-can-luu-y-post214960.html
+- goi: Mua xe ô tô phục vụ công tác chung
+  loai: HSMT-GIAYPHEP-BANHANG
+  cau: 'yêu cầu về tài liệu để chứng minh năng lực thực hiện hợp đồng của nhà thầu: có yêu cầu giấy phép bán hàng, giấy ủy quyền bán hàng của nhà sản xuất hoặc của đại lý phân phối hoặc giấy chứng nhận quan hệ đối tác hoặc giấy cam kết hỗ trợ kỹ thuật, bảo hành
+    của nhà sản xuất hoặc của đại lý phân phối hoặc tài liệu khác có giá trị tương đương (sau đây gọi là giấy phép bán hàng).'
+  nguon: https://twitter.com/intent/tweet?url=https://baodauthau.vn/cac-hsmt-phat-hanh-tu-ngay-1112-den-ngay-1312-co-noi-dung-can-luu-y-post215669.html
+- goi: Mua sắm 01 xe ô tô 07 hoặc 08 chỗ ngồi, 02 cầu phục vụ công tác chung của Đảng ủy Các cơ quan Đảng thành phố Đ
+  loai: HSMT-GIAYPHEP-BANHANG
+  cau: 'yêu cầu về tài liệu để chứng minh năng lực thực hiện hợp đồng của nhà thầu: có yêu cầu giấy phép bán hàng, giấy ủy quyền bán hàng của nhà sản xuất hoặc của đại lý phân phối hoặc giấy chứng nhận quan hệ đối tác hoặc giấy cam kết hỗ trợ kỹ thuật, bảo hành
+    của nhà sản xuất hoặc của đại lý phân phối hoặc tài liệu khác có giá trị tương đương (sau đây gọi là giấy phép bán hàng).'
+  nguon: https://twitter.com/intent/tweet?url=https://baodauthau.vn/cac-hsmt-phat-hanh-tu-ngay-1112-den-ngay-1312-co-noi-dung-can-luu-y-post215669.html
+- goi: Máy sắm máy tính xách tay (laptop) cấu hình cao cho công việc văn phòng
+  loai: HSMT-GIAYPHEP-BANHANG
+  cau: 'yêu cầu về tài liệu để chứng minh năng lực thực hiện hợp đồng của nhà thầu: có yêu cầu giấy phép bán hàng, giấy ủy quyền bán hàng của nhà sản xuất hoặc của đại lý phân phối hoặc giấy chứng nhận quan hệ đối tác hoặc giấy cam kết hỗ trợ kỹ thuật, bảo hành
+    của nhà sản xuất hoặc của đại lý phân phối hoặc tài liệu khác có giá trị tương đương (sau đây gọi là giấy phép bán hàng).'
+  nguon: https://twitter.com/intent/tweet?url=https://baodauthau.vn/cac-hsmt-phat-hanh-tu-ngay-1112-den-ngay-1312-co-noi-dung-can-luu-y-post215669.html
+- goi: Xây lắp và thiết bị
+  loai: HSMT-UYTIN-KYTHUAT
+  cau: 'Uy tín của nhà thầu thông qua việc tham dự thầu (không thương thảo hợp đồng, có quyết định trúng thầu nhưng không tiến hành hoàn thiện, ký kết hợp đồng,…) và thực hiện các hợp đồng tương tự trước đó trong vòng 05 năm trở lại đây. Thông tin về kết quả thực
+    hiện hợp đồng gói thầu xây lắp, EPC, EC, PC của nhà thầu theo quy định tại Điều 19 và Điều 20 của Nghị định số 214/2025/NĐ-CP - Có văn bản cam kết kèm theo: a) Nhà thầu không tiến hành hoặc từ chối đối chiếu tài liệu hoặc đã đối chiếu tài liệu nhưng từ chối
+    hoặc không ký biên bản đối chiếu tài liệu trong thời gian có hiệu lực của hồ sơ dự thầu, hồ sơ đề xuất khi được mời đối chiếu tài liệu; b) Nhà thầu không tiến hành hoặc từ chối thương thảo hợp đồng (nếu có) hoặc đã tiến hành nhưng từ chối hoặc không ký kết biên
+    bản thương thảo hợp đồng trong thời gian có hiệu lực của hồ sơ dự thầu, hồ sơ đề xuất khi được mời vào thương thảo hợp đồng, trừ trường hợp quy định tại khoản 7 Điều 45 của Nghị định này; c) Nhà thầu được lựa chọn trúng thầu nhưng không tiến hành hoặc từ chối
+    tiến hành hoàn thiện hợp đồng, thỏa thuận khung hoặc không ký kết hợp đồng, thỏa thuận khung, trừ trường hợp quy định tại khoản 4 Điều 34 của Nghị định này; d) Nhà thầu rút hồ sơ dự thầu, hồ sơ đề xuất sau thời điểm đóng thầu và trong thời gian có hiệu lực của
+    hồ sơ dự thầu, hồ sơ đề xuất; e) Nhà thầu không nộp bản gốc bảo đảm dự thầu theo yêu cầu của chủ đầu tư hoặc không nộp tiền mặt, séc bảo chi, thư bảo lãnh dự thầu hoặc giấy chứng nhận bảo hiểm bảo lãnh theo quy định của pháp luật về đấu thầu; g) Nhà thầu không
+    thực hiện biện pháp bảo đảm thực hiện hợp đồng; h) Nhà thầu từ chối hoặc không xác nhận về việc chấp thuận được trao hợp đồng trong thời gian tối đa 03 ngày làm việc kể từ ngày chủ đầu tư mời nhà thầu xác nhận về việc chấp thuận được trao hợp'
+  nguon: https://twitter.com/intent/tweet?url=https://baodauthau.vn/cac-hsmt-phat-hanh-tu-ngay-1112-den-ngay-1312-co-noi-dung-can-luu-y-post215669.html
+- goi: 01 Thi công xây dựng công trình
+  loai: HSMT-UYTIN-KYTHUAT
+  cau: 'Uy tín của nhà thầu trong việc tham dự thầu trong thời gian 03 năm tính đến thời điểm đóng thầu (2023, 2024, 2025) bao gồm thông tin về các hành vi vi phạm trong quá trình tham dự thầu quy định tại khoản 1 Điều 20 Nghị định số 214/2025/NĐ-CP ngày 04/08/2025
+    của Chính phủ. Nhà thầu có cam kết không có một trong các hành vi trong việc tham dự thầu, Trừ trường hợp nhà thầu đồng thời được xếp thứ nhất ở nhiều gói thầu hoặc do bất khả kháng, cụ thể như sau: a) Nhà thầu không tiến hành hoặc từ chối đối chiếu tài liệu
+    hoặc đã đối chiếu tài liệu nhưng từ chối hoặc không ký biên bản đối chiếu tài liệu trong thời gian có hiệu lực của hồ sơ dự thầu, hồ sơ đề xuất khi được mời đối chiếu tài liệu; b) Nhà thầu không tiến hành hoặc từ chối thương thảo hợp đồng (nếu có) hoặc đã tiến
+    hành nhưng từ chối hoặc không ký kết biên bản thương thảo hợp đồng trong thời gian có hiệu lực của hồ sơ dự thầu, hồ sơ đề xuất khi được mời vào thương thảo hợp đồng, trừ trường hợp quy định tại khoản 7 Điều 45 của Nghị định này; c) Nhà thầu được lựa chọn trúng
+    thầu nhưng không tiến hành hoặc từ chối tiến hành hoàn thiện hợp đồng, thỏa thuận khung hoặc không ký kết hợp đồng, thỏa thuận khung, trừ trường hợp quy định tại khoản 4 Điều 34 của Nghị định này; d) Nhà thầu đã ký thỏa thuận khung nhưng không tiến hành hoặc
+    từ chối hoàn thiện hợp đồng hoặc không ký kết hợp đồng; đ) Nhà thầu rút hồ sơ dự thầu, hồ sơ đề xuất sau thời điểm đóng thầu và trong thời gian có hiệu lực của hồ sơ dự thầu, hồ sơ đề xuất; e) Nhà thầu không nộp bản gốc bảo đảm dự thầu theo yêu cầu của chủ đầu
+    tư hoặc không nộp tiền mặt, séc bảo chi, thư bảo lãnh dự thầu hoặc giấy chứng nhận bảo hiểm bảo lãnh theo quy định của pháp luật về đấu thầu; g) Nhà thầu không thực hiện biện pháp bảo đảm thực hiện hợp đồng; h) Nhà thầu từ chối hoặc không x'
+  nguon: https://twitter.com/intent/tweet?url=https://baodauthau.vn/cac-hsmt-phat-hanh-tu-ngay-1112-den-ngay-1312-co-noi-dung-can-luu-y-post215669.html
+- goi: 17 Thi công xây dựng công trình
+  loai: HSMT-UYTIN-KYTHUAT
+  cau: không tiến hành hoặc từ chối đối chiếu tài liệu hoặc đã đối chiếu tài liệu nhưng từ chối hoặc không ký biên bản đối chiếu tài liệu; không tiến hành hoặc từ chối thương thảo hợp đồng (nếu có) trong thời gian có hiệu lực của hồ sơ dự thầu, hồ sơ đề xuất khi
+    được mời vào đối chiếu tài liệu, thương thảo hợp đồng (nếu có); - Nhà thầu đã đối chiếu tài liệu, thương thảo hợp đồng (nếu có) nhưng từ chối hoặc không ký kết biên bản thương thảo hợp đồng, trừ trường hợp quy định tại khoản 7 Điều 45 của Nghị định số 214/2025/NĐ-CP;
+    - Nhà thầu được lựa chọn trúng thầu nhưng không tiến hành hoặc từ chối tiến hành hoàn thiện hợp đồng, thỏa thuận khung hoặc không ký kết hợp đồng, thỏa thuận khung, trừ trường hợp quy định tại khoản 4 Điều 34 Nghị định số 214/2025/NĐ-CP; - Nhà thầu đã ký thỏa
+    thuận khung nhưng không tiến hành hoặc từ chối hoàn thiện hợp đồng hoặc không ký kết hợp đồng. Đạt Nhà thầu thuộc một trong các trường hợp nêu trên thì đánh giá là Không đạt. Không đạt
+  nguon: https://twitter.com/intent/tweet?url=https://baodauthau.vn/cac-hsmt-phat-hanh-tu-ngay-1112-den-ngay-1312-co-noi-dung-can-luu-y-post215669.html
+- goi: 02 Mua sắm tài sản, trang thiết bị Trường Mầm non Hùng Vương
+  loai: HSMT-UYTIN-KYTHUAT
+  cau: không tiến hành hoặc từ chối đối chiếu tài liệu, thương thảo hợp đồng (nếu có) trong thời gian có hiệu lực của hồ sơ dự thầu, hồ sơ đề xuất khi được mời vào đối chiếu tài liệu, thương thảo hợp đồng (nếu có); - Nhà thầu đã đối chiếu tài liệu, thương thảo hợp
+    đồng (nếu có) nhưng từ chối hoặc không ký kết biên bản thương thảo hợp đồng, trừ trường hợp quy định tại khoản 8 Điều 43 của Nghị định 24/2024/NĐ-CP ngày 27/02/2024; - Nhà thầu được lựa chọn trúng thầu nhưng không tiến hành hoặc từ chối tiến hành hoàn thiện
+    hợp đồng, thỏa thuận khung hoặc không ký kết hợp đồng, thỏa thuận khung; - Nhà thầu đã ký thỏa thuận khung nhưng không tiến hành hoặc từ chối hoàn thiện hợp đồng hoặc không ký kết hợp đồng. Đạt Nhà thầu không đáp ứng một trong các yêu cầu trên. Không đạt
+  nguon: https://twitter.com/intent/tweet?url=https://baodauthau.vn/cac-hsmt-phat-hanh-tu-ngay-1112-den-ngay-1312-co-noi-dung-can-luu-y-post215669.html
+- goi: 2 Mua sắm tài sản, trang thiết bị Trường Tiểu học Hùng Vương
+  loai: HSMT-UYTIN-KYTHUAT
+  cau: không tiến hành hoặc từ chối đối chiếu tài liệu, thương thảo hợp đồng (nếu có) trong thời gian có hiệu lực của hồ sơ dự thầu, hồ sơ đề xuất khi được mời vào đối chiếu tài liệu, thương thảo hợp đồng (nếu có); - Nhà thầu đã đối chiếu tài liệu, thương thảo hợp
+    đồng (nếu có) nhưng từ chối hoặc không ký kết biên bản thương thảo hợp đồng, trừ trường hợp quy định tại khoản 8 Điều 43 của Nghị định 24/2024/NĐ-CP ngày 27/02/2024; - Nhà thầu được lựa chọn trúng thầu nhưng không tiến hành hoặc từ chối tiến hành hoàn thiện
+    hợp đồng, thỏa thuận khung hoặc không ký kết hợp đồng, thỏa thuận khung; - Nhà thầu đã ký thỏa thuận khung nhưng không tiến hành hoặc từ chối hoàn thiện hợp đồng hoặc không ký kết hợp đồng. Đạt Nhà thầu không đáp ứng một trong các yêu cầu trên. Không đạt
+  nguon: https://twitter.com/intent/tweet?url=https://baodauthau.vn/cac-hsmt-phat-hanh-tu-ngay-1112-den-ngay-1312-co-noi-dung-can-luu-y-post215669.html
+- goi: Mua sắm lắp đặt thiết bị
+  loai: HSMT-UYTIN-KYTHUAT
+  cau: 'không tiến hành hoặc từ chối đối chiếu tài liệu hoặc đã đối chiếu tài liệu nhưng từ chối hoặc không ký biên bản đối chiếu tài liệu trong thời gian có hiệu lực của hồ sơ dự thầu, hồ sơ đề xuất khi được mời đối chiếu tài liệu; - Nhà thầu không tiến hành hoặc
+    từ chối thương thảo hợp đồng (nếu có) hoặc đã tiến hành nhưng từ chối hoặc không ký kết biên bản thương thảo hợp đồng trong thời gian có hiệu lực của hồ sơ dự thầu, hồ sơ đề xuất khi được mời vào thương thảo hợp đồng, trừ trường hợp quy định tại khoản 7 Điều
+    45 của Nghị định này; - Nhà thầu được lựa chọn trúng thầu nhưng không tiến hành hoặc từ chối tiến hành hoàn thiện hợp đồng, thỏa thuận khung hoặc không ký kết hợp đồng, thỏa thuận khung, trừ trường hợp quy định tại khoản 4 Điều 34 của Nghị định này; - Nhà thầu
+    đã ký thỏa thuận khung nhưng không tiến hành hoặc từ chối hoàn thiện hợp đồng hoặc không ký kết hợp đồng; - Nhà thầu rút hồ sơ dự thầu, hồ sơ đề xuất sau thời điểm đóng thầu và trong thời gian có hiệu lực của hồ sơ dự thầu, hồ sơ đề xuất; - Nhà thầu không nộp
+    bản gốc bảo đảm dự thầu theo yêu cầu của chủ đầu tư hoặc không nộp tiền mặt, séc bảo chi, thư bảo lãnh dự thầu hoặc giấy chứng nhận bảo hiểm bảo lãnh theo quy định của pháp luật về đấu thầu; - Nhà thầu không thực hiện biện pháp bảo đảm thực hiện hợp đồng; -
+    Nhà thầu từ chối hoặc không xác nhận về việc chấp thuận được trao hợp đồng trong thời gian tối đa 03 ngày làm việc kể từ ngày chủ đầu tư mời nhà thầu xác nhận về việc chấp thuận được trao hợp đồng trên Hệ thống mạng đấu thầu quốc gia hoặc đã trúng thầu nhưng
+    không thực hiện theo cam kết trong đơn dự thầu đối với chào giá trực tuyến rút gọn; - Nhà thầu không bố trí được nhân sự chủ chốt, thiết bị thi công chủ yếu để thực hiện gói thầu xây lắp, PC, phần xây lắp trong gói thầu EC theo cam kết trong đơn '
+  nguon: https://twitter.com/intent/tweet?url=https://baodauthau.vn/cac-hsmt-phat-hanh-tu-ngay-1112-den-ngay-1312-co-noi-dung-can-luu-y-post215669.html
+- goi: Gói thầu số 04 Thi công xây dựng + cung cấp, lắp đặt thiết bị
+  loai: HSMT-UYTIN-KYTHUAT
+  cau: 'Uy tín về việc tham dự thầu. Uy tín về việc tham dự thầu từ năm 2024 đến thời điểm đóng thầu. Nhà thầu có bản cam kết về uy tín trong việc tham dự thầu không vi phạm các nội dung sau: a) Nhà thầu không tiến hành hoặc từ chối đối chiếu tài liệu, thương thảo
+    hợp đồng (nếu có) trong thời gian có hiệu lực của hồ sơ dự thầu, hồ sơ đề xuất khi được mời vào đối chiếu tài liệu, thương thảo hợp đồng (nếu có); b) Nhà thầu đã đối chiếu tài liệu, thương thảo hợp đồng (nếu có) nhưng từ chối hoặc không ký kết biên bản thương
+    thảo hợp đồng, trừ trường hợp quy định tại khoản 7 Điều 45 của Nghị 214/2025/NĐ-CP; c) Nhà thầu được lựa chọn trúng thầu nhưng không tiến hành hoặc từ chối tiến hành hoàn thiện hợp đồng, thỏa thuận khung hoặc không ký kết hợp đồng, thỏa thuận khung. Đạt Không
+    đáp ứng yêu cầu trên. Không đạt'
+  nguon: https://baodauthau.vn/ve-tieu-chi-cham-thau-thuong-thao-ky-ket-cac-hsmt-phat-hanh-ngay-1512-co-noi-dung-can-luu-y-post215922.html
+- goi: 2027-XL-04 Thi công xây lắp và cung cấp VTTB cho công trình Sửa chữa lớn Trạm biến áp trên địa bàn QLVH của Cô
+  loai: HSMT-UYTIN-KYTHUAT
+  cau: Uy tín của nhà thầu thông qua việc tham dự thầu. + Nhà thầu không tiến hành hoặc từ chối đối chiếu tài liệu, thương thảo hợp đồng (nếu có) trong thời gian có hiệu lực của hồ sơ dự thầu khi được mời vào đối chiếu tài liệu, thương thảo hợp đồng (nếu có). +
+    Nhà thầu đã đối chiếu tài liệu, thương thảo hợp đồng (nếu có) nhưng từ chối hoặc không ký biên bản thương thảo hợp đồng, + Nhà thầu được lựa chọn trúng thầu nhưng không tiến hành hoặc từ chối tiến hành hoàn thiện hợp đồng hoặc không ký kết hợp đồng. Đạt Không
+    thuộc trường hợp trên. Không đạt
+  nguon: https://baodauthau.vn/ve-tieu-chi-cham-thau-thuong-thao-ky-ket-cac-hsmt-phat-hanh-ngay-1512-co-noi-dung-can-luu-y-post215922.html
+- goi: 08 Toàn bộ chi phí xây dựng và thiết bị
+  loai: HSMT-UYTIN-KYTHUAT
+  cau: 'Uy tín thông qua việc tham dự thầu và tuân thủ pháp luật về đấu thầu từ năm 2019 trở lại đây. Nhà thầu có cam kết không vi phạm các nội dung sau đây (Điều 19 và 20 của Nghị định số 214/2025/NĐ-CP): - Nhà thầu không tiến hành hoặc từ chối đối chiếu tài liệu,
+    thương thảo hợp đồng (nếu có) trong thời gian có hiệu lực của hồ sơ dự thầu khi được mời vào đối chiếu tài liệu, thương thảo hợp đồng. - Nhà thầu đã đối chiếu tài liệu, thương thảo hợp đồng (nếu có) nhưng từ chối hoặc không ký kết biên bản thương thảo hợp đồng,
+    trừ trường hợp quy định tại khoản 7 Điều 45 của Nghị định 214/2025/NĐ-CP; - Nhà thầu được lựa chọn trúng thầu nhưng không tiến hành hoặc từ chối tiến hành hoàn thiện hợp đồng, thỏa thuận khung hoặc không ký kết hợp đồng, thỏa thuận khung; - Nhà thầu đã ký thỏa
+    thuận khung nhưng không tiến hành hoặc từ chối hoàn thiện hợp đồng hoặc không ký kết hợp đồng; - Nhà thầu không đang bị cấm tham gia hoạt động đấu thầu bởi bất kỳ chủ đầu tư hoặc cơ quan tổ chức nào; - Nhà thầu không bị chủ đầu tư hoặc cơ quan tổ chức nào kết
+    luận là nhà thầu có hành vi không trung thực trong đấu thầu; - Có lịch sử vi phạm hợp đồng, chấm dứt hợp đồng do lỗi của nhà thầu. Nhà thầu phải có văn bản cam kết các nội dung nêu trên và đính kèm E-HSDT. Đạt Có 1 tiêu chuẩn chi tiết được xác định là không
+    đạt. Không đạt'
+  nguon: https://baodauthau.vn/ve-tieu-chi-cham-thau-thuong-thao-ky-ket-cac-hsmt-phat-hanh-ngay-1512-co-noi-dung-can-luu-y-post215922.html
+- goi: 05 Thi công xây dựng công trình
+  loai: HSMT-UYTIN-KYTHUAT
+  cau: không tiến hành hoặc từ chối đối chiếu tài liệu hoặc đã đối chiếu tài liệu nhưng từ chối hoặc không ký biên bản đối chiếu tài liệu trong thời gian có hiệu lực của hồ sơ dự thầu, hồ sơ đề xuất khi được mời đối chiếu tài liệu; b) Nhà thầu không tiến hành hoặc
+    từ chối thương thảo hợp đồng (nếu có) hoặc đã tiến hành nhưng từ chối hoặc không ký kết biên bản thương thảo hợp đồng trong thời gian có hiệu lực của hồ sơ dự thầu, hồ sơ đề xuất khi được mời vào thương thảo hợp đồng, trừ trường hợp quy định tại khoản 7 Điều
+    45 của Nghị định này; c) Nhà thầu được lựa chọn trúng thầu nhưng không tiến hành hoặc từ chối tiến hành hoàn thiện hợp đồng, thỏa thuận khung hoặc không ký kết hợp đồng, thỏa thuận khung, trừ trường hợp quy định tại khoản 4 Điều 34 của Nghị định này; d) Nhà
+    thầu đã ký thỏa thuận khung nhưng không tiến hành hoặc từ chối hoàn thiện hợp đồng hoặc không ký kết hợp đồng; đ) Nhà thầu rút hồ sơ dự thầu, hồ sơ đề xuất sau thời điểm đóng thầu và trong thời gian có hiệu lực của hồ sơ dự thầu, hồ sơ đề xuất; e) Nhà thầu không
+    nộp bản gốc bảo đảm dự thầu theo yêu cầu của chủ đầu tư hoặc không nộp tiền mặt, séc bảo chi, thư bảo lãnh dự thầu hoặc giấy chứng nhận bảo hiểm bảo lãnh theo quy định của pháp luật về đấu thầu; g) Nhà thầu không thực hiện biện pháp bảo đảm thực hiện hợp đồng;
+    h) Nhà thầu từ chối hoặc không xác nhận về việc chấp thuận được trao hợp đồng trong thời gian tối đa 03 ngày làm việc kể từ ngày chủ đầu tư mời nhà thầu xác nhận về việc chấp thuận được trao hợp đồng trên Hệ thống mạng đấu thầu quốc gia hoặc đã trúng thầu nhưng
+    không thực hiện theo cam kết trong đơn dự thầu đối với chào giá trực tuyến rút gọn; i) Nhà thầu không bố trí được nhân sự chủ chốt, thiết bị thi công chủ yếu để thực hiện gói thầu xây lắp, PC, phần xây lắp trong gói thầu EC theo cam kết tr
+  nguon: https://baodauthau.vn/ve-tieu-chi-cham-thau-thuong-thao-ky-ket-cac-hsmt-phat-hanh-ngay-1512-co-noi-dung-can-luu-y-post215922.html
+- goi: Mua xe ô tô phục vụ công tác chung của Trung tâm Khảo thí và Quản lý chất lượng giáo dục - Đại học Thái Nguyên
+  loai: HSMT-GIAYPHEP-BANHANG
+  cau: 'yêu cầu về tài liệu để chứng minh năng lực thực hiện hợp đồng của nhà thầu: có yêu cầu giấy phép bán hàng, giấy ủy quyền bán hàng của nhà sản xuất hoặc của đại lý phân phối hoặc giấy chứng nhận quan hệ đối tác hoặc giấy cam kết hỗ trợ kỹ thuật, bảo hành
+    của nhà sản xuất hoặc của đại lý phân phối hoặc tài liệu khác có giá trị tương đương (sau đây gọi là giấy phép bán hàng).'
+  nguon: https://baodauthau.vn/ve-tieu-chi-giay-phep-ban-hang-giay-xac-nhan-cham-thau-thuong-thao-ky-ket-cac-hsmt-phat-hanh-ngay-1612-co-noi-dung-can-luu-y-post216027.html
+- goi: Trang bị phương tiện bảo vệ cá nhân năm 2027
+  loai: HSMT-GIAYPHEP-BANHANG
+  cau: 'yêu cầu về tài liệu để chứng minh năng lực thực hiện hợp đồng của nhà thầu: có yêu cầu giấy phép bán hàng, giấy ủy quyền bán hàng của nhà sản xuất hoặc của đại lý phân phối hoặc giấy chứng nhận quan hệ đối tác hoặc giấy cam kết hỗ trợ kỹ thuật, bảo hành
+    của nhà sản xuất hoặc của đại lý phân phối hoặc tài liệu khác có giá trị tương đương (sau đây gọi là giấy phép bán hàng).'
+  nguon: https://baodauthau.vn/ve-tieu-chi-giay-phep-ban-hang-giay-xac-nhan-cham-thau-thuong-thao-ky-ket-cac-hsmt-phat-hanh-ngay-1612-co-noi-dung-can-luu-y-post216027.html
+- goi: 01 Mua sắm phương tiện phục vụ công tác bảo vệ, tiếp cận
+  loai: HSMT-GIAYPHEP-BANHANG
+  cau: 'yêu cầu về tài liệu để chứng minh năng lực thực hiện hợp đồng của nhà thầu: có yêu cầu giấy phép bán hàng, giấy ủy quyền bán hàng của nhà sản xuất hoặc của đại lý phân phối hoặc giấy chứng nhận quan hệ đối tác hoặc giấy cam kết hỗ trợ kỹ thuật, bảo hành
+    của nhà sản xuất hoặc của đại lý phân phối hoặc tài liệu khác có giá trị tương đương (sau đây gọi là giấy phép bán hàng).'
+  nguon: https://baodauthau.vn/ve-tieu-chi-giay-phep-ban-hang-giay-xac-nhan-cham-thau-thuong-thao-ky-ket-cac-hsmt-phat-hanh-ngay-1612-co-noi-dung-can-luu-y-post216027.html
+- goi: 05 Thi công xây dựng + cung cấp, lắp đặt thiết bị
+  loai: HSMT-UYTIN-KYTHUAT
+  cau: 'Uy tín về việc tham dự thầu. Uy tín về việc tham dự thầu từ năm 2024 đến thời điểm đóng thầu. Nhà thầu có bản cam kết về uy tín trong việc tham dự thầu không vi phạm các nội dung sau: a) Nhà thầu không tiến hành hoặc từ chối đối chiếu tài liệu, thương thảo
+    hợp đồng (nếu có) trong thời gian có hiệu lực của hồ sơ dự thầu, hồ sơ đề xuất khi được mời vào đối chiếu tài liệu, thương thảo hợp đồng (nếu có); b) Nhà thầu đã đối chiếu tài liệu, thương thảo hợp đồng (nếu có) nhưng từ chối hoặc không ký kết biên bản thương
+    thảo hợp đồng, trừ trường hợp quy định tại khoản 7 Điều 45 của Nghị 214/2025/NĐ-CP; c) Nhà thầu được lựa chọn trúng thầu nhưng không tiến hành hoặc từ chối tiến hành hoàn thiện hợp đồng, thỏa thuận khung hoặc không ký kết hợp đồng, thỏa thuận khung. Đạt Không
+    đáp ứng yêu cầu trên. Không đạt'
+  nguon: https://baodauthau.vn/ve-tieu-chi-giay-phep-ban-hang-giay-xac-nhan-cham-thau-thuong-thao-ky-ket-cac-hsmt-phat-hanh-ngay-1612-co-noi-dung-can-luu-y-post216027.html
+- goi: 19 Thi công xây dựng (hạng mục điều chỉnh bổ sung)
+  loai: HSMT-UYTIN-KYTHUAT
+  cau: 'Uy tín về việc tham dự thầu. Uy tín về việc tham dự thầu từ năm 2024 đến thời điểm đóng thầu. Nhà thầu có bản cam kết về uy tín trong việc tham dự thầu không vi phạm các nội dung sau: a) Nhà thầu không tiến hành hoặc từ chối đối chiếu tài liệu, thương thảo
+    hợp đồng (nếu có) trong thời gian có hiệu lực của hồ sơ dự thầu, hồ sơ đề xuất khi được mời vào đối chiếu tài liệu, thương thảo hợp đồng (nếu có); b) Nhà thầu đã đối chiếu tài liệu, thương thảo hợp đồng (nếu có) nhưng từ chối hoặc không ký kết biên bản thương
+    thảo hợp đồng, trừ trường hợp quy định tại khoản 7 Điều 45 của Nghị 214/2025/NĐ-CP; c) Nhà thầu được lựa chọn trúng thầu nhưng không tiến hành hoặc từ chối tiến hành hoàn thiện hợp đồng, thỏa thuận khung hoặc không ký kết hợp đồng, thỏa thuận khung. Đạt Không
+    đáp ứng yêu cầu trên. Không đạt'
+  nguon: https://baodauthau.vn/ve-tieu-chi-giay-phep-ban-hang-giay-xac-nhan-cham-thau-thuong-thao-ky-ket-cac-hsmt-phat-hanh-ngay-1612-co-noi-dung-can-luu-y-post216027.html
+- goi: 05 (hàng hóa) Thiết bị
+  loai: HSMT-UYTIN-KYTHUAT
+  cau: 'Uy tín của nhà thầu trong việc tham dự thầu bao gồm thông tin về các hành vi vi phạm trong quá trình tham dự thầu. Nhà thầu không thực hiện các hành vi sau đây (Nhà thầu phải có cam kết kèm theo): a) Nhà thầu không tiến hành hoặc từ chối đối chiếu tài liệu
+    hoặc đã đối chiếu tài liệu nhưng từ chối hoặc không ký biên bản đối chiếu tài liệu trong thời gian có hiệu lực của hồ sơ dự thầu, hồ sơ đề xuất khi được mời đối chiếu tài liệu; b) Nhà thầu không tiến hành hoặc từ chối thương thảo hợp đồng (nếu có) hoặc đã tiến
+    hành nhưng từ chối hoặc không ký kết biên bản thương thảo hợp đồng trong thời gian có hiệu lực của hồ sơ dự thầu, hồ sơ đề xuất khi được mời vào thương thảo hợp đồng, trừ trường hợp quy định tại khoản 7 Điều 45 của Nghị định 214/2025/NĐ-CP; c) Nhà thầu được
+    lựa chọn trúng thầu nhưng không tiến hành hoặc từ chối tiến hành hoàn thiện hợp đồng, thỏa thuận khung hoặc không ký kết hợp đồng, thỏa thuận khung, trừ trường hợp quy định tại khoản 4 Điều 34 của Nghị định 214/2025/NĐ-CP; d) Nhà thầu đã ký thỏa thuận khung
+    nhưng không tiến hành hoặc từ chối hoàn thiện hợp đồng hoặc không ký kết hợp đồng; đ) Nhà thầu rút hồ sơ dự thầu, hồ sơ đề xuất sau thời điểm đóng thầu và trong thời gian có hiệu lực của hồ sơ dự thầu, hồ sơ đề xuất; e) Nhà thầu không nộp bản gốc bảo đảm dự
+    thầu theo yêu cầu của chủ đầu tư hoặc không nộp tiền mặt, séc bảo chi, thư bảo lãnh dự thầu hoặc giấy chứng nhận bảo hiểm bảo lãnh theo quy định của pháp luật về đấu thầu; g) Nhà thầu không thực hiện biện pháp bảo đảm thực hiện hợp đồng; h) Nhà thầu từ chối
+    hoặc không xác nhận về việc chấp thuận được trao hợp đồng trong thời gian tối đa 03 ngày làm việc kể từ ngày chủ đầu tư mời nhà thầu xác nhận về việc chấp thuận được trao hợp đồng trên Hệ thống mạng đấu thầu quốc gia hoặc đã trúng thầu nhưng không th'
+  nguon: https://baodauthau.vn/ve-tieu-chi-giay-phep-ban-hang-giay-xac-nhan-cham-thau-thuong-thao-ky-ket-cac-hsmt-phat-hanh-ngay-1612-co-noi-dung-can-luu-y-post216027.html
+- goi: Mua sữa bảo đảm cho đơn vị năm 2027
+  loai: HSMT-GIAYPHEP-BANHANG
+  cau: 'yêu cầu về tài liệu để chứng minh năng lực thực hiện hợp đồng của nhà thầu: có yêu cầu giấy phép bán hàng, giấy ủy quyền bán hàng của nhà sản xuất hoặc của đại lý phân phối hoặc giấy chứng nhận quan hệ đối tác hoặc giấy cam kết hỗ trợ kỹ thuật, bảo hành
+    của nhà sản xuất hoặc của đại lý phân phối hoặc tài liệu khác có giá trị tương đương (sau đây gọi là giấy phép bán hàng).'
+  nguon: https://baodauthau.vn/ve-tieu-chi-giay-phep-ban-hang-giay-xac-nhan-cham-thau-thuong-thao-ky-ket-cac-hsmt-phat-hanh-ngay-1712-co-noi-dung-can-luu-y-post216161.html
+- goi: 02 Mua săm 01 xe ô tô 07 chỗ, 02 cầu phục vụ công tác chung của cơ quan Hội Cựu chiến binh tỉnh Gia Lai
+  loai: HSMT-GIAYPHEP-BANHANG
+  cau: 'yêu cầu về tài liệu để chứng minh năng lực thực hiện hợp đồng của nhà thầu: có yêu cầu giấy phép bán hàng, giấy ủy quyền bán hàng của nhà sản xuất hoặc của đại lý phân phối hoặc giấy chứng nhận quan hệ đối tác hoặc giấy cam kết hỗ trợ kỹ thuật, bảo hành
+    của nhà sản xuất hoặc của đại lý phân phối hoặc tài liệu khác có giá trị tương đương (sau đây gọi là giấy phép bán hàng).'
+  nguon: https://baodauthau.vn/ve-tieu-chi-giay-phep-ban-hang-giay-xac-nhan-cham-thau-thuong-thao-ky-ket-cac-hsmt-phat-hanh-ngay-1712-co-noi-dung-can-luu-y-post216161.html
+- goi: Mua sắm 01 xe ô tô 07 chỗ, 2 cầu phục vụ công tác chung của Hội LHPN tỉnh Gia Lai
+  loai: HSMT-GIAYPHEP-BANHANG
+  cau: 'yêu cầu về tài liệu để chứng minh năng lực thực hiện hợp đồng của nhà thầu: có yêu cầu giấy phép bán hàng, giấy ủy quyền bán hàng của nhà sản xuất hoặc của đại lý phân phối hoặc giấy chứng nhận quan hệ đối tác hoặc giấy cam kết hỗ trợ kỹ thuật, bảo hành
+    của nhà sản xuất hoặc của đại lý phân phối hoặc tài liệu khác có giá trị tương đương (sau đây gọi là giấy phép bán hàng).'
+  nguon: https://baodauthau.vn/ve-tieu-chi-giay-phep-ban-hang-giay-xac-nhan-cham-thau-thuong-thao-ky-ket-cac-hsmt-phat-hanh-ngay-1712-co-noi-dung-can-luu-y-post216161.html
+- goi: Mua sắm xe ô tô 7 chỗ ngồi 02 cầu phục vụ công tác chung của Văn phòng HĐND và UBND xã Hiệp Đức
+  loai: HSMT-GIAYPHEP-BANHANG
+  cau: 'yêu cầu về tài liệu để chứng minh năng lực thực hiện hợp đồng của nhà thầu: có yêu cầu giấy phép bán hàng, giấy ủy quyền bán hàng của nhà sản xuất hoặc của đại lý phân phối hoặc giấy chứng nhận quan hệ đối tác hoặc giấy cam kết hỗ trợ kỹ thuật, bảo hành
+    của nhà sản xuất hoặc của đại lý phân phối hoặc tài liệu khác có giá trị tương đương (sau đây gọi là giấy phép bán hàng).'
+  nguon: https://baodauthau.vn/ve-tieu-chi-giay-phep-ban-hang-giay-xac-nhan-cham-thau-thuong-thao-ky-ket-cac-hsmt-phat-hanh-ngay-1712-co-noi-dung-can-luu-y-post216161.html
+- goi: 06 Thi công xây dựng + cung cấp, lắp đặt thiết bị
+  loai: HSMT-UYTIN-KYTHUAT
+  cau: 'Uy tín về việc tham dự thầu. Uy tín về việc tham dự thầu từ năm 2024 đến thời điểm đóng thầu. Nhà thầu có bản cam kết về uy tín trong việc tham dự thầu không vi phạm các nội dung sau: a) Nhà thầu không tiến hành hoặc từ chối đối chiếu tài liệu, thương thảo
+    hợp đồng (nếu có) trong thời gian có hiệu lực của hồ sơ dự thầu, hồ sơ đề xuất khi được mời vào đối chiếu tài liệu, thương thảo hợp đồng (nếu có); b) Nhà thầu đã đối chiếu tài liệu, thương thảo hợp đồng (nếu có) nhưng từ chối hoặc không ký kết biên bản thương
+    thảo hợp đồng, trừ trường hợp quy định tại khoản 7 Điều 45 của Nghị 214/2025/NĐ-CP; c) Nhà thầu được lựa chọn trúng thầu nhưng không tiến hành hoặc từ chối tiến hành hoàn thiện hợp đồng, thỏa thuận khung hoặc không ký kết hợp đồng, thỏa thuận khung. Đạt Không
+    đáp ứng yêu cầu trên. Không đạt'
+  nguon: https://baodauthau.vn/ve-tieu-chi-giay-phep-ban-hang-giay-xac-nhan-cham-thau-thuong-thao-ky-ket-cac-hsmt-phat-hanh-ngay-1712-co-noi-dung-can-luu-y-post216161.html
+- goi: Mua sắm xe phun nước rửa đường
+  loai: HSMT-UYTIN-KYTHUAT
+  cau: 'Uy tín của nhà thầu thông qua việc tham dự thầu trong thời gian kể từ 01 tháng 01 năm 2023 tính đến thời điểm đóng thầu. (Nhà thầu gửi kèm bản cam kết). Cam kết phải bao gồm đầy đủ các nội dung: - Nhà thầu chưa vi phạm lỗi không tiến hành hoặc từ chối đối
+    chiếu tài liệu, thương thảo hợp đồng (nếu có) khi được mời vào đối chiếu tài liệu, thương thảo hợp đồng (nếu có). - Nhà thầu chưa vi phạm lỗi đã đối chiếu tài liệu, thương thảo hợp đồng (nếu có) nhưng từ chối hoặc không ký kết biên bản thương thảo hợp đồng trừ
+    trường hợp quy định tại khoản 4 Điều 34 của Nghị định 214/2025/NĐCP. - Nhà thầu chưa vi phạm lỗi có quyết định trúng thầu nhưng không tiến hành hoặc từ chối tiến hành hoàn thiện hợp đồng, thỏa thuận khung hoặc không ký kết hợp đồng, thỏa thuận khung. - Nhà thầu
+    chưa vi phạm lỗi đã ký thỏa thuận khung nhưng không tiến hành hoặc từ chối hoàn thiện hợp đồng hoặc không ký kết hợp đồng. Đạt Không có bản cam kết hoặc cam kết không đầy đủ các yêu cầu trên. Không đạt'
+  nguon: https://baodauthau.vn/ve-tieu-chi-giay-phep-ban-hang-giay-xac-nhan-cham-thau-thuong-thao-ky-ket-cac-hsmt-phat-hanh-ngay-1712-co-noi-dung-can-luu-y-post216161.html
+- goi: Mua lương thực bảo đảm cho đơn vị năm 2027
+  loai: hop_dong_tt
+  yeu_cau: 777000000
+  gia: 1111000000
+  nguon: https://baodauthau.vn/ve-tieu-chi-hop-dong-tuong-tu-cac-hsmt-phat-hanh-ngay-1712-co-noi-dung-can-luu-y-post216160.html
+- goi: Mua rau, củ, quả bảo đảm cho đơn vị năm 2027
+  loai: hop_dong_tt
+  yeu_cau: 1033648000
+  gia: 1476640000
+  nguon: https://baodauthau.vn/ve-tieu-chi-hop-dong-tuong-tu-cac-hsmt-phat-hanh-ngay-1712-co-noi-dung-can-luu-y-post216160.html
+- goi: Mua sữa bảo đảm cho đơn vị năm 2027
+  loai: hop_dong_tt
+  yeu_cau: 2783361700
+  gia: 3976231000
+  nguon: https://baodauthau.vn/ve-tieu-chi-hop-dong-tuong-tu-cac-hsmt-phat-hanh-ngay-1712-co-noi-dung-can-luu-y-post216160.html
+- goi: Mua thủy, hải sản bảo đảm cho đơn vị năm 2027
+  loai: hop_dong_tt
+  yeu_cau: 2769235000
+  gia: 3956050000
+  nguon: https://baodauthau.vn/ve-tieu-chi-hop-dong-tuong-tu-cac-hsmt-phat-hanh-ngay-1712-co-noi-dung-can-luu-y-post216160.html
+- goi: Mua thực phẩm thịt bảo đảm cho đơn vị năm 2027
+  loai: hop_dong_tt
+  yeu_cau: 2728348000
+  gia: 3897640000
+  nguon: https://baodauthau.vn/ve-tieu-chi-hop-dong-tuong-tu-cac-hsmt-phat-hanh-ngay-1712-co-noi-dung-can-luu-y-post216160.html
+- goi: Mua thực phẩm thủy hải sản bảo đảm cho đơn vị năm 2027
+  loai: hop_dong_tt
+  yeu_cau: 3367350000
+  gia: 4810500000
+  nguon: https://baodauthau.vn/ve-tieu-chi-hop-dong-tuong-tu-cac-hsmt-phat-hanh-ngay-1712-co-noi-dung-can-luu-y-post216160.html
+- goi: Mua thực phẩm thịt bảo đảm cho đơn vị năm 2027
+  loai: hop_dong_tt
+  yeu_cau: 2606317000
+  gia: 3723310000
+  nguon: https://baodauthau.vn/ve-tieu-chi-hop-dong-tuong-tu-cac-hsmt-phat-hanh-ngay-1712-co-noi-dung-can-luu-y-post216160.html
+- goi: Mua thực phẩm rau, củ, quả bảo đảm cho đơn vị năm 2027
+  loai: hop_dong_tt
+  yeu_cau: 1515508400
+  gia: 2165012000
+  nguon: https://baodauthau.vn/ve-tieu-chi-hop-dong-tuong-tu-cac-hsmt-phat-hanh-ngay-1712-co-noi-dung-can-luu-y-post216160.html
+- goi: Mua sữa bảo đảm cho đơn vị năm 2027
+  loai: hop_dong_tt
+  yeu_cau: 1349602240
+  gia: 1928003200
+  nguon: https://baodauthau.vn/ve-tieu-chi-hop-dong-tuong-tu-cac-hsmt-phat-hanh-ngay-1712-co-noi-dung-can-luu-y-post216160.html
+- goi: 03 Cung cấp sản phẩm, dịch vụ công đô thị (lĩnh vực xây dựng) năm 2027 trên địa bàn phường Chiềng Cơi
+  loai: hop_dong_tt
+  yeu_cau: 3900000000
+  gia: 7776629000
+  nguon: https://baodauthau.vn/ve-tieu-chi-hop-dong-tuong-tu-cac-hsmt-phat-hanh-ngay-1712-co-noi-dung-can-luu-y-post216160.html
+- goi: Mua thuốc và vật tư y tế phục vụ công tác khám, chữa bệnh năm 2027 tại Trại giam Thanh Lâm
+  loai: hop_dong_tt
+  yeu_cau: 2532000000
+  gia: 3617466132
+  nguon: https://baodauthau.vn/ve-tieu-chi-hop-dong-tuong-tu-cac-hsmt-phat-hanh-tu-ngay-1812-den-ngay-20122026-co-noi-dung-can-luu-y-post216291.html
+- goi: 'Mua sắm sách in đợt 1 theo đề cương môn học chương trình đào tạo năm 2025 - các ngành Kinh tế - Xã hội - Nhân '
+  loai: hop_dong_tt
+  yeu_cau: 770000000
+  gia: 1101238000
+  nguon: https://baodauthau.vn/ve-tieu-chi-hop-dong-tuong-tu-cac-hsmt-phat-hanh-tu-ngay-1812-den-ngay-20122026-co-noi-dung-can-luu-y-post216291.html
+- goi: Đầu tư thay thế 01 hệ thống máy in kỹ thuật số 4 màu
+  loai: hop_dong_tt
+  yeu_cau: 1600000000
+  gia: 2530800000
+  nguon: https://baodauthau.vn/ve-tieu-chi-hop-dong-tuong-tu-cac-hsmt-phat-hanh-tu-ngay-1812-den-ngay-20122026-co-noi-dung-can-luu-y-post216291.html
+- goi: 03 Vệ sinh môi trường xã Sìn Hồ năm 2027
+  loai: hop_dong_tt
+  yeu_cau: 1649550000
+  gia: 3299100000
+  nguon: https://baodauthau.vn/ve-tieu-chi-hop-dong-tuong-tu-cac-hsmt-phat-hanh-tu-ngay-1812-den-ngay-20122026-co-noi-dung-can-luu-y-post216291.html
+- goi: 03 Thực hiện dịch vụ thu gom, vận chuyển chất thải rắn sinh hoạt năm 2027 trên địa bàn phường Chiềng Cơi
+  loai: hop_dong_tt
+  yeu_cau: 2890000000
+  gia: 5774765000
+  nguon: https://baodauthau.vn/ve-tieu-chi-hop-dong-tuong-tu-cac-hsmt-phat-hanh-tu-ngay-1812-den-ngay-20122026-co-noi-dung-can-luu-y-post216291.html
+- goi: Thuê dịch vụ vệ sinh môi trường và chăm sóc cây xanh năm 2027
+  loai: hop_dong_tt
+  yeu_cau: 897544800
+  gia: 1795089600
+  nguon: https://baodauthau.vn/ve-tieu-chi-hop-dong-tuong-tu-cac-hsmt-phat-hanh-tu-ngay-1812-den-ngay-20122026-co-noi-dung-can-luu-y-post216291.html
+- goi: 03 Xử lý rác thải
+  loai: hop_dong_tt
+  yeu_cau: 1162335592
+  gia: 2557138302
+  nguon: https://baodauthau.vn/ve-tieu-chi-hop-dong-tuong-tu-cac-hsmt-phat-hanh-tu-ngay-1812-den-ngay-20122026-co-noi-dung-can-luu-y-post216291.html
+- goi: 06 Thi công xây dựng và lắp đặt thiết bị
+  loai: hop_dong_tt
+  yeu_cau: 8816725000
+  gia: 17289655000
+  nguon: https://baodauthau.vn/ve-tieu-chi-hop-dong-tuong-tu-cac-hsmt-phat-hanh-tu-ngay-1812-den-ngay-20122026-co-noi-dung-can-luu-y-post216291.html
+- goi: MS-06 Mua sắm các thiết bị đo lường
+  loai: hop_dong_tt
+  yeu_cau: 32000000000
+  gia: 62248000000
+  nguon: https://baodauthau.vn/ve-tieu-chi-hop-dong-tuong-tu-giay-phep-ban-hang-giay-xac-nhan-chung-chi-cac-hsmt-phat-hanh-ngay-0712-co-noi-dung-can-luu-y-post215101.html
+- goi: 4 Mua sắm thiết bị cơ điện tổng hợp
+  loai: hop_dong_tt
+  yeu_cau: 23350000000
+  gia: 36752560000
+  nguon: https://baodauthau.vn/ve-tieu-chi-hop-dong-tuong-tu-giay-phep-ban-hang-giay-xac-nhan-chung-chi-cac-hsmt-phat-hanh-ngay-0712-co-noi-dung-can-luu-y-post215101.html
+- goi: MS-04 Mua sắm thiết bị hàn và kiểm tra linh kiện điện tử
+  loai: hop_dong_tt
+  yeu_cau: 7810000000
+  gia: 11120000000
+  nguon: https://baodauthau.vn/ve-tieu-chi-hop-dong-tuong-tu-giay-phep-ban-hang-giay-xac-nhan-chung-chi-cac-hsmt-phat-hanh-ngay-0712-co-noi-dung-can-luu-y-post215101.html
+- goi: Xây dựng công trình
+  loai: hop_dong_tt
+  yeu_cau: 3430337000
+  gia: 6641145016
+  nguon: https://baodauthau.vn/ve-tieu-chi-hop-dong-tuong-tu-giay-phep-ban-hang-giay-xac-nhan-chung-chi-cac-hsmt-phat-hanh-ngay-0712-co-noi-dung-can-luu-y-post215101.html
+- goi: 21 Thi công xây dựng
+  loai: hop_dong_tt
+  yeu_cau: 58362790432
+  gia: 76833352899
+  nguon: https://baodauthau.vn/ve-tieu-chi-hop-dong-tuong-tu-giay-phep-ban-hang-giay-xac-nhan-chung-chi-cac-hsmt-phat-hanh-ngay-0712-co-noi-dung-can-luu-y-post215101.html
+- goi: Mua sắm dụng cụ tập luyện cho vận động viên, huấn luyện viên
+  loai: HSMT-GIAYPHEP-BANHANG
+  cau: 'yêu cầu về tài liệu để chứng minh năng lực thực hiện hợp đồng của nhà thầu: có yêu cầu giấy phép bán hàng, giấy ủy quyền bán hàng của nhà sản xuất hoặc của đại lý phân phối hoặc giấy chứng nhận quan hệ đối tác hoặc giấy cam kết hỗ trợ kỹ thuật, bảo hành
+    của nhà sản xuất hoặc của đại lý phân phối hoặc tài liệu khác có giá trị tương đương (sau đây gọi là giấy phép bán hàng).'
+  nguon: https://baodauthau.vn/ve-tieu-chi-hop-dong-tuong-tu-giay-phep-ban-hang-giay-xac-nhan-chung-chi-cac-hsmt-phat-hanh-ngay-0712-co-noi-dung-can-luu-y-post215101.html
+- goi: Mua lúa giống hỗ trợ phát triển sản xuất vụ Đông Xuân 2026-2027 trên địa bàn xã Nam Hải Lăng
+  loai: hop_dong_tt
+  yeu_cau: 956823000
+  gia: 1366890000
+  nguon: https://baodauthau.vn/ve-tieu-chi-hop-dong-tuong-tu-tai-chinh-cac-hsmt-phat-hanh-ngay-0912-co-noi-dung-can-luu-y-post215397.html
+- goi: 05 Chế tạo các sản phẩm - X3
+  loai: hop_dong_tt
+  yeu_cau: 10000000000
+  gia: 14571625600
+  nguon: https://baodauthau.vn/ve-tieu-chi-hop-dong-tuong-tu-tai-chinh-cac-hsmt-phat-hanh-ngay-0912-co-noi-dung-can-luu-y-post215397.html
+- goi: Cung cấp bán thành phẩm cơ khí, dụng cụ, vật tư
+  loai: hop_dong_tt
+  yeu_cau: 650000000
+  gia: 990000000
+  nguon: https://baodauthau.vn/ve-tieu-chi-hop-dong-tuong-tu-tai-chinh-cac-hsmt-phat-hanh-ngay-0912-co-noi-dung-can-luu-y-post215397.html
+- goi: Chỉnh lý và tạo lập thông tin điện tử đối với tài liệu lưu trữ tồn đọng của Trung tâm Phát triển quỹ đất Chi n
+  loai: hop_dong_tt
+  yeu_cau: 877039172
+  gia: 1754078344
+  nguon: https://baodauthau.vn/ve-tieu-chi-hop-dong-tuong-tu-tai-chinh-cac-hsmt-phat-hanh-ngay-0912-co-noi-dung-can-luu-y-post215397.html
+- goi: 01 Thực hiện dịch vụ thu gom, vận chuyển và xử lý chất thải rắn sinh hoạt trên địa bàn phường Mộc Châu năm 202
+  loai: hop_dong_tt
+  yeu_cau: 3920000000
+  gia: 7835460000
+  nguon: https://baodauthau.vn/ve-tieu-chi-hop-dong-tuong-tu-tai-chinh-cac-hsmt-phat-hanh-ngay-0912-co-noi-dung-can-luu-y-post215397.html
+- goi: Xây lắp
+  loai: hop_dong_tt
+  yeu_cau: 3000000000
+  gia: 5662164000
+  nguon: https://baodauthau.vn/ve-tieu-chi-hop-dong-tuong-tu-tai-chinh-cac-hsmt-phat-hanh-ngay-0912-co-noi-dung-can-luu-y-post215397.html
+- goi: 03 Thi công xây dựng công trình Đổ bê tông tuyến đường từ thôn Nà Nông - thôn Nà Pầu
+  loai: hop_dong_tt
+  yeu_cau: 4420605950
+  gia: 6811042174
+  nguon: https://baodauthau.vn/ve-tieu-chi-hop-dong-tuong-tu-tai-chinh-cac-hsmt-phat-hanh-ngay-0912-co-noi-dung-can-luu-y-post215397.html
+- goi: 3 Cung cấp vật tư, thiết bị và thi công xây dựng
+  loai: hop_dong_tt
+  yeu_cau: 8604000000000
+  gia: 17206753691
+  nguon: https://baodauthau.vn/ve-tieu-chi-hop-dong-tuong-tu-tai-chinh-cac-hsmt-phat-hanh-ngay-0912-co-noi-dung-can-luu-y-post215397.html
+- goi: 01 Thi công xây dựng công trình và cung cấp, lắp đặt thiết bị
+  loai: nguon_luc
+  yeu_cau: 5000000000
+  gia: 15105600000
+  nguon: https://baodauthau.vn/ve-tieu-chi-hop-dong-tuong-tu-tai-chinh-cac-hsmt-phat-hanh-ngay-0912-co-noi-dung-can-luu-y-post215397.html
+- goi: 1 Xây lắp công trình
+  loai: nguon_luc
+  yeu_cau: 2000000000
+  gia: 6132176647
+  nguon: https://baodauthau.vn/ve-tieu-chi-hop-dong-tuong-tu-tai-chinh-cac-hsmt-phat-hanh-ngay-0912-co-noi-dung-can-luu-y-post215397.html

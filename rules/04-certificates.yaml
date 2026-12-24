@@ -1,0 +1,20 @@
+id: HSMT-CHUNGNHAN-QUAMUC
+version: 1
+ten: Chứng nhận gắn với địa điểm hoặc hợp đồng đang thực hiện
+can_cu: {van_ban_id: 214/2025/NĐ-CP, dieu: "26", khoan: "2", trich: "không được nêu điều kiện dẫn đến làm hạn chế sự tham gia của nhà thầu"}
+hieu_luc: {tu: 2025-08-04, den: null}
+pham_vi: [phi_tu_van, xay_lap, hang_hoa, tu_van]
+high_impact: true
+loc: "chứng nhận"
+ngoai_le:
+  - {id: NL1, mo_ta: "Chỉ là tiêu chí khuyến khích, không bắt buộc", mau: "(?:khuyến khích|không bắt buộc)"}
+dieu_kien: "Hồ sơ mời thầu đòi chứng nhận cấp riêng cho một địa điểm hoặc cơ sở mà nhà thầu đang ký kết hợp đồng"
+evidence_required:
+  - {mo_ta: "đoạn yêu cầu chứng nhận", mau: "(?:có|cung cấp)[^.;]{0,40}chứng nhận"}
+  - {mo_ta: "đoạn gắn chứng nhận với địa điểm đang có hợp đồng", mau: "(?:địa điểm|cơ sở)[^.;]{0,90}(?:đang ký kết|đang thực hiện|của nhà thầu)"}
+goi_y: "Chấp nhận chứng nhận hệ thống quản lý cấp cho nhà thầu, không gắn với từng địa điểm đang thực hiện hợp đồng."
+cau_hoi: "Căn cứ nào để yêu cầu chứng nhận cấp riêng cho địa điểm mà nhà thầu đang ký kết hợp đồng? Chứng nhận cấp cho nhà thầu có được chấp nhận không?"
+vi_du_phai_bat:
+  - "Nhà thầu có chứng nhận thực hành tốt 5S tại ít nhất 01 địa điểm cung cấp dịch vụ cho cơ sở y tế mà nhà thầu đang ký kết."
+vi_du_khong_bat:
+  - "Nhà thầu có chứng nhận ISO 9001:2015 còn hiệu lực."

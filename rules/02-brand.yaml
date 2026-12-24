@@ -1,0 +1,26 @@
+id: HSMT-NHANHIEU
+version: 3
+ten: Nêu nhãn hiệu cụ thể nhưng thiếu "hoặc tương đương"
+can_cu: {van_ban_id: 214/2025/NĐ-CP, dieu: "26", khoan: "9", trich: "phải ghi kèm theo cụm từ “hoặc tương đương” sau nhãn hiệu, catalô đồng thời phải quy định rõ nội hàm tương đương"}
+hieu_luc: {tu: 2025-08-04, den: null}
+pham_vi: [hang_hoa, xay_lap, phi_tu_van]
+high_impact: true
+loc: "(?:nhãn hiệu|thương hiệu|model|mã hiệu|catal[oô])"
+ngoai_le:
+  - {id: NL1, mo_ta: "Có cụm 'hoặc tương đương'", mau: "tương đương"}
+  - {id: NL2, mo_ta: "Yêu cầu nhà thầu tự khai nhãn hiệu, model của hàng chào", mau: "nhà thầu (?:phải |cần )?(?:nêu|ghi|kê khai|cung cấp|chào|điền)[^.;]{0,60}(?:nhãn hiệu|model|mã hiệu|catal[oô])"}
+  - {id: NL3, mo_ta: "Bản vẽ, hạng mục nhận diện thương hiệu của chính chủ đầu tư", mau: "nhận diện thương hiệu"}
+dieu_kien: "Hồ sơ mời thầu yêu cầu hàng hóa mang một nhãn hiệu hoặc model cụ thể mà không cho phép hàng tương đương"
+evidence_required:
+  - {mo_ta: "đoạn nêu tên nhãn hiệu hoặc model cụ thể", mau: "(?:nhãn hiệu|thương hiệu|model|mã hiệu)[^.;\\n]{0,12}?:? ?(?-i:(?!(?:Năm|Xuất|Hãng|Ký|Mã|Nhãn|Model|Tên|Số|Đơn|Khối|Thành|Giá|Tiêu|Thông|Mô|Ghi|Chủng|Catal)\\b)[A-Z][\\w-]{1,})"}
+goi_y: 'Thêm cụm "hoặc tương đương" và nêu rõ nội hàm tương đương về đặc tính kỹ thuật, tính năng, tiêu chuẩn công nghệ.'
+cau_hoi: "Hồ sơ mời thầu nêu nhãn hiệu cụ thể nhưng không kèm “hoặc tương đương”. Nhà thầu có được chào hàng hóa có đặc tính kỹ thuật tương đương không, và nội hàm tương đương là gì?"
+vi_du_phai_bat:
+  - "Máy bơm nhãn hiệu Alphapump, công suất 5 kW."
+  - "Thiết bị chuyển mạch model AX-2400, 24 cổng."
+  - "Máy bơm nhãn hiệu Alphapump, xuất xứ và hãng sản xuất ghi rõ."
+vi_du_khong_bat:
+  - "Máy bơm nhãn hiệu Alphapump hoặc tương đương về lưu lượng và cột áp."
+  - "Nhà thầu phải nêu rõ nhãn hiệu, model của hàng hóa chào thầu."
+  - "STT Danh mục hàng hóa Ký mã hiệu Nhãn hiệu Năm sản xuất Xuất xứ Hãng sản xuất"
+  - "Bản vẽ nhận diện thương hiệu NHÀ PHỤC VỤ BẾN XUẤT, chi tiết dầm mái."

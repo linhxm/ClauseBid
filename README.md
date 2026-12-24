@@ -1,0 +1,175 @@
+# BidProof
+
+Trợ lý kiểm chứng hồ sơ thầu cho nhà thầu (Track 1) và harness có kiểm chứng cho agent (Track 2).
+
+- **BidProof** giúp nhà thầu chọn gói đáng làm, tìm điều khoản cần hỏi trong hồ sơ mời thầu, soạn và kiểm giấy tờ trước khi nộp, xem đối thủ và mức giảm giá thường gặp.
+- **Harness** chỉ cho agent báo xong khi cổng kiểm lại từng điều kiện của đề và đều đạt.
+
+Bản đề xuất: [PDF](docs/BidProof-Proposal.pdf), nguồn [Markdown](docs/BidProof-Proposal.md). Hình vẽ tạo bằng `tools\build_figures.py`, ảnh màn hình chụp từ ứng dụng. Dựng lại PDF: `.venv\Scripts\python tools\build_pdf.py docs\BidProof-Proposal.md docs\BidProof-Proposal.pdf`.
+
+## Cài và chạy
+
+Đã thử với Python 3.14 trên Windows; phiên bản khác chưa thử. Mở cửa sổ lệnh trong thư mục `bidproof`:
+
+```powershell
+.venv\Scripts\python -m bidproof.app
+```
+
+Trình duyệt mở tại http://127.0.0.1:8010. Nếu chưa có `.venv`, cài một lần:
+
+```powershell
+py -m venv .venv
+.venv\Scripts\python -m pip install -r requirements.txt
+```
+
+Mở lên là dùng được ngay, không cần đăng nhập.
+
+## Thử nhanh
+
+1. **Gói thầu**, **Nạp 5 gói mẫu**, rồi mở gói “đường giao thông xã Mẫu A”.
+2. Thẻ **Soát HSMT**: danh sách phát hiện cạnh trang gốc. Bấm **Đưa vào đề nghị làm rõ** ở hai mục, rồi tải bản Word ở thẻ **Đề nghị làm rõ**.
+3. Thẻ **Hồ sơ dự thầu**: thử mẫu “Thư bảo lãnh: số và chữ lệch nhau”.
+4. Vẫn ở thẻ đó, bấm **Chọn tệp** và tải `data/extra/guarantee-photo.jpg`. Thẻ **Trang ảnh** hiện ra để chép chữ từ ảnh.
+5. Vẫn ở thẻ đó, thử mẫu bảng giá có lỗi, rồi tải thư bảo lãnh soạn sẵn bản Word ở cuối trang.
+6. Thẻ **Đối thủ và giá**: ai từng trúng gói giống thế này, mức giảm thường gặp, dự báo đã đúng bao nhiêu lần.
+7. Thẻ **Tổng quan**, nạp bản sửa đổi `data/extra/road-a-revised.pdf`. Thẻ **Bản sửa đổi** chỉ ra từng câu và con số đổi.
+8. **Kế hoạch**: lịch lùi từ ngày đóng thầu, các gói dùng trùng nhân sự hoặc thiết bị.
+9. Với hồ sơ thật: thêm gói từ `data/public/vista-phanmem.pdf` (171 trang), mở **Đọc nhanh** và **Soát HSMT**.
+10. **Văn bản pháp luật**, ô **Có văn bản sửa đổi mới?**: tải `data/extra/amendment-sample.txt` (văn bản giả lập), xem lại rồi lưu. Các luật kiểm dựa vào điều bị sửa sẽ bị khóa, gói đã dùng chúng cần soát lại. Mở khóa từng luật ở **Luật kiểm**. Xong thì bấm **Bỏ văn bản** để trả bảng hiệu lực về như cũ.
+
+Với hồ sơ thật, điền ngày phát hành và ngày đóng thầu ở thẻ **Tổng quan**; các thông tin này thường không có trong tệp.
+
+## Các màn hình
+
+| Màn hình | Việc làm được |
+| --- | --- |
+| Việc cần làm | Số liệu chung, bước tiếp theo của từng gói, các mốc sắp tới |
+| Gói thầu | Tìm, lọc, xếp, thêm gói gồm nhiều tệp |
+| Tổng quan | Việc của gói, nạp bản sửa đổi, dấu kết quả để biết hai lần soát có giống nhau |
+| Đọc nhanh | Chỉ phần riêng của gói, đã gạt chữ của mẫu ban hành |
+| Hỏi hồ sơ | Hỏi bằng câu thường, trả lời kèm đoạn trích và trang; không thấy thì nói không thấy |
+| Bản sửa đổi, Trang ảnh | Chỉ hiện khi gói có |
+| Soát HSMT | Phát hiện cạnh trang gốc, căn cứ còn hiệu lực đúng ngày phát hành |
+| Bảng đáp ứng | Mọi yêu cầu so với hồ sơ năng lực, đánh dấu từng việc, tải Excel |
+| Đối thủ và giá | Nhà thầu có thể gặp, khoảng giảm giá, các gói tương tự kèm link bài báo |
+| Đề nghị làm rõ | Văn bản Word gửi chủ đầu tư |
+| Hồ sơ dự thầu | Kiểm thư bảo lãnh, đơn, liên danh, bảng giá; soạn thư bảo lãnh và giấy ủy quyền |
+| Kế hoạch | Lịch lùi, trùng nguồn lực giữa các gói, tổ hợp gói nên làm, xuất lịch `.ics` |
+| Thị trường | Thống kê kết quả thầu, thêm bảng kết quả của công ty |
+| Hồ sơ năng lực | Doanh thu, hợp đồng, nhân sự, thiết bị, chứng chỉ |
+| Văn bản pháp luật | Trạng thái từng văn bản; thêm, sửa, bỏ văn bản |
+| Luật kiểm | Soạn, chạy thử, duyệt, tắt, mở khóa luật |
+
+## Tài liệu nhận vào
+
+| Loại | Cách đọc |
+| --- | --- |
+| PDF có chữ, Word `.docx`, TXT | Đọc thẳng. Ảnh chèn trong Word được báo là chưa đọc |
+| Excel `.xlsx`, `.xlsm`, CSV | Mỗi trang tính là một trang. Ô công thức chưa lưu kết quả được báo lại |
+| PDF scan, ảnh PNG, JPG, WebP, BMP, TIFF, chữ viết tay | SmartReader nếu đã có khóa. Chưa có thì người dùng chép chữ cạnh ảnh gốc |
+| `.doc`, `.xls`, `.heic` | Chưa nhận. Công cụ chỉ cách lưu lại sang định dạng nhận được |
+
+Chữ lấy từ ảnh luôn ghi ai đọc, và phát hiện dựa trên nó không bao giờ ở mức “Đã xác định”. Trang chưa đọc được ghi là **chưa kiểm**, không coi là đạt.
+
+## Đăng nhập (đang tắt)
+
+Mặc định không có đăng nhập và chỉ máy đang chạy mở được. Khi cần nhiều người dùng chung, đặt `BIDPROOF_LOGIN=1` trong `.env` rồi khởi động lại: lần đầu mở sẽ yêu cầu tạo tài khoản quản trị, có bốn vai trò (Quản trị, Người duyệt, Nhân viên hồ sơ, Chỉ xem), và nhật ký ghi tên người làm. Dùng qua mạng nội bộ thì xem thêm `BIDPROOF_HOST` và `BIDPROOF_HTTPS` trong `.env.example`. Quên mật khẩu quản trị: `.venv\Scripts\python -m bidproof.app reset-password <tên đăng nhập>`.
+
+## Bổ sung luật
+
+- **Văn bản:** tải toàn văn, công cụ điền sẵn số hiệu, ngày hiệu lực và các điều bị sửa; bạn xem lại rồi lưu. Luật kiểm dựa vào điều bị sửa tự khóa vào ngày văn bản có hiệu lực.
+- **Luật kiểm:** soạn bằng cụm từ, không cần viết mã. Bản nháp phải qua ví dụ tự kiểm, trích dẫn khớp với toàn văn (nếu đã nạp) và được duyệt mới chạy.
+- Phần người dùng thêm nằm trong `var/`; bộ gốc ở `rules/` và `data/` không bị ghi đè.
+- Công cụ không tự biết có văn bản mới.
+
+Giao diện viết bằng HTML, CSS và JavaScript thuần, không cần bước build và không tải gì từ Internet. Chữ dùng phông IBM Plex Sans đóng kèm (giấy phép OFL, `static/fonts/LICENSE.txt`), chỉ bốn cỡ 22, 16, 14, 12 px khai báo ở đầu `static/app.css`. Track 2 chạy qua dòng lệnh, không có giao diện.
+
+## Bật mô hình
+
+Chép `.env.example` thành `.env` rồi điền khóa của VNPT AI. Điền dịch vụ nào thì dịch vụ đó bật; trang **Hướng dẫn** cho biết cái nào đang chạy.
+
+| Dịch vụ | Dùng để | Khi chưa có khóa |
+| --- | --- | --- |
+| Mô hình ngôn ngữ | Trả lời câu hỏi, đề cử điều khoản cho luật kiểm | Dùng mẫu câu và trích nguyên văn |
+| Embedding | Xếp lại đoạn văn theo nghĩa khi hỏi | Tìm theo từ khóa |
+| SmartReader | Đọc trang quét, ảnh, bảng | Người dùng chép chữ cạnh ảnh |
+| SmartVoice | Đọc tóm tắt, hỏi bằng giọng nói | Tắt |
+| SmartBot | Trả lời thay khi chưa có mô hình ngôn ngữ | Tắt |
+
+Mô hình chỉ đề cử. Kết luận do quy tắc tất định đưa ra. Khi bật, **nội dung điều khoản được gửi tới VNPT**.
+
+## Track 2
+
+```bash
+python -m bidproof.harness --task task.txt --workdir /app --out /app/output --log /tmp/bidproof-log
+```
+
+`--no-gate` chạy cấu hình không có cổng để so sánh. `--allow-host` cho phép máy chủ dịch vụ của nhiệm vụ.
+
+## Kiểm tra và dựng tài liệu
+
+```powershell
+.venv\Scripts\python tests\run_all.py       # 295 test
+.venv\Scripts\python bench\eval_real.py     # hồ sơ thật và lỗi thật do báo chỉ ra
+.venv\Scripts\python bench\eval_rules.py    # precision và recall trên bộ câu tự soạn
+.venv\Scripts\python bench\run_samples.py   # kết quả trên toàn bộ dữ liệu mẫu
+```
+
+Kết quả đo ngoại tuyến, chưa có mô hình:
+
+| Phép đo | Kết quả |
+| --- | --- |
+| 7 hồ sơ mời thầu thật, 845 trang: trích đủ yêu cầu | 70/71 |
+| Cùng bộ đó: trích đúng; báo nhầm vi phạm | 70/70; 0 |
+| Lỗi thật báo nêu, tập giữ riêng: giấy phép bán hàng, uy tín, hợp đồng tương tự, nguồn lực | 21/21, 17/17, 25/35, 1/1 |
+| Hỏi hồ sơ: trả lời đúng; từ chối đúng khi hồ sơ không có | 22/22; 28/28 |
+| Bộ câu tự soạn: cảnh báo đúng; bắt được vi phạm | 17/17; 17/32 |
+| Dự báo đối thủ, kiểm ngược 192 gói: nhà thầu trúng nằm trong 8 tên | 30/192, tính riêng nhà thầu từng xuất hiện: 30/57 |
+| Khoảng giảm giá 80% chứa đúng kết quả | 135/177 |
+
+Nhãn do nhóm tự gán, chưa có chuyên gia duyệt. Bảy hồ sơ này cũng được dùng khi sửa bộ trích, nên hồ sơ mới có thể cho kết quả thấp hơn.
+
+Lệnh dựng PDF ở đầu trang cần Chrome hoặc Edge.
+
+## Giả định và giới hạn
+
+| Phần | Trạng thái |
+| --- | --- |
+| API VNPT | **Chưa gọi thật dịch vụ nào.** Viết theo tài liệu công bố, thử bằng máy chủ giả. Sửa ở `bidproof/core/vnpt.py` |
+| Giọng nói, chữ viết tay | Chưa thử với bản ghi âm và ảnh chữ viết tay thật |
+| Docker | `Dockerfile.harness` **chưa build thử** |
+| Danh sách gói thầu | Người dùng tự tải hồ sơ lên; chưa nối Hệ thống mạng đấu thầu quốc gia |
+| Bộ luật có sẵn | 8 luật kiểm, 14 văn bản theo dõi. Chưa có chuyên gia duyệt |
+| Kết quả thầu có sẵn | 292 gói từ bài công khai của Báo Đấu thầu, chủ yếu xây lắp. Đây là gói báo chọn đăng, không phải toàn thị trường |
+| Dự báo đối thủ | Đếm từ gói đã có kết quả, không phải xác suất trúng thầu |
+| Mẫu thư bảo lãnh, giấy ủy quyền | Theo Thông tư 79/2025. Chưa đối chiếu với Thông tư 134/2026; hồ sơ mời thầu có mẫu riêng thì dùng mẫu đó |
+| Kiểm bảng giá, so bản sửa đổi | Mới thử với tệp tự tạo |
+| Lịch nghỉ lễ | `data/holidays.yaml` có ngày giả định, ảnh hưởng hạn đề nghị làm rõ |
+| Dữ liệu mẫu | Gói Mẫu A đến E là hư cấu, tạo bằng `data/make_samples.py`. Hồ sơ trong `data/public/` là thật, nguồn ở `sources.yaml` |
+
+Công cụ hỗ trợ rà soát, không thay ý kiến pháp lý. “Không có phát hiện” không có nghĩa là hồ sơ hợp lệ.
+
+## Cấu trúc
+
+```text
+bidproof/core/       sổ bằng chứng, cổng ba tầng, ngân sách, nhật ký, gateway
+bidproof/tender/     đọc hồ sơ, luật kiểm, hiệu lực văn bản, năng lực, kiểm và soạn hồ sơ dự thầu,
+                     kết quả thầu, kế hoạch, so bản sửa đổi
+bidproof/harness/    vòng chạy agent, hợp đồng, công cụ, chính sách
+bidproof/app/        máy chủ và giao diện
+  auth.py                tài khoản và vai trò, chỉ dùng khi bật đăng nhập
+  static/app.css         kiểu dáng
+  static/js/app.js       định tuyến và sự kiện
+  static/js/api.js       mọi lời gọi máy chủ
+  static/js/ui.js        nhãn, ngày, tiền, thông báo
+  static/js/views/       mỗi màn hình một tệp
+rules/               luật kiểm YAML kèm ví dụ tự kiểm
+data/                luật, mẫu ban hành, kết quả thầu, hồ sơ thật, dữ liệu mẫu
+bench/  tests/       phép đo và test
+tools/               dựng PDF, dựng dữ liệu luật, mẫu và kết quả thầu
+docs/                bản đề xuất và hình
+```
+
+Gói mẫu có ngày cố định quanh tháng 12/2026. Khi chúng đã đóng thầu, dời ngày bằng `.venv\Scripts\python data\make_samples.py 30` rồi nạp lại mẫu.
+
+Dữ liệu chạy, gồm cả văn bản và luật đã thêm, nằm ở `var/`. Sao lưu thư mục này; xóa nó là làm lại từ đầu.

@@ -1,0 +1,29 @@
+id: HSMT-GIAYPHEP-BANHANG
+version: 1
+ten: Đòi giấy phép bán hàng, giấy ủy quyền của nhà sản xuất
+can_cu: {van_ban_id: 214/2025/NĐ-CP, dieu: "26", khoan: "12", trich: "Hồ sơ mời thầu không được đưa ra yêu cầu về cung cấp giấy phép bán hàng, giấy ủy quyền bán hàng của nhà sản xuất"}
+hieu_luc: {tu: 2025-08-04, den: null}
+pham_vi: [hang_hoa, xay_lap, phi_tu_van]
+high_impact: true
+loc: "(?:giấy phép bán hàng|[uủ][ỷy] quyền|quan hệ đối tác|chứng nhận đối tác|đại lý|hỗ trợ kỹ thuật|bảo hành của (?:nhà|hãng) sản xuất)"
+ngoai_le:
+  - {id: NL1, mo_ta: "Hồ sơ nói rõ là không yêu cầu", mau: "không (?:yêu cầu|bắt buộc|áp dụng|được (?:yêu cầu|đưa ra))"}
+  - {id: NL2, mo_ta: "Hàng hóa đặc thù, phức tạp cần gắn trách nhiệm của nhà sản xuất", mau: "(?:đặc thù, phức tạp|gắn với trách nhiệm của nhà sản xuất)"}
+  - {id: NL3, mo_ta: "Ủy quyền ký hồ sơ, đại diện pháp luật", mau: "(?:ủy quyền|uỷ quyền) (?:ký|của người đại diện|cho cấp dưới|của đại diện hợp pháp)"}
+  - {id: NL4, mo_ta: "Chữ hướng dẫn của mẫu hồ sơ còn sót, chưa phải lựa chọn của chủ đầu tư", mau: "(?:đầu tư ghi|căn cứ vào tính chất|có thể yêu cầu|quy định nội dung sau|trường hợp (?:có yêu cầu|nhà thầu không)|để ký hợp đồng thì mời|xếp hạng tiếp theo)"}
+dieu_kien: "Hồ sơ mời thầu bắt nhà thầu nộp giấy phép bán hàng, giấy ủy quyền, chứng nhận đối tác hoặc cam kết hỗ trợ kỹ thuật của nhà sản xuất cho hàng hóa thông dụng"
+evidence_required:
+  - {mo_ta: "tên loại giấy bị đòi", mau: "(?:giấy phép bán hàng|(?:giấy|thư) (?:ủy|uỷ) quyền (?:bán hàng|(?:của|từ) (?:nhà|hãng|chính hãng|đại lý))|giấy chứng nhận (?:quan hệ )?đối tác|(?:giấy|thư|văn bản) (?:cam kết )?(?:cam kết )?hỗ trợ kỹ thuật[^.;]{0,30} (?:nhà|hãng|đại lý)[^.;]{0,20})"}
+  - {mo_ta: "đoạn buộc phải nộp", mau: "(?:yêu cầu|phải|cần|cung cấp|nộp|đính kèm|kèm theo|có giấy|gồm)"}
+goi_y: "Bỏ yêu cầu này nếu hàng hóa thông dụng. Nếu hàng hóa đặc thù, phức tạp thì ghi rõ lý do cần gắn với trách nhiệm của nhà sản xuất."
+cau_hoi: "Hàng hóa của gói thầu có thuộc loại đặc thù, phức tạp cần gắn với trách nhiệm của nhà sản xuất không? Nếu không, đề nghị bỏ yêu cầu giấy phép bán hàng theo khoản 12 Điều 26 Nghị định 214/2025/NĐ-CP."
+vi_du_phai_bat:
+  - "Tài liệu chứng minh năng lực: Có yêu cầu Giấy phép hoặc Giấy ủy quyền bán hàng của nhà sản xuất, đại lý phân phối."
+  - "Nhà thầu phải nộp giấy phép bán hàng hoặc giấy ủy quyền bán hàng của nhà sản xuất."
+  - "Tài liệu kèm theo gồm giấy chứng nhận quan hệ đối tác với hãng."
+  - "Yêu cầu có thư ủy quyền của nhà sản xuất tại Việt Nam đối với máy in."
+vi_du_khong_bat:
+  - "Chủ đầu tư ghi “Không yêu cầu” hoặc “Có yêu cầu giấy phép bán hàng của nhà sản xuất” căn cứ vào tính chất của hàng hóa."
+  - "Đối với hàng hóa thông thường thì không yêu cầu nhà thầu phải nộp giấy phép bán hàng, giấy ủy quyền bán hàng của nhà sản xuất."
+  - "Hàng hóa là thiết bị đặc thù, phức tạp cần gắn với trách nhiệm của nhà sản xuất, nhà thầu phải cung cấp giấy phép bán hàng."
+  - "Giấy ủy quyền ký đơn dự thầu của người đại diện theo pháp luật."
