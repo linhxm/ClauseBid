@@ -17,10 +17,11 @@ from urllib.parse import urlsplit
 import httpx
 
 from .llm import Gateway, LLMError
+from .privacy import mask
 from .textvi import nfc
 
 NAMES = {"LLM": "Mô hình ngôn ngữ", "EMBED": "Embedding", "READER": "SmartReader", "VOICE": "SmartVoice", "BOT": "SmartBot"}
-USES = {"LLM": "Trả lời câu hỏi về hồ sơ, đề cử điều khoản cho luật kiểm", "EMBED": "Xếp lại đoạn văn theo nghĩa khi hỏi hồ sơ",
+USES = {"LLM": "Trả lời câu hỏi về hồ sơ, đề cử điều khoản cho luật kiểm", "EMBED": "Tìm gói giống việc đã làm, xếp lại đoạn văn theo nghĩa khi hỏi hồ sơ",
         "READER": "Đọc trang ảnh, trang quét", "VOICE": "Đọc tóm tắt thành tiếng, hỏi bằng giọng nói", "BOT": "Trả lời thay khi chưa có mô hình ngôn ngữ"}
 
 
@@ -97,14 +98,17 @@ class VnptLLM(Gateway):
 
 
 def llm() -> Gateway | None:
-    """Khóa VNPT AI trước, sau đó tới gateway kiểu OpenAI."""
-    return VnptLLM() if ready("LLM") else Gateway.from_env()
+    """Khóa VNPT AI trước, sau đó tới gateway kiểu OpenAI. Dữ liệu cá nhân được che trước khi gửi."""
+    g = VnptLLM() if ready("LLM") else Gateway.from_env()
+    if g:
+        g.clean = mask
+    return g
 
 
 # ---------- embedding ----------
 def embed(texts: list[str]) -> list[list[float]]:
     out = _call("EMBED", "/data-service/vnptai-hackathon-embedding", 40,
-                json={"model": "vnptai_hackathon_embedding", "input": [t[:6000] for t in texts], "encoding_format": "float"})
+                json={"model": "vnptai_hackathon_embedding", "input": [mask(t)[:6000] for t in texts], "encoding_format": "float"})
     try:
         rows = [x["embedding"] for x in sorted(out["data"], key=lambda x: x.get("index", 0))]
     except (KeyError, TypeError) as e:
@@ -153,7 +157,7 @@ def _lines(x) -> list[str]:
 # ---------- SmartVoice ----------
 def speak(text: str) -> str:
     """Chữ thành tiếng, trả địa chỉ tệp âm thanh. Mỗi lượt tối đa 2.000 ký tự."""
-    body = {"text": text[:2000], "model": "news", "region": "vi_fw_female_north", "audio_format": "mp3", "speed": 1}
+    body = {"text": mask(text)[:2000], "model": "news", "region": "vi_fw_female_north", "audio_format": "mp3", "speed": 1}
     out = _call("VOICE", "/tts-service/v2/standard", 60, json=body)
     for _ in range(12):
         o = out.get("object") or {}
@@ -198,7 +202,7 @@ def listen(audio: bytes) -> str:
 # ---------- SmartBot ----------
 def bot(system: str, user: str) -> str:
     out = _call("BOT", os.getenv("VNPT_BOT_URL", "https://assistant-stream.vnpt.vn/v1/conversation"), 60, json={
-        "bot_id": os.getenv("VNPT_BOT_ID"), "sender_id": "bidproof", "text": user[:12000], "input_channel": "livechat", "session_id": uuid.uuid4().hex,
+        "bot_id": os.getenv("VNPT_BOT_ID"), "sender_id": "bidproof", "text": mask(user)[:12000], "input_channel": "livechat", "session_id": uuid.uuid4().hex,
         "metadata": {"button_variables": []}, "settings": {"system_prompt": system, "advance_prompt": ""}})
     cards = (((out.get("object") or {}).get("sb") or {}).get("card_data")) or []
     text = "\n".join(str(c["text"]) for c in cards if isinstance(c, dict) and c.get("text"))

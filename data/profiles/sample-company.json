@@ -3,20 +3,23 @@
  "doanh_thu_binh_quan": 96000000000,
  "hop_dong": [
   {
-   "ten": "Đường liên xã Mẫu 1",
+   "ten": "Nâng cấp đường giao thông liên xã Mẫu 1",
    "loai": "xay_lap",
+   "dia_phuong": "Đắk Lắk",
    "gia_tri": 61000000000,
    "hoan_thanh": true
   },
   {
-   "ten": "Trường THCS Mẫu 2",
+   "ten": "Xây dựng Trường THCS Mẫu 2",
    "loai": "xay_lap",
+   "dia_phuong": "Lào Cai",
    "gia_tri": 14000000000,
    "hoan_thanh": true
   },
   {
    "ten": "Kè sông Mẫu 3",
    "loai": "xay_lap",
+   "dia_phuong": "Đắk Lắk",
    "gia_tri": 58000000000,
    "hoan_thanh": false
   }

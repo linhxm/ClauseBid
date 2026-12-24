@@ -11,7 +11,7 @@ import uuid
 from pathlib import Path
 from urllib.parse import quote, urlsplit
 
-from fastapi import Depends, FastAPI, HTTPException, Request, UploadFile
+from fastapi import Depends, FastAPI, Form, HTTPException, Request, UploadFile
 from fastapi.concurrency import run_in_threadpool
 from fastapi.responses import FileResponse, JSONResponse, PlainTextResponse, Response
 from fastapi.staticfiles import StaticFiles
@@ -20,7 +20,7 @@ from pydantic import BaseModel, Field
 from ..core import vnpt
 from ..core.textvi import nfc
 from ..core.trace import ACTOR
-from ..tender import ask, draft, ingest, laws, market, matrix, plan, report, rules
+from ..tender import ask, draft, find, ingest, laws, market, matrix, plan, report, rules
 from ..tender.pipeline import Service, replace_file
 from .auth import COOKIE, HOURS, PERMS, ROLES, AuthError, Users, can
 
@@ -296,15 +296,26 @@ def reports():
 
 
 @app.post("/api/reports", dependencies=[need("package.write")])
-async def create(request: Request, files: list[UploadFile]):
-    """Các tệp gửi cùng lúc là một bộ HSMT của một gói. Tệp chính là PDF hoặc Word đầu tiên."""
+async def create(request: Request, files: list[UploadFile], goi: str = Form("", max_length=300)):
+    """Các tệp gửi cùng lúc là một bộ HSMT của một gói. Tệp chính là PDF hoặc Word đầu tiên.
+    goi là mã gói chọn ở trang Tìm gói: thông tin trong thông báo mời thầu được điền sẵn."""
+    n = next((x for x in svc.notices() if x.id == goi), None) if goi else None
+    if goi and not n:
+        raise HTTPException(404, "Không còn gói này trong danh sách")
     paths = sorted([str(await keep(f)) for f in files], key=lambda x: not x.lower().endswith((".pdf", ".docx")))
     try:
-        r = await guarded(svc.review, paths[0], profile(), None, None, paths[1:])
+        r = await guarded(svc.review, paths[0], profile(), None, told(n) if n else None, paths[1:])
     except HTTPException:
         drop_files(paths)
         raise
     return svc.assign(r["id"], me(request)["username"]) if LOGIN else r
+
+
+def told(n: find.Notice) -> dict:
+    """Thông báo mời thầu thành phần nhập tay của gói."""
+    name = n.name if len(n.name) > 40 or not n.project else f"{n.name}, {n.project}"
+    return {k: v for k, v in {"ten_goi": name, "chu_dau_tu": n.buyer, "loai": find.LABELS.get(n.kind, ""), "gia": f"{n.price:,} đồng".replace(",", ".") if n.price else "",
+                              "dong_thau": f"{dt.date.fromisoformat(n.close):%d/%m/%Y}" if n.close else ""}.items() if v}
 
 
 def drop_files(paths: list[str]) -> None:
@@ -492,6 +503,71 @@ async def get_plan(bo: str = ""):
 def plan_calendar():
     today = dt.date.today().isoformat()
     return calendar([r for r in svc.all() if (r["goi"]["dong_thau"] or "") >= today])
+
+
+# ---------- tìm gói đang mời thầu ----------
+@app.get("/api/find")
+async def get_find():
+    folder = svc.var / "thong-bao"
+    return await guarded(svc.find, profile()) | {"tep": [x.name[9:] for x in sorted(folder.glob("*.*"))] if folder.is_dir() else []}
+
+
+@app.get("/api/find/accuracy")
+async def find_accuracy():
+    return await guarded(lambda: find.backtest(svc.awards()))
+
+
+@app.get("/api/find/template.csv")
+def find_template():
+    cols = "Mã TBMT,Tên gói thầu,Tên dự án,Chủ đầu tư,Địa điểm,Lĩnh vực,Giá gói thầu,Ngày đăng tải,Thời điểm đóng thầu,Liên kết\r\n"
+    return Response("\ufeff" + cols, media_type="text/csv; charset=utf-8", headers={"Content-Disposition": "attachment; filename=notices-template.csv"})
+
+
+def keep_notices(name: str, data: bytes) -> dict:
+    folder = svc.var / "thong-bao"
+    folder.mkdir(exist_ok=True)
+    p = folder / f"{uuid.uuid4().hex[:8]}-{re.sub(r'[^\w.\- ]', '_', name)}"
+    p.write_bytes(data)
+    try:
+        rows, bad = (find.paste(data.decode("utf-8")), []) if p.suffix == ".txt" else find.read(p)
+        if not rows:
+            raise ValueError("không có gói nào dùng được, mỗi gói cần ít nhất dòng “Tên gói thầu”")
+    except Exception as e:
+        p.unlink(missing_ok=True)
+        raise ValueError(str(e) if isinstance(e, ValueError) else type(e).__name__) from None
+    svc.audit("them_thong_bao", tep=name, so_goi=len(rows))
+    return {"so_goi": len(rows), "bo_qua": bad[:20], "so_bo_qua": len(bad)}
+
+
+@app.post("/api/find", dependencies=[need("package.write")])
+async def add_notices(file: UploadFile):
+    """Danh sách gói đang mời thầu: Excel hoặc CSV, mỗi dòng một gói."""
+    name = Path(file.filename or "goi-thau").name
+    if Path(name).suffix.lower() not in {".xlsx", ".xlsm", ".csv"}:
+        raise HTTPException(415, "Danh sách gói thầu nhận tệp Excel hoặc CSV")
+    data = await file.read(MAX + 1)
+    if len(data) > MAX:
+        raise HTTPException(413, "Tệp lớn hơn 30 MB")
+    return await guarded(keep_notices, name, data)
+
+
+class Pasted(BaseModel):
+    chu: str = Field(min_length=10, max_length=200_000)
+
+
+@app.post("/api/find/paste", dependencies=[need("package.write")])
+async def paste_notices(d: Pasted):
+    return await guarded(keep_notices, f"Dán lúc {dt.datetime.now():%Hh%M %d-%m}.txt", d.chu.encode())
+
+
+@app.delete("/api/find/{name}", dependencies=[need("package.write")])
+def drop_notices(name: str):
+    hit = [x for x in (svc.var / "thong-bao").glob("*.*") if x.name[9:] == name]
+    if not hit:
+        raise HTTPException(404, "Không có danh sách này")
+    hit[0].unlink()
+    svc.audit("bo_thong_bao", tep=name)
+    return {"da_xoa": name}
 
 
 # ---------- kết quả đấu thầu đã công bố ----------

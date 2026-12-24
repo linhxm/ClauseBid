@@ -1,7 +1,8 @@
-"""Vẽ các hình SVG của bản đề xuất: python tools/build_figures.py
+"""Vẽ các hình SVG của bản đề xuất, tiếng Việt và tiếng Anh: python tools/build_figures.py
 
 Ảnh màn hình (screen-*.png) chụp từ ứng dụng đang chạy, không tạo ở đây.
 """
+import re
 from pathlib import Path
 
 OUT = Path(__file__).resolve().parent.parent / "docs" / "figures"
@@ -13,7 +14,55 @@ CSS = f"""svg text{{font-family:'Segoe UI',Arial,sans-serif;fill:{INK};font-size
 svg .b{{font-weight:600}}svg .m{{text-anchor:middle}}svg .e{{text-anchor:end}}svg .w{{fill:#fff}}"""
 
 
+EN = {
+    "Tìm gói hợp với công ty": "Find tenders that fit", "Xếp gói đang mời thầu theo việc đã": "Ranks open tenders by past work,", "làm, địa phương và quy mô.": "location and contract size.",
+    "Đường nội buôn": "Village road", "Trường 12 phòng": "12-room school", "Kênh thủy lợi": "Irrigation canal", "Mua xe ô tô": "Car purchase",
+    "Đọc 34 trang thay vì 171": "Read 34 pages, not 171", "Ẩn nội dung theo mẫu ban hành, giữ": "Hides standard-form text and keeps", "phần chủ đầu tư viết riêng.": "what the buyer actually wrote.",
+    "Phát hiện lỗi khiến bị loại": "Catch disqualifying errors", "Đối chiếu số tiền bằng số và bằng": "Checks amounts in figures and in", "chữ, bảng giá và đơn dự thầu.": "words, price tables and bid forms.",
+    "2.500.000.000 đồng": "VND 2,500,000,000", "“hai tỷ, năm triệu đồng”": "“two billion, five million”",
+    "Luật đúng ngày của từng gói": "The right law for each date", "Văn bản đổi thì luật kiểm liên quan": "When a law changes, affected rules", "tự khóa, chờ người rà lại.": "lock until a person reviews them.",
+    "Luật 22/2023": "Law 22/2023", "Gói phát hành 14/12/2026": "Tender issued 14/12/2026",
+    "Bằng chứng mở được ngay": "Evidence one click away", "Bấm vào là tới đúng dòng trên trang": "Opens the exact line on the source", "gốc. Trích không khớp thì bị loại.": "page. Unmatched quotes are dropped.",
+    "Kết luận": "Finding", "đúng trang,": "right page,", "đúng dòng": "right line",
+    "Chọn nhóm gói nên tham dự": "Pick the best set of tenders", "Tìm gói trùng nhân sự, thiết bị,": "Spots clashing staff and machines,", "rồi chọn nhóm gói có giá trị lớn nhất.": "then picks the highest-value set.",
+    "Gói A": "Tender A", "Gói B": "Tender B", "cần 3 máy đào": "3 excavators needed", "công ty có 2": "company has 2", "Sáu tính năng chính của BidProof": "Six key features of BidProof",
+    "1. Tìm và chọn gói": "1. Find and choose", "2. Đọc và hỏi lại": "2. Read and clarify", "3. Lập và nộp hồ sơ": "3. Prepare and submit",
+    "Tìm gói": "Tender finder", "gói đang mời thầu, hợp nhất đứng trước": "open tenders, best match first", "Hồ sơ năng lực": "Company profile", "khai một lần, đánh giá mức phù hợp": "entered once, used to assess fit",
+    "Kế hoạch nhiều gói": "Multi-tender plan", "trùng nhân sự, thiết bị giữa các gói": "clashes in staff and equipment", "Lịch sử thị trường": "Market history", "mức giảm giá, nhà thầu từng gặp": "past discounts and bidders",
+    "Lịch và mốc": "Calendar", "tính lùi từ ngày đóng thầu": "counted back from bid closing", "Đọc nhanh": "Quick read", "chỉ phần riêng của gói": "only what is specific to the tender",
+    "Bảng đáp ứng": "Compliance matrix", "từng yêu cầu: đạt, thiếu, chưa làm": "each item: met, missing, to do", "Hỏi hồ sơ": "Ask the document", "gõ hoặc nói, trả lời kèm số trang": "type or speak, answers cite pages",
+    "Soát điều khoản": "Clause review", "tìm điều cần hỏi, soạn văn bản Word": "what to query, drafted in Word", "So bản sửa đổi": "Amendment diff", "câu nào, con số nào đã đổi": "which sentences and numbers changed",
+    "Soạn giấy tờ": "Draft papers", "thư bảo lãnh, giấy ủy quyền": "bid bond, power of attorney", "Kiểm thư bảo lãnh": "Bid bond check", "số tiền, hiệu lực, tên, cam kết": "amount, validity, names, terms",
+    "Kiểm bảng giá Excel": "Price table check", "nhân, cộng, thiếu hạng mục": "products, sums, missing items", "Kiểm đơn, liên danh": "Bid form, joint venture", "hiệu lực, tỷ lệ công việc": "validity, share of work",
+    "Rà soát thiếu sót": "Final sweep", "sai tên đơn vị, mục chưa điền": "wrong names, blanks left", "Tính năng theo ba bước của một gói thầu": "Features across the three steps of a tender",
+    "Giao diện": "Interface", "web, xuất Word, Excel, lịch": "web, Word, Excel, calendar", "Tìm và chọn gói": "Find and choose", "Đọc và hỏi": "Read and ask", "Lập hồ sơ": "Prepare the bid", "Kiểm trước khi nộp": "Check before filing",
+    "Kiểm chứng": "Verification", "phần riêng của BidProof": "built by BidProof", "Đối chiếu trích dẫn": "Quote matching", "Kiểm tra số liệu": "Figure checks", "Luật theo ngày": "Law by date", "Người dùng duyệt": "Human approval",
+    "AI đọc hiểu": "AI reading", "VNPT AI, dự phòng tại máy": "VNPT AI, local fallback", "Mô hình ngôn ngữ": "Language model", "Embedding": "Embedding", "SmartReader": "SmartReader", "SmartVoice": "SmartVoice", "SmartBot": "SmartBot",
+    "Dữ liệu": "Data", "có sẵn, cập nhật được": "built in, updatable", "Gói đang mời thầu": "Open tenders", "14 văn bản luật": "14 legal texts", "8 luật kiểm": "8 check rules", "38 mẫu hồ sơ": "38 forms", "292 gói kết quả": "292 awards",
+    "Bốn lớp công nghệ của BidProof": "The four technology layers of BidProof",
+    "Điểm nghi vấn": "Suspected issue", "kèm đoạn trích": "with its quote", "Tầng 1": "Stage 1", "Tầng 2": "Stage 2", "Tầng 3": "Stage 3", "Trích dẫn có thật?": "Is the quote real?", "Đủ căn cứ kết luận?": "Does it prove it?", "Mô hình đồng thuận?": "Do models agree?",
+    "đối chiếu đúng trang,": "matched to the exact page", "đúng dòng trong tài liệu": "and line of the file", "mô hình chỉ thấy đoạn trích": "model sees the quote only", "cần ít nhất hai phiếu": "at least two votes", "Không đạt: loại bỏ, không hiện cho người dùng": "Failed: dropped, never shown to the user",
+    "Đã xác định": "Confirmed", "theo quy tắc": "by rule", "Đáng hỏi": "Worth asking", "bằng chứng đủ": "well supported", "Chưa chắc": "Uncertain", "cần đọc kỹ": "read carefully", "Cổng kiểm chứng ba tầng": "Three-stage verification gate",
+    "Đọc đúng yêu cầu": "Requirements read correctly", "7 bộ hồ sơ thật, 845 trang": "7 real documents, 845 pages", "Phát hiện lỗi thật": "Real errors detected", "từ báo chí, tập giữ riêng": "from the press, held-out set", "Bản đầu": "First version", "Bản hiện tại": "Current version",
+    "Kết quả trước và sau khi cải tiến": "Results before and after improvement",
+    "Việc chính": "Main work", "Kết quả cần có": "Expected output", "Hỏi 3 đến 5 nhà thầu; gắn nhãn 60 điều khoản": "Interview 3 to 5 bidders; label 60 clauses", "Bản ghi, bộ nhãn": "Notes, label set",
+    "Nối dịch vụ VNPT AI thật, chạy trọn luồng": "Connect live VNPT AI, run the full flow", "Luồng chính chạy thật": "Main flow live", "Đo có và không có mô hình, chỉnh câu lệnh": "Measure with and without the model", "Bảng số so sánh": "Comparison table",
+    "Dùng thử với người làm thầu, ghi thời gian": "Trial with bid staff, record time", "Giờ trước và sau": "Hours before, after", "Đưa lên máy chủ, tài liệu, nộp": "Deploy, document, submit", "Đường dẫn chạy được": "Working link",
+    "Tối 30/12: quyết định cách dùng mô hình": "Evening of 30/12: decide how the model is used", "Kế hoạch làm MVP từ 27/12/2026 đến 02/01/2027": "MVP plan, 27/12/2026 to 02/01/2027",
+}
+LANG, USED = "vi", set()
+
+
+def say(s):
+    """Chữ trong hình theo ngôn ngữ đang vẽ. Thiếu bản dịch thì báo lỗi, không để lọt tiếng Việt vào bản tiếng Anh."""
+    if LANG == "vi" or not re.search(r"[^\W\d_]{2}", s):
+        return s
+    USED.add(s)
+    return EN[s]
+
+
 def tx(x, y, s, c="", size=0):
+    s = say(s)
     return f'<text class="{c}" x="{x}" y="{y}"{f" style=&quot;font-size:{size}px&quot;".replace("&quot;", chr(34)) if size else ""}>{s}</text>'
 
 
@@ -27,7 +76,8 @@ def ln(x1, y1, x2, y2, c=LINE, w=1.2, arrow=False):
 
 def save(name, h, label, body, w=940):
     defs = f'<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 10 5 0 10z" fill="{DARK}"/></marker></defs>'
-    (OUT / name).write_text(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" role="img" aria-label="{label}"><style>{CSS}</style>{defs}{"".join(body)}</svg>', encoding="utf-8")
+    name = name if LANG == "vi" else name.replace(".svg", "-en.svg")
+    (OUT / name).write_text(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" role="img" aria-label="{say(label)}"><style>{CSS}</style>{defs}{"".join(body)}</svg>', encoding="utf-8")
 
 
 def highlights():
@@ -54,20 +104,20 @@ def highlights():
             out.append(rc(x + 194, y + 14 + i * 13, 68 if i % 3 else 50, 5, RULE))
         return out + [rc(x + 190, y + 47, 76, 19, "#cfcfcf"), rc(x + 194, y + 53, 68, 5, INK), tx(x, y + 82, "đúng trang,", "s"), tx(x, y + 102, "đúng dòng", "s")]
 
-    def price(x, y):
+    def find(x, y):
         out = []
-        for i, (t, n) in enumerate((("0,5%", 3), ("1%", 5), ("2%", 17), ("5%", 20), ("10%", 26))):
-            out += [tx(x + 42, y + 17 + i * 22, t, "s e"), rc(x + 50, y + 5 + i * 22, n / 28 * 160, 14, DARK), tx(x + 272, y + 17 + i * 22, f"{n}/28", "s e")]
+        for i, (t, n) in enumerate((("Đường nội buôn", 232), ("Trường 12 phòng", 170), ("Kênh thủy lợi", 104), ("Mua xe ô tô", 34))):
+            out += [tx(x, y + 18 + i * 29, t, "s"), rc(x + 128, y + 5 + i * 29, 144, 16, "#fff", LINE), rc(x + 128, y + 5 + i * 29, n * 144 / 250, 16, DARK if i < 2 else "#8a8a8a" if i < 3 else RULE)]
         return out
 
     def clash(x, y):
         return [rc(x, y + 6, 190, 24, DARK), tx(x + 10, y + 24, "Gói A", "s w"), rc(x + 72, y + 40, 190, 24, "#8a8a8a"), tx(x + 82, y + 58, "Gói B", "s w"),
                 rc(x + 72, y + 2, 118, 66, "none", INK, 2.2), tx(x + 272, y + 90, "cần 3 máy đào", "s e"), tx(x + 272, y + 109, "công ty có 2", "s e")]
-    tiles = [("Phát hiện lỗi khiến bị loại", ("Đối chiếu số tiền bằng số và bằng", "chữ, bảng giá và đơn dự thầu."), mismatch),
+    tiles = [("Tìm gói hợp với công ty", ("Xếp gói đang mời thầu theo việc đã", "làm, địa phương và quy mô."), find),
              ("Đọc 34 trang thay vì 171", ("Ẩn nội dung theo mẫu ban hành, giữ", "phần chủ đầu tư viết riêng."), pages),
+             ("Phát hiện lỗi khiến bị loại", ("Đối chiếu số tiền bằng số và bằng", "chữ, bảng giá và đơn dự thầu."), mismatch),
              ("Luật đúng ngày của từng gói", ("Văn bản đổi thì luật kiểm liên quan", "tự khóa, chờ người rà lại."), laws),
              ("Bằng chứng mở được ngay", ("Bấm vào là tới đúng dòng trên trang", "gốc. Trích không khớp thì bị loại."), proof),
-             ("Đối thủ và giá, có nguồn", ("Giảm bao nhiêu thì thấp hơn giá trúng", "của các gói tương tự có cạnh tranh."), price),
              ("Chọn nhóm gói nên tham dự", ("Tìm gói trùng nhân sự, thiết bị,", "rồi chọn nhóm gói có giá trị lớn nhất."), clash)]
     body = []
     for i, (h, t, pic) in enumerate(tiles):
@@ -77,7 +127,7 @@ def highlights():
 
 
 def feature_map():
-    cols = [("1", "Chọn gói", [("Hồ sơ năng lực", "khai một lần, đánh giá mức phù hợp"), ("Đối thủ và giá", "ai có thể dự, mức giảm thường gặp"), ("Kế hoạch nhiều gói", "trùng nhân sự, thiết bị giữa các gói"), ("Thị trường", "nhà thầu thường trúng, địa bàn"), ("Lịch và mốc", "tính lùi từ ngày đóng thầu")]),
+    cols = [("1", "Tìm và chọn gói", [("Tìm gói", "gói đang mời thầu, hợp nhất đứng trước"), ("Hồ sơ năng lực", "khai một lần, đánh giá mức phù hợp"), ("Kế hoạch nhiều gói", "trùng nhân sự, thiết bị giữa các gói"), ("Lịch sử thị trường", "mức giảm giá, nhà thầu từng gặp"), ("Lịch và mốc", "tính lùi từ ngày đóng thầu")]),
             ("2", "Đọc và hỏi lại", [("Đọc nhanh", "chỉ phần riêng của gói"), ("Bảng đáp ứng", "từng yêu cầu: đạt, thiếu, chưa làm"), ("Hỏi hồ sơ", "gõ hoặc nói, trả lời kèm số trang"), ("Soát điều khoản", "tìm điều cần hỏi, soạn văn bản Word"), ("So bản sửa đổi", "câu nào, con số nào đã đổi")]),
             ("3", "Lập và nộp hồ sơ", [("Soạn giấy tờ", "thư bảo lãnh, giấy ủy quyền"), ("Kiểm thư bảo lãnh", "số tiền, hiệu lực, tên, cam kết"), ("Kiểm bảng giá Excel", "nhân, cộng, thiếu hạng mục"), ("Kiểm đơn, liên danh", "hiệu lực, tỷ lệ công việc"), ("Rà soát thiếu sót", "sai tên đơn vị, mục chưa điền")])]
     b = []
@@ -91,10 +141,10 @@ def feature_map():
 
 
 def architecture():
-    rows = [("Giao diện", "web, xuất Word, Excel, lịch", PALE, ["Chọn gói", "Đọc và hỏi", "Lập hồ sơ", "Kiểm trước khi nộp"]),
+    rows = [("Giao diện", "web, xuất Word, Excel, lịch", PALE, ["Tìm và chọn gói", "Đọc và hỏi", "Lập hồ sơ", "Kiểm trước khi nộp"]),
             ("Kiểm chứng", "phần riêng của BidProof", FILL, ["Đối chiếu trích dẫn", "Kiểm tra số liệu", "Luật theo ngày", "Người dùng duyệt"]),
-            ("AI của VNPT", "hiểu chữ, ảnh và giọng nói", PALE, ["Mô hình ngôn ngữ", "Embedding", "SmartReader", "SmartVoice", "SmartBot"]),
-            ("Dữ liệu", "có sẵn, cập nhật được", PALE, ["14 văn bản luật", "8 luật kiểm", "38 mẫu hồ sơ", "292 gói có kết quả"])]
+            ("AI đọc hiểu", "VNPT AI, dự phòng tại máy", PALE, ["Mô hình ngôn ngữ", "Embedding", "SmartReader", "SmartVoice", "SmartBot"]),
+            ("Dữ liệu", "có sẵn, cập nhật được", PALE, ["Gói đang mời thầu", "14 văn bản luật", "8 luật kiểm", "38 mẫu hồ sơ", "292 gói kết quả"])]
     b = []
     for i, (h, sub, fill, cells) in enumerate(rows):
         y = i * 78
@@ -111,12 +161,10 @@ def architecture():
 
 def gate():
     b = [rc(1, 58, 150, 74, "#fff", LINE), tx(76, 90, "Điểm nghi vấn", "m"), tx(76, 113, "kèm đoạn trích", "m s")]
-    steps = [("Tầng 1", "Trích dẫn có thật?", "đối chiếu đúng trang, đúng dòng"), ("Tầng 2", "Đủ căn cứ kết luận?", "mô hình chỉ thấy đoạn trích"), ("Tầng 3", "Mô hình đồng thuận?", "cần ít nhất hai phiếu")]
+    steps = [("Tầng 1", "Trích dẫn có thật?", ("đối chiếu đúng trang,", "đúng dòng trong tài liệu")), ("Tầng 2", "Đủ căn cứ kết luận?", ("mô hình chỉ thấy đoạn trích",)), ("Tầng 3", "Mô hình đồng thuận?", ("cần ít nhất hai phiếu",))]
     for i, (a, q, d) in enumerate(steps):
         x = 180 + i * 206
-        b += [ln(x - 26, 95, x - 4, 95, DARK, 2.2, True) if i == 0 else ln(x - 22, 95, x - 4, 95, DARK, 2.2, True), rc(x, 40, 182, 110, PALE, DARK, 1.6), tx(x + 12, 64, a, "s", 14.5), tx(x + 12, 92, q, "b", 14.6), tx(x + 12, 114, d.split(",")[0] + ("," if "," in d else "") if i == 0 else d, "s", 12.6 if i else 13)]
-        if i == 0:
-            b.append(tx(x + 12, 133, "đúng dòng", "s", 13))
+        b += [ln(x - 26, 95, x - 4, 95, DARK, 2.2, True) if i == 0 else ln(x - 22, 95, x - 4, 95, DARK, 2.2, True), rc(x, 40, 182, 110, PALE, DARK, 1.6), tx(x + 12, 64, a, "s", 14.5), tx(x + 12, 92, q, "b", 14.6), *(tx(x + 12, 114 + k * 19, t, "s", 12.6) for k, t in enumerate(d))]
     b += [ln(774, 95, 792, 95, DARK, 2.2, True), ln(271, 150, 271, 178, INK, 2), ln(477, 150, 477, 178, INK, 2), tx(374, 198, "Không đạt: loại bỏ, không hiện cho người dùng", "m", 15), ln(271, 178, 477, 178, INK, 2)]
     for i, (t, d) in enumerate((("Đã xác định", "theo quy tắc"), ("Đáng hỏi", "bằng chứng đủ"), ("Chưa chắc", "cần đọc kỹ"))):
         b += [rc(796, 14 + i * 56, 143, 48, "#fff", DARK, 1.6), tx(808, 34 + i * 56, t, "", 15), tx(808, 53 + i * 56, d, "s", 13)]
@@ -133,18 +181,23 @@ def results():
 
 
 def plan():
-    X, W = 330, 92
-    rows = [("Nối và chạy thật dịch vụ VNPT AI", 0, 1, "Trọn quy trình với dịch vụ thật"), ("Gắn nhãn 120 điều khoản từ 5 hồ sơ mới", 0, 2, "Nhãn được chuyên gia rà"), ("Đo, chỉnh; thử bản quét, chữ viết tay", 1, 3, "Đạt mức ở bảng mục tiêu"),
-            ("Dùng thử với 3 đến 5 người làm thầu", 2, 4, "Có số giờ trước và sau"), ("Hoàn thiện, dự phòng 3 ngày", 3, 4, "Bản nộp cuối")]
-    b = [rc(0, 0, 940, 34, FILL), tx(12, 23, "Việc chính", "b"), tx(X + 4 * W + 22, 23, "Nghiệm thu", "b")] + [tx(X + k * W + W / 2, 23, f"Tuần {k + 1}", "b m", 15) for k in range(4)]
+    days = ["27/12", "28/12", "29/12", "30/12", "31/12", "01/01", "02/01"]
+    X, W = 330, 58
+    rows = [("Hỏi 3 đến 5 nhà thầu; gắn nhãn 60 điều khoản", 0, 3, "Bản ghi, bộ nhãn"), ("Nối dịch vụ VNPT AI thật, chạy trọn luồng", 2, 4, "Luồng chính chạy thật"), ("Đo có và không có mô hình, chỉnh câu lệnh", 3, 5, "Bảng số so sánh"),
+            ("Dùng thử với người làm thầu, ghi thời gian", 4, 6, "Giờ trước và sau"), ("Đưa lên máy chủ, tài liệu, nộp", 5, 7, "Đường dẫn chạy được")]
+    end = X + 7 * W
+    b = [rc(0, 0, 940, 34, FILL), tx(12, 23, "Việc chính", "b"), tx(end + 16, 23, "Kết quả cần có", "b")] + [tx(X + k * W + W / 2, 22, d, "m", 14) for k, d in enumerate(days)]
     for i, (n, a, z, d) in enumerate(rows):
         y = 34 + i * 38
-        b += [tx(12, y + 25, n, "", 15), ln(0, y + 38, 940, y + 38, RULE), rc(X + a * W + 3, y + 11, (z - a) * W - 6, 16, DARK), tx(X + 4 * W + 22, y + 25, d, "s")]
-    b += [ln(X + k * W, 34, X + k * W, 224, RULE) for k in range(5)]
-    mx = X + 2 * W
-    b += [ln(mx, 34, mx, 236, INK, 2.2), f'<path d="M{mx} 228l9 9-9 9-9-9z" fill="{INK}"/>', tx(mx + 18, 243, "Cuối tuần 2: quyết định đi tiếp hay đổi hướng", "", 15)]
-    save("plan.svg", 252, "Kế hoạch bốn tuần", b)
+        b += [tx(12, y + 25, n, "", 14.6), ln(0, y + 38, 940, y + 38, RULE), rc(X + a * W + 3, y + 11, (z - a) * W - 6, 16, DARK), tx(end + 16, y + 25, d, "s")]
+    b += [ln(X + k * W, 34, X + k * W, 224, RULE) for k in range(8)]
+    mx = X + 4 * W
+    b += [ln(mx, 34, mx, 236, INK, 2.2), f'<path d="M{mx} 228l9 9-9 9-9-9z" fill="{INK}"/>', tx(mx + 18, 243, "Tối 30/12: quyết định cách dùng mô hình", "", 15)]
+    save("plan.svg", 252, "Kế hoạch làm MVP từ 27/12/2026 đến 02/01/2027", b)
 
 
-for f in (highlights, feature_map, architecture, gate, results, plan):
-    f()
+for LANG in ("vi", "en"):
+    for f in (highlights, feature_map, architecture, gate, results, plan):
+        f()
+if (left := set(EN) - USED):
+    print("Bản dịch không dùng tới:", left)

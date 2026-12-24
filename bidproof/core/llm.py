@@ -43,6 +43,7 @@ class Gateway:
         if not models:
             raise LLMError("Chưa khai báo VNPT_MODELS")
         self.url, self.key, self.models, self.timeout = url.rstrip("/"), key, models, timeout
+        self.clean = None           # hàm che dữ liệu cá nhân; ứng dụng web gắn vào, harness để trống
 
     @classmethod
     def from_env(cls) -> "Gateway | None":
@@ -54,6 +55,8 @@ class Gateway:
         model = model or self.models[0]
         if model not in self.models:
             raise ModelNotAllowed(model)
+        if self.clean:
+            messages = [m | {"content": self.clean(m["content"])} for m in messages]
         last: Exception | None = None
         for attempt in range(2):
             try:

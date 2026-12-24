@@ -238,3 +238,19 @@ dialog form p{margin:8px 0 18px;color:var(--mut)}dialog form .row{justify-conten
   .btn{padding:8px 14px}input:not([type=file]):not([type=checkbox]):not([type=radio]),select{height:40px;font-size:16px}textarea{font-size:16px}
 }
 @media print{.side,.tabs,.btn,#toast{display:none!important}.shell{display:block}main{padding:0}}
+
+/* Tìm gói: cột lý do rộng, nút không xuống dòng */
+table.find td:nth-child(1) { width: 38%; }
+table.find td:nth-child(2) { min-width: 290px; }
+table.find td.act { text-align: right; white-space: nowrap; }
+table.find td.act div { margin-top: 6px; }
+@media (max-width: 620px) {
+  table.find, table.find tbody, table.find tr, table.find td { display: block; width: auto; min-width: 0; text-align: left; }
+  table.find thead { display: none; }
+  table.find tr { padding: 14px 0; border-bottom: 1px solid var(--line); }
+  table.find td, table.find td:nth-child(n) { width: auto; min-width: 0; padding: 0 0 8px; border: 0; background: none !important; }
+  table.find td.act { text-align: left; }
+  table.find td:nth-child(3)::before { content: "Giá gói: "; color: var(--mut); }
+  table.find td:nth-child(4)::before { content: "Đóng thầu: "; color: var(--mut); }
+  table.find td:nth-child(5)::before { content: "Mức cạnh tranh: "; color: var(--mut); }
+}

@@ -26,6 +26,14 @@ if len(sys.argv) == 3 and sys.argv[1] == "reset-password":      # quản trị q
     except (KeyError, ValueError) as e:
         sys.exit(f"Không đặt lại được: {e}")
 
+if len(sys.argv) == 3 and sys.argv[1] == "create-admin":        # tài khoản đầu tiên khi chạy trên máy chủ, nơi không mở được trang thiết lập
+    from .server import users
+    try:
+        users.setup(sys.argv[2], sys.argv[2], getpass.getpass("Mật khẩu, ít nhất 10 ký tự: "))
+        sys.exit("Đã tạo tài khoản quản trị. Khởi động lại BidProof rồi đăng nhập.")
+    except ValueError as e:
+        sys.exit(f"Không tạo được: {e}")
+
 host, port = os.getenv("BIDPROOF_HOST", "127.0.0.1") if LOGIN else "127.0.0.1", int(os.getenv("PORT", "8010"))
 if os.getenv("BIDPROOF_BROWSER", "1") == "1":
     webbrowser.open(f"http://127.0.0.1:{port}")

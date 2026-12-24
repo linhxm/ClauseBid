@@ -3,7 +3,7 @@ import { $, $$, FIELD, can, digits, esc, group, icon, toast } from "../ui.js";
 
 // Mỗi bảng: khóa dữ liệu, tiêu đề, gợi ý, các cột [khóa, nhãn, kiểu, giá trị khi thêm dòng].
 const TABLES = [
-  ["hop_dong", "Hợp đồng đã thực hiện", "Dùng để so với yêu cầu hợp đồng tương tự. Chỉ hợp đồng đã hoàn thành và cùng lĩnh vực mới được tính.", [["ten", "Tên hợp đồng", "text", ""], ["loai", "Lĩnh vực", "field", "xay_lap"], ["gia_tri", "Giá trị (đồng)", "money", null], ["hoan_thanh", "Đã hoàn thành", "bool", true]]],
+  ["hop_dong", "Hợp đồng đã thực hiện", "Dùng để so với yêu cầu hợp đồng tương tự. Chỉ hợp đồng đã hoàn thành và cùng lĩnh vực mới được tính.", [["ten", "Tên hợp đồng", "text", ""], ["loai", "Lĩnh vực", "field", "xay_lap"], ["dia_phuong", "Tỉnh, thành phố", "opt", ""], ["gia_tri", "Giá trị (đồng)", "money", null], ["hoan_thanh", "Đã hoàn thành", "bool", true]]],
   ["nhan_su", "Nhân sự chủ chốt", "Ghi theo chức danh mà hồ sơ mời thầu thường yêu cầu.", [["ten", "Chức danh", "text", ""], ["so_luong", "Số người", "int", 1]]],
   ["thiet_bi", "Thiết bị", "Thiết bị công ty sở hữu hoặc huy động được ngay.", [["ten", "Loại thiết bị", "text", ""], ["so_luong", "Số lượng", "int", 1]]],
   ["chung_chi", "Chứng chỉ", "Chứng chỉ hết hạn trước ngày đóng thầu sẽ không được tính.", [["ten", "Tên chứng chỉ", "text", ""], ["het_han", "Hết hạn", "date", ""]]],
@@ -13,6 +13,7 @@ const cell = ([k, label, type], v) => {
   if (type === "bool") return `<input type="checkbox" ${a} ${v ? "checked" : ""}>`;
   if (type === "field") return `<select ${a}>${Object.entries(FIELD).map(([x, t]) => `<option value="${x}" ${x === v ? "selected" : ""}>${t}</option>`).join("")}</select>`;
   if (type === "money") return `<input ${a} required inputmode="numeric" data-input="money" value="${v ? group(v) : ""}">`;
+  if (type === "opt") return `<input ${a} type="text" value="${esc(v ?? "")}">`;
   return `<input ${a} required type="${type === "int" ? "number" : type}" ${type === "int" ? 'min="0" step="1"' : ""} value="${esc(v ?? "")}">`;
 };
 const line = (cols, row) => `<tr>${cols.map((c) => `<td>${cell(c, row[c[0]])}</td>`).join("")}<td><button type="button" class="icon" data-act="del" aria-label="Xóa dòng" title="Xóa dòng">${icon("trash")}</button></td></tr>`;

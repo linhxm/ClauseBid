@@ -12,6 +12,7 @@ const P = {
   cross: '<path d="M6 6l12 12M18 6 6 18"/>', warn: '<path d="M12 4 2.5 20h19zM12 10v4M12 17v.01"/>', info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.01"/>',
   dash: '<path d="M6 12h12"/>', ask: '<path d="M9 9a3 3 0 1 1 4.3 2.7c-.9.5-1.3 1-1.3 2.1M12 18v.01"/>',
   upload: '<path d="M12 16V4M7 9l5-5 5 5M4 20h16"/>', down: '<path d="M12 4v12M7 11l5 5 5-5M4 20h16"/>', trash: '<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>',
+  search: '<circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/>',
   plus: '<path d="M12 5v14M5 12h14"/>', user: '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/>', left: '<path d="m15 5-7 7 7 7"/>', right: '<path d="m9 5 7 7-7 7"/>', lock: '<path d="M6 11h12v9H6zM8.5 11V8a3.5 3.5 0 0 1 7 0v3"/>',
 };
 export const icon = (n) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[n]}</svg>`;
@@ -20,6 +21,7 @@ export const icon = (n) => `<svg viewBox="0 0 24 24" fill="none" stroke="current
 export const T = {
   verdict: { CONFIRMED: ["Đã xác định", "bad", "cross"], REVIEW: ["Đáng hỏi", "warn", "ask"], UNCERTAIN: ["Chưa chắc", "gray", "dash"] },
   fit: { NEN_DU: ["Nên dự", "ok", "check"], HOI_TRUOC: ["Hỏi trước", "info", "ask"], CAN_BO_SUNG: ["Cần bổ sung", "warn", "warn"], KHONG_NEN: ["Không nên dự", "bad", "cross"], CHUA_DU_DU_LIEU: ["Chưa đủ dữ liệu", "gray", "dash"] },
+  find: { NEN_XEM: ["Nên xem trước", "ok", "check"], DANG_XEM: ["Đáng xem", "info", "info"], IT_KHOP: ["Ít khớp", "gray", "dash"], KHAC_LINH_VUC: ["Khác lĩnh vực", "gray", "dash"] },
   item: { DAT: ["Đạt", "ok", "check"], LOI: ["Lỗi", "bad", "cross"], THIEU: ["Thiếu", "bad", "cross"], CAN_XEM: ["Cần người xem", "warn", "ask"], CHUA_RO: ["Chưa rõ", "gray", "dash"] },
   law: { IN_FORCE: ["Còn hiệu lực", "ok", "check"], AMENDED: ["Đã sửa đổi", "warn", "warn"], REPLACED: ["Hết hiệu lực", "bad", "cross"], ENACTED_NOT_EFFECTIVE: ["Chưa có hiệu lực", "info", "info"], UNKNOWN: ["Chưa rõ", "gray", "dash"] },
 };

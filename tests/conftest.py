@@ -9,11 +9,27 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 
+def pytest_configure(config):
+    config.addinivalue_line("markers", "real_model: cần mô hình so nghĩa đã tải về máy")
+
+
 @pytest.fixture(autouse=True)
 def no_keys(monkeypatch):
     """Khóa thật trong môi trường không được lọt vào test."""
     for k in [k for k in os.environ if k.startswith(("VNPT_", "SMARTREADER_"))]:
         monkeypatch.delenv(k)
+
+
+@pytest.fixture(autouse=True)
+def no_model(monkeypatch, request, tmp_path_factory):
+    """Mặc định coi như chưa tải mô hình, để kết quả test không tùy vào máy. Test cần mô hình thì đánh dấu real_model."""
+    from bidproof.core import embed
+    if "real_model" not in request.keywords:
+        monkeypatch.setattr(embed, "HOME", tmp_path_factory.getbasetemp() / "khong-co")
+    embed._local.cache_clear()
+    embed._memo.clear()
+    yield
+    embed._local.cache_clear()
 
 
 @pytest.fixture

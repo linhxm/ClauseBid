@@ -139,9 +139,9 @@ B = {
 PROFILE = {
     "ten": "Công ty Xây dựng Mẫu (hư cấu)", "doanh_thu_binh_quan": 96_000_000_000,
     "hop_dong": [
-        {"ten": "Đường liên xã Mẫu 1", "loai": "xay_lap", "gia_tri": 61_000_000_000, "hoan_thanh": True},
-        {"ten": "Trường THCS Mẫu 2", "loai": "xay_lap", "gia_tri": 14_000_000_000, "hoan_thanh": True},
-        {"ten": "Kè sông Mẫu 3", "loai": "xay_lap", "gia_tri": 58_000_000_000, "hoan_thanh": False}],
+        {"ten": "Nâng cấp đường giao thông liên xã Mẫu 1", "loai": "xay_lap", "dia_phuong": "Đắk Lắk", "gia_tri": 61_000_000_000, "hoan_thanh": True},
+        {"ten": "Xây dựng Trường THCS Mẫu 2", "loai": "xay_lap", "dia_phuong": "Lào Cai", "gia_tri": 14_000_000_000, "hoan_thanh": True},
+        {"ten": "Kè sông Mẫu 3", "loai": "xay_lap", "dia_phuong": "Đắk Lắk", "gia_tri": 58_000_000_000, "hoan_thanh": False}],
     "nhan_su": [{"ten": "chỉ huy trưởng", "so_luong": 2}, {"ten": "kỹ sư giao thông", "so_luong": 3}, {"ten": "cán bộ an toàn lao động", "so_luong": 1}],
     "thiet_bi": [{"ten": "máy đào", "so_luong": 2}, {"ten": "ô tô tự đổ", "so_luong": 3}],
     "chung_chi": [{"ten": "ISO 9001:2015", "het_han": "2027-06-30"}],

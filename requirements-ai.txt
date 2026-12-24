@@ -1,0 +1,4 @@
+# So nghĩa bằng mô hình chạy tại máy, tùy chọn. Cài xong chạy: python tools/get_model.py
+onnxruntime>=1.20
+tokenizers>=0.20,<1
+numpy>=2

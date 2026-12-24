@@ -9,7 +9,7 @@ from __future__ import annotations
 import datetime as dt
 import re
 
-from ..core import vnpt
+from ..core import embed, vnpt
 from ..core.llm import LLMError, parse_json
 from ..core.search import Index, bare, tokens
 from ..core.textvi import fmt_date, fmt_money, nfc
@@ -154,11 +154,11 @@ def _model(q: str, src: list[dict], llm) -> tuple[list[dict], int, str]:
 def answer(desk: Desk, q: str, llm=None, find_law=None, day: dt.date | None = None) -> dict:
     q = " ".join(nfc(q).split())[:400]
     out = {"hoi": q, "tra_loi": [], "doan": [], "luat": [], "may": "ngoại tuyến", "bo": 0, "khong_co": False, "luu_y": ""}
-    doc = desk.passages(q, 24 if vnpt.ready("EMBED") else 8)
-    if vnpt.ready("EMBED") and len(doc) > 2:            # trộn thứ hạng theo chữ với thứ hạng theo nghĩa
+    doc = desk.passages(q, 24 if embed.ready() else 8)
+    if embed.ready() and len(doc) > 2:            # trộn thứ hạng theo chữ với thứ hạng theo nghĩa
         try:
-            v = vnpt.embed([q] + [x["text"] for x in doc])
-            near = sorted(range(len(doc)), key=lambda i: -vnpt.cosine(v[0], v[i + 1]))
+            v = embed.vectors([q] + [x["text"] for x in doc])
+            near = sorted(range(len(doc)), key=lambda i: -embed.near(v[0], v[i + 1]))
             rank = {i: 1 / (20 + i) + 1 / (20 + near.index(i)) for i in range(len(doc))}
             doc = [doc[i] for i in sorted(rank, key=lambda i: -rank[i])]
         except vnpt.VnptError as e:

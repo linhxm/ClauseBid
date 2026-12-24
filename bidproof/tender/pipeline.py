@@ -20,7 +20,7 @@ from ..core.gate import Gate
 from ..core.llm import Gateway
 from ..core.textvi import nfc
 from ..core.trace import ACTOR, Trace, verify_chain
-from . import ask, bid, checks, compare, draft, extract, fit, ingest, laws, market, matrix, plan, rules, template
+from . import ask, bid, checks, compare, draft, extract, find, fit, ingest, laws, market, matrix, plan, rules, template
 
 NOTICE = {"ten_goi": "Tên gói thầu", "chu_dau_tu": "Chủ đầu tư", "loai": "Lĩnh vực", "gia": "Giá gói thầu",
           "phat_hanh": "Ngày phát hành HSMT", "dong_thau": "Thời điểm đóng thầu", "bao_dam": "Giá trị bảo đảm dự thầu",
@@ -247,6 +247,16 @@ class Service:
     def awards(self) -> list[market.Award]:
         f = self.var / "ket-qua"
         return [*market.seed(), *(a for x in sorted(f.glob("*.*")) for a in market.read(x)[0])] if f.is_dir() else list(market.seed())
+
+    def notices(self) -> list[find.Notice]:
+        """Gói đang mời thầu: dữ liệu công khai có sẵn, cộng bảng hoặc chữ người dùng đưa vào. Trùng mã thì bản mới của người dùng thắng."""
+        f, out = self.var / "thong-bao", {x.id: x for x in find.seed()}
+        for x in sorted(f.glob("*.*")) if f.is_dir() else []:
+            out |= {n.id: n for n in (find.paste(x.read_text(encoding="utf-8")) if x.suffix == ".txt" else find.read(x)[0])}
+        return list(out.values())
+
+    def find(self, profile: dict) -> dict:
+        return find.rank(self.notices(), profile, self.awards(), dt.date.today())
 
     def forecast(self, rid: str, company: str = "") -> dict:
         r = self.get(rid)

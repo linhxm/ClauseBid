@@ -2,10 +2,10 @@
 
 Trợ lý kiểm chứng hồ sơ thầu cho nhà thầu (Track 1) và harness có kiểm chứng cho agent (Track 2).
 
-- **BidProof** giúp nhà thầu chọn gói đáng làm, tìm điều khoản cần hỏi trong hồ sơ mời thầu, soạn và kiểm giấy tờ trước khi nộp, xem đối thủ và mức giảm giá thường gặp.
+- **BidProof** giúp nhà thầu tìm gói hợp với công ty, tìm điều khoản cần hỏi trong hồ sơ mời thầu, soạn và kiểm giấy tờ trước khi nộp, xem đối thủ và mức giảm giá thường gặp.
 - **Harness** chỉ cho agent báo xong khi cổng kiểm lại từng điều kiện của đề và đều đạt.
 
-Bản đề xuất: [PDF](docs/BidProof-Proposal.pdf), nguồn [Markdown](docs/BidProof-Proposal.md). Hình vẽ tạo bằng `tools\build_figures.py`, ảnh màn hình chụp từ ứng dụng. Dựng lại PDF: `.venv\Scripts\python tools\build_pdf.py docs\BidProof-Proposal.md docs\BidProof-Proposal.pdf`.
+Bản đề xuất song ngữ để nộp: [Word](docs/BidProof-Proposal.docx), bản [PDF](docs/BidProof-Proposal.pdf) để xem. Nguồn là [tiếng Việt](docs/BidProof-Proposal.md) và [tiếng Anh](docs/BidProof-Proposal-EN.md). Câu hỏi phỏng vấn nhà thầu: [Interview-Guide](docs/Interview-Guide.md).
 
 ## Cài và chạy
 
@@ -24,18 +24,26 @@ py -m venv .venv
 
 Mở lên là dùng được ngay, không cần đăng nhập.
 
+So nghĩa bằng AI khi chưa có khóa VNPT (không bắt buộc, tải khoảng 130 MB một lần):
+
+```powershell
+.venv\Scripts\python -m pip install -r requirements-ai.txt
+.venv\Scripts\python tools\get_model.py
+```
+
 ## Thử nhanh
 
-1. **Gói thầu**, **Nạp 5 gói mẫu**, rồi mở gói “đường giao thông xã Mẫu A”.
-2. Thẻ **Soát HSMT**: danh sách phát hiện cạnh trang gốc. Bấm **Đưa vào đề nghị làm rõ** ở hai mục, rồi tải bản Word ở thẻ **Đề nghị làm rõ**.
-3. Thẻ **Hồ sơ dự thầu**: thử mẫu “Thư bảo lãnh: số và chữ lệch nhau”.
-4. Vẫn ở thẻ đó, bấm **Chọn tệp** và tải `data/extra/guarantee-photo.jpg`. Thẻ **Trang ảnh** hiện ra để chép chữ từ ảnh.
-5. Vẫn ở thẻ đó, thử mẫu bảng giá có lỗi, rồi tải thư bảo lãnh soạn sẵn bản Word ở cuối trang.
-6. Thẻ **Đối thủ và giá**: ai từng trúng gói giống thế này, mức giảm thường gặp, dự báo đã đúng bao nhiêu lần.
-7. Thẻ **Tổng quan**, nạp bản sửa đổi `data/extra/road-a-revised.pdf`. Thẻ **Bản sửa đổi** chỉ ra từng câu và con số đổi.
-8. **Kế hoạch**: lịch lùi từ ngày đóng thầu, các gói dùng trùng nhân sự hoặc thiết bị.
-9. Với hồ sơ thật: thêm gói từ `data/public/vista-phanmem.pdf` (171 trang), mở **Đọc nhanh** và **Soát HSMT**.
-10. **Văn bản pháp luật**, ô **Có văn bản sửa đổi mới?**: tải `data/extra/amendment-sample.txt` (văn bản giả lập), xem lại rồi lưu. Các luật kiểm dựa vào điều bị sửa sẽ bị khóa, gói đã dùng chúng cần soát lại. Mở khóa từng luật ở **Luật kiểm**. Xong thì bấm **Bỏ văn bản** để trả bảng hiệu lực về như cũ.
+1. **Tìm gói**: 64 gói thật do Báo Đấu thầu đăng, xếp theo hồ sơ năng lực và nêu lý do. Bấm **Tải hồ sơ** để thêm gói với thông tin điền sẵn.
+2. **Gói thầu**, **Nạp 5 gói mẫu**, rồi mở gói “đường giao thông xã Mẫu A”.
+3. Thẻ **Soát HSMT**: danh sách phát hiện cạnh trang gốc. Bấm **Đưa vào đề nghị làm rõ** ở hai mục, rồi tải bản Word ở thẻ **Đề nghị làm rõ**.
+4. Thẻ **Hồ sơ dự thầu**: thử mẫu “Thư bảo lãnh: số và chữ lệch nhau”.
+5. Vẫn ở thẻ đó, bấm **Chọn tệp** và tải `data/extra/guarantee-photo.jpg`. Thẻ **Trang ảnh** hiện ra để chép chữ từ ảnh.
+6. Vẫn ở thẻ đó, thử mẫu bảng giá có lỗi, rồi tải thư bảo lãnh soạn sẵn bản Word ở cuối trang.
+7. Thẻ **Đối thủ và giá**: ai từng trúng gói giống thế này, mức giảm thường gặp, dự báo đã đúng bao nhiêu lần.
+8. Thẻ **Tổng quan**, nạp bản sửa đổi `data/extra/road-a-revised.pdf`. Thẻ **Bản sửa đổi** chỉ ra từng câu và con số đổi.
+9. **Kế hoạch**: lịch lùi từ ngày đóng thầu, các gói dùng trùng nhân sự hoặc thiết bị.
+10. Với hồ sơ thật: thêm gói từ `data/public/vista-phanmem.pdf` (171 trang), mở **Đọc nhanh** và **Soát HSMT**.
+11. **Văn bản pháp luật**, ô **Có văn bản sửa đổi mới?**: tải `data/extra/amendment-sample.txt` (văn bản giả lập), xem lại rồi lưu. Các luật kiểm dựa vào điều bị sửa sẽ bị khóa, gói đã dùng chúng cần soát lại. Mở khóa từng luật ở **Luật kiểm**. Xong thì bấm **Bỏ văn bản** để trả bảng hiệu lực về như cũ.
 
 Với hồ sơ thật, điền ngày phát hành và ngày đóng thầu ở thẻ **Tổng quan**; các thông tin này thường không có trong tệp.
 
@@ -44,6 +52,7 @@ Với hồ sơ thật, điền ngày phát hành và ngày đóng thầu ở th�
 | Màn hình | Việc làm được |
 | --- | --- |
 | Việc cần làm | Số liệu chung, bước tiếp theo của từng gói, các mốc sắp tới |
+| Tìm gói | Gói đang mời thầu xếp theo mức hợp với công ty; nhập bảng Excel hoặc dán thông báo mời thầu |
 | Gói thầu | Tìm, lọc, xếp, thêm gói gồm nhiều tệp |
 | Tổng quan | Việc của gói, nạp bản sửa đổi, dấu kết quả để biết hai lần soát có giống nhau |
 | Đọc nhanh | Chỉ phần riêng của gói, đã gạt chữ của mẫu ban hành |
@@ -91,12 +100,12 @@ Chép `.env.example` thành `.env` rồi điền khóa của VNPT AI. Điền d�
 | Dịch vụ | Dùng để | Khi chưa có khóa |
 | --- | --- | --- |
 | Mô hình ngôn ngữ | Trả lời câu hỏi, đề cử điều khoản cho luật kiểm | Dùng mẫu câu và trích nguyên văn |
-| Embedding | Xếp lại đoạn văn theo nghĩa khi hỏi | Tìm theo từ khóa |
+| Embedding | So nghĩa khi tìm gói và khi hỏi hồ sơ | multilingual-e5-small tại máy nếu đã tải, nếu không thì so từ |
 | SmartReader | Đọc trang quét, ảnh, bảng | Người dùng chép chữ cạnh ảnh |
 | SmartVoice | Đọc tóm tắt, hỏi bằng giọng nói | Tắt |
 | SmartBot | Trả lời thay khi chưa có mô hình ngôn ngữ | Tắt |
 
-Mô hình chỉ đề cử. Kết luận do quy tắc tất định đưa ra. Khi bật, **nội dung điều khoản được gửi tới VNPT**.
+Mô hình chỉ đề cử. Kết luận do quy tắc tất định đưa ra. Khi bật, **nội dung điều khoản được gửi tới VNPT**; họ tên sau danh xưng, số định danh, điện thoại, email và số tài khoản được che trước khi gửi. Ảnh gửi SmartReader và âm thanh thì chưa che được.
 
 ## Track 2
 
@@ -109,8 +118,9 @@ python -m bidproof.harness --task task.txt --workdir /app --out /app/output --lo
 ## Kiểm tra và dựng tài liệu
 
 ```powershell
-.venv\Scripts\python tests\run_all.py       # 295 test
+.venv\Scripts\python tests\run_all.py       # 317 test
 .venv\Scripts\python bench\eval_real.py     # hồ sơ thật và lỗi thật do báo chỉ ra
+.venv\Scripts\python bench\eval_ai.py       # tìm gói, và vì sao quy tắc cần thêm mô hình ngôn ngữ
 .venv\Scripts\python bench\eval_rules.py    # precision và recall trên bộ câu tự soạn
 .venv\Scripts\python bench\run_samples.py   # kết quả trên toàn bộ dữ liệu mẫu
 ```
@@ -123,13 +133,23 @@ Kết quả đo ngoại tuyến, chưa có mô hình:
 | Cùng bộ đó: trích đúng; báo nhầm vi phạm | 70/70; 0 |
 | Lỗi thật báo nêu, tập giữ riêng: giấy phép bán hàng, uy tín, hợp đồng tương tự, nguồn lực | 21/21, 17/17, 25/35, 1/1 |
 | Hỏi hồ sơ: trả lời đúng; từ chối đúng khi hồ sơ không có | 22/22; 28/28 |
-| Bộ câu tự soạn: cảnh báo đúng; bắt được vi phạm | 17/17; 17/32 |
+| Tìm gói, 100 lần thử, gói đúng nằm trong 10 trên 60 gói: ghép tất cả, chỉ so từ, chỉ so nghĩa, ngẫu nhiên | 66, 41, 39, 17 |
+| Bộ câu tự soạn: cảnh báo đúng; phát hiện vi phạm | 17/17; 17/32 |
 | Dự báo đối thủ, kiểm ngược 192 gói: nhà thầu trúng nằm trong 8 tên | 30/192, tính riêng nhà thầu từng xuất hiện: 30/57 |
 | Khoảng giảm giá 80% chứa đúng kết quả | 135/177 |
 
-Nhãn do nhóm tự gán, chưa có chuyên gia duyệt. Bảy hồ sơ này cũng được dùng khi sửa bộ trích, nên hồ sơ mới có thể cho kết quả thấp hơn.
+Trong phép thử tìm gói, phần đóng góp chính là địa phương và quy mô; so nghĩa bằng mô hình nhỏ chưa hơn so từ. Nhãn yêu cầu và bộ câu do tác giả tự gán, chưa có chuyên gia duyệt. Bảy hồ sơ này cũng được dùng khi sửa bộ trích, nên hồ sơ mới có thể cho kết quả thấp hơn.
 
-Lệnh dựng PDF ở đầu trang cần Chrome hoặc Edge.
+Dựng lại bản đề xuất (cần Chrome hoặc Edge; có Microsoft Word thì xuất thêm PDF):
+
+```powershell
+.venv\Scripts\python tools\build_figures.py
+.venv\Scripts\python tools\build_docx.py docs\BidProof-Proposal.docx docs\BidProof-Proposal.md docs\BidProof-Proposal-EN.md
+```
+
+## Đưa lên máy chủ
+
+`Dockerfile` đóng gói bản web và bật đăng nhập. Tạo tài khoản quản trị đầu tiên bằng `python -m bidproof.app create-admin <tên đăng nhập>`. Đặt sau HTTPS, gắn ổ đĩa bền cho `var/`, truyền khóa qua biến môi trường. **Chưa build thử** vì máy phát triển không có Docker.
 
 ## Giả định và giới hạn
 
@@ -137,8 +157,8 @@ Lệnh dựng PDF ở đầu trang cần Chrome hoặc Edge.
 | --- | --- |
 | API VNPT | **Chưa gọi thật dịch vụ nào.** Viết theo tài liệu công bố, thử bằng máy chủ giả. Sửa ở `bidproof/core/vnpt.py` |
 | Giọng nói, chữ viết tay | Chưa thử với bản ghi âm và ảnh chữ viết tay thật |
-| Docker | `Dockerfile.harness` **chưa build thử** |
-| Danh sách gói thầu | Người dùng tự tải hồ sơ lên; chưa nối Hệ thống mạng đấu thầu quốc gia |
+| Docker | `Dockerfile` và `Dockerfile.harness` **chưa build thử** |
+| Gói đang mời thầu | 64 gói Báo Đấu thầu đăng từ 15 đến 24/12/2026, nhiều gói báo không ghi giá và ngày đóng. Không lấy tự động từ Hệ thống mạng đấu thầu quốc gia vì ô tìm kiếm có captcha |
 | Bộ luật có sẵn | 8 luật kiểm, 14 văn bản theo dõi. Chưa có chuyên gia duyệt |
 | Kết quả thầu có sẵn | 292 gói từ bài công khai của Báo Đấu thầu, chủ yếu xây lắp. Đây là gói báo chọn đăng, không phải toàn thị trường |
 | Dự báo đối thủ | Đếm từ gói đã có kết quả, không phải xác suất trúng thầu |
@@ -148,6 +168,17 @@ Lệnh dựng PDF ở đầu trang cần Chrome hoặc Edge.
 | Dữ liệu mẫu | Gói Mẫu A đến E là hư cấu, tạo bằng `data/make_samples.py`. Hồ sơ trong `data/public/` là thật, nguồn ở `sources.yaml` |
 
 Công cụ hỗ trợ rà soát, không thay ý kiến pháp lý. “Không có phát hiện” không có nghĩa là hồ sơ hợp lệ.
+
+## Giấy phép thành phần mã nguồn mở
+
+| Thành phần | Giấy phép |
+| --- | --- |
+| PyMuPDF | AGPL 3.0 hoặc giấy phép thương mại của Artifex. Bản thương mại phải mua giấy phép hoặc thay thư viện |
+| python-docx, openpyxl, FastAPI, PyYAML, markdown-it-py, pytest, onnxruntime | MIT |
+| uvicorn, httpx, NumPy | BSD 3 điều khoản (NumPy kèm vài giấy phép tương thích) |
+| python-multipart, tokenizers | Apache 2.0 |
+| Mô hình multilingual-e5-small | MIT |
+| Phông IBM Plex Sans | OFL |
 
 ## Cấu trúc
 
@@ -166,7 +197,7 @@ bidproof/app/        máy chủ và giao diện
 rules/               luật kiểm YAML kèm ví dụ tự kiểm
 data/                luật, mẫu ban hành, kết quả thầu, hồ sơ thật, dữ liệu mẫu
 bench/  tests/       phép đo và test
-tools/               dựng PDF, dựng dữ liệu luật, mẫu và kết quả thầu
+tools/               dựng bản đề xuất, tải mô hình, dựng dữ liệu luật, mẫu và kết quả thầu
 docs/                bản đề xuất và hình
 ```
 

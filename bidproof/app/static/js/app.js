@@ -2,6 +2,7 @@
 import { api } from "./api.js";
 import { $, $$, busy, can, esc, icon, me, setToday, toast } from "./ui.js";
 import overview from "./views/overview.js";
+import find from "./views/find.js";
 import packages from "./views/packages.js";
 import workspace from "./views/workspace.js";
 import plan from "./views/plan.js";
@@ -14,9 +15,9 @@ import users from "./views/users.js";
 import account from "./views/account.js";
 import signin from "./views/signin.js";
 
-const NAV = [["", "home", "Việc cần làm"], ["packages", "list", "Gói thầu"], ["plan", "cal", "Kế hoạch"], ["market", "chart", "Thị trường"], ["profile", "building", "Hồ sơ năng lực"], null,
+const NAV = [["", "home", "Việc cần làm"], ["find", "search", "Tìm gói"], ["packages", "list", "Gói thầu"], ["plan", "cal", "Kế hoạch"], ["market", "chart", "Thị trường"], ["profile", "building", "Hồ sơ năng lực"], null,
   ["laws", "law", "Văn bản pháp luật"], ["rules", "rules", "Luật kiểm"], ["users", "user", "Người dùng", "user.manage"], ["guide", "help", "Hướng dẫn"]];
-const VIEWS = { "": overview, packages, plan, market, profile, laws, rules, guide, users, account };
+const VIEWS = { "": overview, find, packages, plan, market, profile, laws, rules, guide, users, account };
 const main = $("#main");
 let view = null, ticket = 0, count = 0;
 
@@ -94,7 +95,7 @@ async function start() {
   Object.assign(me, s.nguoi || {}, { chua_co_ai: s.chua_co_ai, dang_nhap: s.dang_nhap });
   if (me.username && !me.phai_doi) {
     const st = await api.status(); setToday(st.hom_nay);
-    $("#mode").innerHTML = st.co_mo_hinh ? "<b>Đang dùng mô hình VNPT</b>Nội dung điều khoản được gửi tới gateway." : "<b>Chế độ ngoại tuyến</b>Chưa gọi mô hình VNPT. Không dữ liệu nào rời máy này.";
+    $("#mode").innerHTML = st.co_mo_hinh ? "<b>Đang dùng mô hình VNPT</b>Chữ gửi đi đã che họ tên, số định danh, điện thoại. Ảnh trang quét thì chưa che được." : "<b>Chế độ ngoại tuyến</b>Chưa gọi mô hình VNPT. Không dữ liệu nào rời máy này.";
   }
   await render();
 }
