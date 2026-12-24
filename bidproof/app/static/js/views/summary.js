@@ -1,5 +1,6 @@
 import { api } from "../api.js";
 import { play } from "../voice.js";
+import agent from "./agent.js";
 import { DOCS, FIELD, can, chip, confirmBox, date, digits, due, esc, group, icon, lawName, money, note, toast } from "../ui.js";
 
 const input = (k, label, v, hint = "", type = "text") => `<label class="f">${label}<input name="${k}" type="${type}" value="${esc(v ?? "")}" ${hint === "đồng" ? 'inputmode="numeric" data-input="money"' : ""}>${hint ? `<small>${hint === "đồng" ? "Đơn vị: đồng" : hint}</small>` : ""}</label>`;
@@ -7,10 +8,11 @@ const input = (k, label, v, hint = "", type = "text") => `<label class="f">${lab
 export default async function ({ r, id, refresh }) {
   const g = r.goi, n = r.nang_luc, c = r.phat_hien, done = c.filter((x) => x.duyet).length, ok = c.filter((x) => x.duyet === "chấp nhận").length, gaps = n ? n.dong.filter((x) => x.status !== "DAT").length : 0;
   const task = (tab, name, hint, status) => `<li><a href="#/packages/${id}/${tab}"><span><b>${name}</b><br><span class="mut">${hint}</span></span><span class="right">${status}</span></a></li>`;
-  const w = can("package.write"), people = await api.people(), others = r.canh_bao.filter((x) => !x.includes("CHƯA được kiểm."));
+  const w = can("package.write"), [people, bot] = await Promise.all([api.people(), agent(id, refresh)]), others = r.canh_bao.filter((x) => !x.includes("CHƯA được kiểm."));
   const bid = r.hsdt, late = r.han.han_lam_ro && due(r.han.han_lam_ro) === "Đã qua hạn";
   return {
     on: {
+      ...bot.on,
       money(el) { const v = digits(el.value); el.value = v === null ? "" : group(v); },
       async assign(el) { await api.assign(id, el.value); toast("Đã đổi người phụ trách"); },
       async more(_, files) { await api.addFiles(id, files); toast(`Đã thêm ${files.length} tệp và soát lại`); await refresh(); },
@@ -25,7 +27,7 @@ export default async function ({ r, id, refresh }) {
       },
     },
     html: `${others.map((x) => note("warn", esc(x))).join("")}
-    <div class="split"><div class="stack"><section class="card"><header><h2>Việc của gói này</h2></header><ul class="tasks">
+    <div class="split"><div class="stack">${bot.html}<section class="card"><header><h2>Từng phần của gói</h2></header><ul class="tasks">
       ${r.chua_doc ? task("images", "Đọc trang ảnh", "Các trang này chưa được kiểm", chip(`${r.chua_doc} trang`, "warn", "warn")) : ""}
       ${r.sua_doi ? task("changes", "Xem bản sửa đổi của chủ đầu tư", `${r.sua_doi.dem.sua} câu sửa, ${r.sua_doi.dem.them} câu thêm, ${r.sua_doi.dem.bo} câu bỏ`, chip(`${r.sua_doi.thong_tin.length + r.sua_doi.yeu_cau.length} con số đổi`, "info", "info")) : ""}
       ${task("review", "Duyệt phát hiện trong hồ sơ mời thầu", c.length ? `Đã duyệt ${done} trên ${c.length} phát hiện` : "Bộ luật hiện có không thấy điểm cần hỏi", !c.length ? chip("Không có phát hiện") : done === c.length ? chip("Đã duyệt xong", "ok", "check") : chip("Chưa duyệt xong", "warn", "warn"))}

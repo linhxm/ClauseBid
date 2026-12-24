@@ -20,7 +20,7 @@ from ..core.gate import Gate
 from ..core.llm import Gateway
 from ..core.textvi import nfc
 from ..core.trace import ACTOR, Trace, verify_chain
-from . import ask, bid, checks, compare, draft, extract, find, fit, ingest, laws, market, matrix, plan, rules, template
+from . import agent, ask, bid, checks, compare, draft, extract, find, fit, ingest, laws, market, matrix, plan, rules, template
 
 NOTICE = {"ten_goi": "Tên gói thầu", "chu_dau_tu": "Chủ đầu tư", "loai": "Lĩnh vực", "gia": "Giá gói thầu",
           "phat_hanh": "Ngày phát hành HSMT", "dong_thau": "Thời điểm đóng thầu", "bao_dam": "Giá trị bảo đảm dự thầu",
@@ -401,6 +401,22 @@ class Service:
             if "hồ sơ mời thầu" not in nfc(head)[:200] and bid.kind_of(d) != "khac":
                 mine.append(x)
         return [x for x in paths if x not in mine], mine
+
+    # ---- trợ lý ----
+    def agent(self, rid: str, profile: dict, goal: str = "", write: bool = True) -> dict:
+        """Chạy vòng trợ lý. Không đổi gì từ lần trước thì trả ngay kết quả cũ. Người chỉ có quyền xem thì chạy mà không lưu."""
+        with self.busy[rid]:
+            r = self.get(rid)
+            if not goal and (old := r.get("tro_ly")) and old["dau"] == agent.stamp(r, profile):
+                return old
+            out = agent.Agent(self, rid, profile, goal, write).run()
+            with self.mutex:
+                r = self.get(rid)               # vòng trợ lý có thể vừa soát lại
+                out["dau"] = agent.stamp(r, profile)
+                if write and not goal:
+                    r["tro_ly"] = out
+                    self.save(r)
+            return out
 
     # ---- bước 3: quy định đổi ----
     def law_change(self, van_ban: str, dieu: list[str], ly_do: str) -> dict:

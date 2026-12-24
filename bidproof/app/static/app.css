@@ -138,6 +138,7 @@ label.f{display:block;color:var(--mut);font-size:var(--t4)}label.f>input,label.f
 .tasks li>*{display:flex;justify-content:space-between;gap:20px;align-items:flex-start;padding:12px 0;color:var(--ink);text-decoration:none;width:100%;text-align:left;border:0;background:none}
 .tasks li:last-child{border:0}.tasks button{cursor:pointer}.tasks a:hover b,.tasks button:hover b{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
 .tasks .right{flex:none;text-align:right}
+.agent .lead{padding-top:12px}.agent .acts{margin-top:8px;gap:8px}.agent .acts:empty{display:none}.agent>.askbar{padding:14px 0 2px}.agent .log2{padding:6px 0 10px 20px}.agent details .files{margin-bottom:8px}.agent .pad{padding:12px 0 4px}
 .hot{color:var(--bad);font-weight:600}
 
 .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px 20px;margin:0}.facts dt{font-size:var(--t4);color:var(--mut)}.facts dd{margin:1px 0 0}

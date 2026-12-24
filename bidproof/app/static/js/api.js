@@ -39,6 +39,8 @@ export const api = {
   typePage: (id, path, page, text) => call("PUT", `reports/${id}/images`, { json: { path, page, text } }),
   samples: (bo = "samples") => call("POST", `samples?bo=${bo}`),
   ask: (id, q) => call("GET", `reports/${id}/ask?${new URLSearchParams({ q })}`),
+  agent: (id, write) => (write ? call("POST", `reports/${id}/agent`, { json: {} }) : call("GET", `reports/${id}/agent`)),
+  agentDo: (id, muc_tieu) => call("POST", `reports/${id}/agent`, { json: { muc_tieu } }),
   own: (id) => call("GET", `reports/${id}/own`),
   matrix: (id) => call("GET", `reports/${id}/matrix`),
   mark: (id, item, xong) => call("PUT", `reports/${id}/matrix`, { json: { id: item, xong } }),

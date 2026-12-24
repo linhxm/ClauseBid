@@ -21,7 +21,7 @@ export const uploadHandlers = (go) => ({
   async samples() { await api.samples(); go("packages"); },
   async real() { await api.samples("public"); go("packages"); },
 });
-export const hsmtDrop = (withSamples) => (!can("package.write") ? "" : drop("hsmt", "Thêm hồ sơ mời thầu", "Kéo tệp vào đây hoặc chọn tệp, mỗi lần một gói thầu. Nhận PDF, Word, Excel, CSV và ảnh, kể cả chữ viết tay. Tối đa 30 MB mỗi tệp.",
+export const hsmtDrop = (withSamples) => (!can("package.write") ? "" : drop("hsmt", "Thêm hồ sơ mời thầu", "Kéo tệp vào đây hoặc chọn tệp, mỗi lần một gói thầu. Có hồ sơ dự thầu thì thả cùng, Trợ lý tự tách và kiểm luôn. Nhận PDF, Word, Excel, CSV và ảnh, kể cả chữ viết tay. Tối đa 30 MB mỗi tệp.",
   { extra: withSamples ? '<button class="btn" data-act="samples">Nạp 5 gói mẫu</button><button class="btn" data-act="real">Nạp 7 hồ sơ thật</button>' : "" }));
 
 export default async function ({ go }) {

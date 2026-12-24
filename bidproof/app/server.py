@@ -416,6 +416,25 @@ def remove(rid: str):
 def history(rid: str):
     fetch(rid)
     return svc.history(rid)
+
+
+class Goal(BaseModel):
+    muc_tieu: str = Field("", max_length=400)
+
+
+@app.get("/api/reports/{rid}/agent")
+async def see_agent(rid: str):
+    """Trợ lý ở chế độ chỉ đọc: không soát lại, không lưu."""
+    fetch(rid)
+    return await guarded(svc.agent, rid, profile(), "", False)
+
+
+@app.post("/api/reports/{rid}/agent", dependencies=[need("package.write")])
+async def run_agent(rid: str, d: Goal):
+    fetch(rid)
+    return await guarded(svc.agent, rid, profile(), " ".join(d.muc_tieu.split()))
+
+
 @app.get("/api/reports/{rid}/bank.docx")
 async def bank_file(rid: str):
     r = fetch(rid)
