@@ -81,6 +81,7 @@ def test_issue_date_decides_form(svc, tmp_path):
 BIDS = {"guarantee-valid": set(), "guarantee-amount-mismatch": {"BL-SOCHU"}, "guarantee-short-validity": {"BL-HIEULUC"},
         "guarantee-wrong-beneficiary": {"BL-THUHUONG"}, "guarantee-wrong-package": {"BL-TENGOI"}, "guarantee-low-value": {"BL-GIATRI"},
         "guarantee-signed-early": {"BL-NGAYKY"}, "guarantee-outdated-form": {"BL-MAU"}, "guarantee-conditional": set(),
+        "guarantee-missing-words": {"BL-CAMKET"}, "guarantee-missing-last-line": {"BL-VODIEUKIEN"},
         "bid-form": set(), "joint-venture-wrong-share": {"LD-TYLE"}}
 
 

@@ -128,6 +128,8 @@ B = {
     "guarantee-outdated-form": letter(tt="79/2025/TT-BTC"),
     "guarantee-conditional": letter(them="Bên bảo lãnh chỉ thanh toán sau khi nhận được sự đồng ý của bên được bảo lãnh. "),
     "guarantee-missing-pledge": letter(cam_ket=PLEDGE.replace(PLEDGE.split("\n")[4] + "\n", "").replace(PLEDGE.split("\n")[6] + "\n", "")),
+    "guarantee-missing-words": letter(cam_ket=PLEDGE.replace("nhưng từ chối hoặc không ký biên bản", "nhưng từ chối ký biên bản")),         # gói 90,22 tỷ ở Vĩnh Long, Báo Đấu thầu 15/12/2025
+    "guarantee-missing-last-line": letter(tra=""),                                                                                     # gói QL2D ở Phú Thọ, Báo Đấu thầu 04/2025
     "bid-form": ["# ĐƠN DỰ THẦU\nNgày: 30/12/2026\nTên gói thầu: Thi công xây dựng đường giao thông xã Mẫu A\n"
                     "Kính gửi: Ban Quản lý dự án xã Mẫu A\nHồ sơ dự thầu này có hiệu lực trong thời gian 120 ngày, kể từ ngày có thời điểm đóng thầu.\n"],
     "joint-venture-wrong-share": ["# THỎA THUẬN LIÊN DANH\nGói thầu: Thi công xây dựng đường giao thông xã Mẫu A\n"

@@ -17,7 +17,7 @@ from ..core.textvi import (DATE, MONEY, date_value, fmt_date, fmt_money, fold, m
                            number_to_words, rx, words_to_number)
 from .extract import Package
 from .ingest import Document
-from . import boq
+from . import boq, pledge
 from .laws import CITE, guarantee_form, norm_id
 
 CAN_CU = {"van_ban_id": "214/2025/NĐ-CP", "dieu": "26", "khoan": "3"}
@@ -32,6 +32,14 @@ PLEDGES = (("Rút hồ sơ dự thầu sau khi đóng thầu", r"rút (?:e- ?)?(
            ("Vi phạm của bất kỳ thành viên liên danh", r"bất kỳ thành viên(?: nào)?[^.;]{0,30}liên danh|thành viên (?:nào )?trong liên danh[^.;]{0,40}vi phạm", True))
 
 
+# Tên hiện ra khi mục đó có lỗi: phải đọc thành lỗi, không đọc thành yêu cầu
+WRONG = {"BL-SOCHU": "Số tiền bằng số và bằng chữ không khớp", "DON-SOCHU": "Số tiền bằng số và bằng chữ không khớp", "BL-GIATRI": "Giá trị bảo lãnh thấp hơn yêu cầu", "BL-HIEULUC": "Thời gian hiệu lực ngắn hơn yêu cầu",
+         "BL-THUHUONG": "Sai tên đơn vị thụ hưởng", "BL-TENGOI": "Sai tên gói thầu", "BL-NGAYKY": "Ký trước khi phát hành hồ sơ mời thầu", "BL-DIEUKIEN": "Có câu có thể là điều kiện bất lợi",
+         "BL-CAMKET": "Nội dung cam kết thiếu so với mẫu", "BL-VODIEUKIEN": "Thiếu cam kết thanh toán vô điều kiện, không hủy ngang", "BL-MAU": "Dùng mẫu bảo lãnh đã bị sửa đổi", "BL-LIENDANH": "Bảo lãnh không bao trùm cả liên danh",
+         "DON-HIEULUC": "Hiệu lực hồ sơ dự thầu ngắn hơn yêu cầu", "DON-NGAYKY": "Đơn ký trước khi phát hành hồ sơ mời thầu", "LD-TYLE": "Tổng tỷ lệ công việc khác 100%", "LD-CONGVIEC": "Chưa nêu công việc của từng thành viên",
+         "GIA-CONG": "Tổng cộng khác tổng các dòng", "GIA-DON": "Tổng giá khác đơn dự thầu", "GIA-GOI": "Vượt giá gói thầu", "GIA-NHAN": "Khối lượng nhân đơn giá không ra thành tiền", "GIA-PHAMVI": "Lệch bảng khối lượng mời thầu"}
+
+
 @dc.dataclass
 class Item:
     id: str
@@ -42,7 +50,7 @@ class Item:
     claim: Claim | None = None
 
     def as_dict(self) -> dict:
-        return {"id": self.id, "ten": self.ten, "status": self.status, "detail": self.detail, "fix": self.fix,
+        return {"id": self.id, "ten": WRONG.get(self.id, self.ten) if self.status == "LOI" or self.id == "BL-DIEUKIEN" and self.status == "CAN_XEM" else self.ten, "status": self.status, "detail": self.detail, "fix": self.fix,
                 "claim": self.claim.as_dict() if self.claim else None}
 
 
@@ -107,15 +115,30 @@ def _spell_check(k: _Checker, id_: str, pairs: list[tuple], how: str) -> None:
 
 
 def _pledges(k: _Checker, joint: bool) -> None:
-    """Đủ các nội dung cam kết của mẫu. Thiếu một nội dung là thư bảo lãnh không hợp lệ (ghi chú của Mẫu số 04A, 04B)."""
-    need = [x for x in PLEDGES if joint or not x[2]]
-    lack = [ten for ten, pat, _ in need if not k.find(rf"(?P<v>{pat})")[0]]
+    """So từng chữ các nội dung cam kết với mẫu. Thiếu một nội dung là thư bảo lãnh không hợp lệ (ghi chú của Mẫu số 04A, 04B)."""
     if not any(p.text.strip() for p in k.doc.pages) or any(x.unread for x in k.doc.pages):
         return
-    _, ev = k.find(r"(?P<v>(?:trong các trường hợp sau(?: đây)?|cam kết[^.;]{0,80}(?:thanh toán|bảo lãnh))[^.;\n]{0,80})")
-    mau = MAU_04 | {"mau": "04B" if joint else "04A"}
-    k.add("BL-CAMKET", "Đủ nội dung cam kết theo mẫu", not lack, f"Thiếu {len(lack)} trên {len(need)} nội dung cam kết: {'; '.join(lack)}." if lack else f"Có đủ {len(need)} nội dung cam kết của Mẫu số {mau['mau']}.",
-          [ev or k.doc.span(1, 0, min(80, len(k.doc.pages[0].text)), k.doc.name)], f"Yêu cầu ngân hàng phát hành theo đúng Mẫu số {mau['mau']}, không lược bỏ cam kết nào.", mau)
+    form = "04B" if joint else "04A"
+    law = guarantee_form(k.p.phat_hanh)[0] if k.p.phat_hanh else MAU_04["van_ban_id"]
+    mau = MAU_04 | {"mau": form, "van_ban_id": law}
+    lines, score, gaps, at = pledge.compare(k.doc, form, k.p.phat_hanh)
+    lost, loose = [], []
+    for i, (ten, pat, _) in enumerate(PLEDGES[:len(lines)]):
+        if i not in score:
+            (loose if k.find(rf"(?P<v>{pat})")[0] else lost).append((i + 1, ten))
+    short, other = [g for g in gaps if g.kind == "THIEU_CHU"], [g for g in gaps if g.kind != "THIEU_CHU"]
+    say = [f"Thiếu {len(lost)} trên {len(lines)} nội dung cam kết: {'; '.join(t for _, t in lost)}."] if lost else []
+    say += [f"Cam kết {g.no} thiếu chữ “{g.text}”. Mẫu ghi “…{g.official}…”." for g in short]
+    if other:
+        say.append("Chữ khác mẫu: " + "; ".join(f"cam kết {g.no}, " + (f"mẫu là “{g.official}”, thư ghi “{g.text}”" if g.official and g.text != g.official and "[" not in g.official
+                                                                       else f"không có “{g.text}”" if g.official else f"thư ghi thêm “{g.text}”") for g in other[:4]) + ".")
+    if loose:
+        say.append("Diễn đạt khác hẳn mẫu, cần người đọc: " + "; ".join(t for _, t in loose) + ".")
+    ok = False if lost or short else None if other or loose else True
+    ev = [pledge.span(k.doc, at, *g.at) for g in (short or other)[:4]] or [k.find(r"(?P<v>(?:trong các trường hợp sau(?: đây)?|cam kết[^.;]{0,80}(?:thanh toán|bảo lãnh))[^.;\n]{0,80})")[1]
+                                                                     or k.doc.span(1, 0, min(80, len(k.doc.pages[0].text)), k.doc.name)]
+    k.add("BL-CAMKET", "Nội dung cam kết đúng từng chữ theo mẫu", ok, " ".join(say) or f"Đủ {len(lines)} nội dung cam kết, khớp từng chữ với Mẫu số {form} của Thông tư {law}.",
+          ev, f"Yêu cầu ngân hàng phát hành lại theo đúng nguyên văn Mẫu số {form} của Thông tư {law}.", mau)
 
 
 def members(doc: Document) -> list[str]:
@@ -233,10 +256,13 @@ def check_guarantee(p: Package, doc: Document, gate: Gate, others: list[Document
 
     joint = _joint(k, [d for d in others if kind_of(d) == "lien_danh"], [d for d in others if kind_of(d) == "bao_lanh"] or [doc])
     _pledges(k, joint)
-    m, ev = k.find(r"(?P<v>(?:vô điều kiện|không hủy ngang|không huỷ ngang)[^.;\n]*)")
-    if not m:
-        k.add("BL-VODIEUKIEN", "Cam kết thanh toán vô điều kiện, không hủy ngang", None, "Không thấy câu cam kết thanh toán vô điều kiện, không hủy ngang như trong mẫu.",
-              [doc.span(1, 0, min(80, len(doc.pages[0].text)), doc.name)], "Yêu cầu ngân hàng ghi đúng câu của mẫu.", MAU_04)
+    said = [k.find(rf"(?P<v>{w}[^.;\n]*)") for w in ("vô điều kiện", "không (?:thể )?h(?:ủy|uỷ) ngang")]
+    lack = [w for w, (m, _) in zip(("vô điều kiện", "không hủy ngang"), said) if not m]
+    clean = bool(full.strip()) and not any(x.unread for x in doc.pages)
+    first = doc.span(1, 0, min(80, len(doc.pages[0].text)), doc.name) if full.strip() else None
+    k.add("BL-VODIEUKIEN", "Cam kết thanh toán vô điều kiện, không hủy ngang", None if not clean else not lack,
+          "Có cam kết thanh toán vô điều kiện, không hủy ngang." if not lack else f"Không thấy chữ “{'” và “'.join(lack)}” trong thư. Mẫu bắt buộc có câu này; đã có gói bị loại vì thiếu đúng dòng này.",
+          [next((e for m, e in said if m), first)], "Yêu cầu ngân hàng ghi đủ câu cuối của mẫu: “Chúng tôi cam kết thanh toán vô điều kiện, không hủy ngang cho Chủ đầu tư bất cứ khoản tiền nào trong giới hạn số tiền bảo lãnh nêu trên khi có yêu cầu bồi thường của Chủ đầu tư.”", MAU_04)
 
     # phiên bản mẫu
     if p.phat_hanh:

@@ -702,6 +702,7 @@ BID_SAMPLES = {
     "guarantee-wrong-beneficiary": "Thư bảo lãnh: sai bên thụ hưởng", "guarantee-wrong-package": "Thư bảo lãnh: sai tên gói thầu",
     "guarantee-low-value": "Thư bảo lãnh: thiếu giá trị", "guarantee-signed-early": "Thư bảo lãnh: ký trước ngày phát hành HSMT",
     "guarantee-outdated-form": "Thư bảo lãnh: dùng mẫu cũ", "guarantee-conditional": "Thư bảo lãnh: kèm điều kiện bất lợi",
+    "guarantee-missing-words": "Thư bảo lãnh: thiếu hai chữ “hoặc không”", "guarantee-missing-last-line": "Thư bảo lãnh: thiếu câu vô điều kiện",
     "guarantee-missing-pledge": "Thư bảo lãnh: thiếu nội dung cam kết",
     "guarantee-valid": "Thư bảo lãnh: đúng yêu cầu", "bid-form": "Đơn dự thầu: đúng yêu cầu",
     "joint-venture-wrong-share": "Thỏa thuận liên danh: tổng tỷ lệ không đủ 100%", "price-table-errors": "Bảng giá: sai phép nhân, lệch hàng, thiếu giá", "price-table-correct": "Bảng giá: đúng"}

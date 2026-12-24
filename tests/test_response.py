@@ -1,4 +1,5 @@
 """Vòng kiểm hồ sơ dự thầu theo ca bị loại thật, tách chữ mẫu, bảng đáp ứng."""
+import datetime as dt
 import io
 import json
 import re
@@ -7,7 +8,8 @@ from pathlib import Path
 import pytest
 
 from bidproof.core.textvi import fold
-from bidproof.tender import bid, extract, ingest, matrix, template
+from bidproof.tender import bid, extract, ingest, laws, matrix, pledge, template
+from bidproof.tender.draft import wording
 
 ROOT = Path(__file__).resolve().parents[1]
 PROF = json.loads((ROOT / "data/profiles/sample-company.json").read_text(encoding="utf-8"))
@@ -59,9 +61,50 @@ def test_joint_venture_needs_form_04b(svc, road, tmp_path):
     assert x["BL-LIENDANH"]["status"] == "LOI" and "Mẫu Hai" in x["BL-LIENDANH"]["detail"]
     assert x["BL-CAMKET"]["status"] == "LOI" and "thành viên liên danh" in x["BL-CAMKET"]["detail"]
     good = letter().replace("Bên được bảo lãnh: Công ty Xây dựng Mẫu", "Bên được bảo lãnh: Nhà thầu liên danh Công ty Xây dựng Mẫu và Công ty Cầu đường Mẫu Hai")
-    good = good.replace("Đại diện hợp pháp", "7. Bất kỳ thành viên nào trong liên danh vi phạm quy định của pháp luật dẫn đến không được hoàn trả bảo đảm dự thầu.\nĐại diện hợp pháp")
+    good = good.replace("Đại diện hợp pháp", "Đại diện hợp pháp").replace("trừ trường hợp bất khả kháng.\n", "trừ trường hợp bất khả kháng;\n" + next(x for x in wording("04B", None) if x.startswith("7.")).replace("____ [ghi đầy đủ tên của nhà thầu liên danh]", "Mẫu và Mẫu Hai") + "\n")
     got, x = check(svc, road, tmp_path, bl=good, ld=JV)
     assert x["BL-LIENDANH"]["status"] == x["BL-CAMKET"]["status"] == "DAT" and got["dem"]["LOI"] == 0
+
+
+def test_one_missing_word_is_found_wherever_it_is(road, tmp_path):
+    """Gói 90,22 tỷ đồng ở Vĩnh Long bị loại vì thư thiếu chữ “hoặc không”. Bỏ lần lượt từng chữ của phần cam kết: phải báo lỗi hoặc chuyển người xem."""
+    lines = [x for x in wording("04A", None) if re.match(r"\d\. ", x)]
+    quiet, tried = [], 0
+    for i, line in enumerate(lines):
+        words = line.split(" ")
+        for j in range(1, len(words)):
+            bad = " ".join(words[:j] + words[j + 1:])
+            f = tmp_path / "x.txt"
+            f.write_text("BẢO LÃNH DỰ THẦU\nvi phạm của nhà thầu trong các trường hợp sau đây:\n" + "\n".join([*lines[:i], bad, *lines[i + 1:]]) + "\nTrường hợp trúng thầu", encoding="utf-8")
+            _, score, gaps, _ = pledge.compare(ingest.load(f), "04A", None)
+            tried += 1
+            if len(score) == 6 and not gaps:
+                quiet.append((i + 1, words[j]))
+    left = {w.strip(",;.").lower() for _, w in quiet}
+    assert tried > 150 and left <= pledge.SMALL | {"thỏa", "thuận", "khung", "nghị", "định"}, left
+    assert not left & {"hoặc", "không", "từ", "chối", "phải", "vi", "phạm"}
+
+
+@pytest.mark.parametrize("change", [lambda t: t.replace("E-HSDT", "hồ sơ dự thầu").replace("E-HSMT", "E-Hồ sơ mời thầu"), lambda t: t.replace("hủy", "huỷ").replace("thỏa thuận", "thoả thuận"),
+                                    lambda t: t.replace(", thỏa thuận khung", ""), lambda t: t.replace("05 ngày", "5 ngày"),
+                                    lambda t: re.sub(r"(\d)\. ", r"\1) ", t), lambda t: t.replace(" hợp đồng", "\nhợp đồng"), lambda t: t.replace("Nhà thầu", "Bên được bảo lãnh")])
+def test_harmless_rewriting_is_not_an_error(road, tmp_path, change):
+    f = tmp_path / "x.txt"
+    f.write_text(change("BẢO LÃNH DỰ THẦU\nvi phạm trong các trường hợp sau đây:\n" + "\n".join(x for x in wording("04A", None) if re.match(r"\d\. ", x)) + "\nTrường hợp Nhà thầu trúng thầu, bảo lãnh hết hiệu lực."), encoding="utf-8")
+    _, score, gaps, _ = pledge.compare(ingest.load(f), "04A", None)
+    assert len(score) == 6 and not gaps, gaps
+
+
+def test_the_missing_words_are_named_and_highlighted(svc, road):
+    got = svc.check_bid(road["id"], [str(ROOT / "data/bids/guarantee-missing-words.pdf")])["hsdt"]
+    x = next(i for i in got["tai_lieu"][0]["muc"] if i["id"] == "BL-CAMKET")
+    assert x["status"] == "LOI" and "Cam kết 4 thiếu chữ “hoặc không”" in x["detail"] and "từ chối ký biên bản" in " ".join(x["claim"]["evidence"][0]["value"].split())
+
+
+def test_form_follows_the_issue_date():
+    form = lambda *d: laws.guarantee_form(dt.date(*d))[0]       # noqa: E731
+    assert [form(2025, 9, 1), form(2026, 9, 8), form(2026, 9, 9), form(2026, 11, 13), form(2026, 11, 14)] == ["79/2025/TT-BTC"] * 2 + ["134/2026/TT-BTC"] * 2 + ["168/2026/TT-BTC"]
+    assert not any("thỏa thuận khung" in x for x in wording("04A", dt.date(2026, 9, 1))) and any("thỏa thuận khung" in x for x in wording("04A", dt.date(2026, 12, 1)))
 
 
 def test_joint_letter_without_agreement_is_reported(svc, road, tmp_path):
