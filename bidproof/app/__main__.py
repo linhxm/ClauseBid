@@ -1,6 +1,8 @@
 import getpass
 import os
 import sys
+import threading
+import time
 import webbrowser
 from pathlib import Path
 
@@ -16,7 +18,7 @@ def load_env(path: Path = Path(".env")) -> None:
 
 
 load_env()                  # phải trước khi server tạo Service
-from .server import LOGIN, app     # noqa: E402
+from .server import LOGIN, app, svc     # noqa: E402
 
 if len(sys.argv) == 3 and sys.argv[1] == "reset-password":      # quản trị quên mật khẩu: đặt lại ngay trên máy chạy BidProof
     from .server import users
@@ -34,6 +36,21 @@ if len(sys.argv) == 3 and sys.argv[1] == "create-admin":        # tài khoản �
     except ValueError as e:
         sys.exit(f"Không tạo được: {e}")
 
+
+def watch() -> None:
+    """Mỗi giờ xem đã tới lượt cập nhật chưa. Mất mạng thì bỏ qua lượt đó, dữ liệu cũ vẫn dùng được."""
+    time.sleep(20)
+    while True:
+        try:
+            if svc.feed.due():
+                svc.feed.update(svc.laws)
+        except Exception as e:          # luồng nền không được làm dừng ứng dụng
+            print(f"Chưa cập nhật được nguồn công khai: {type(e).__name__}")
+        time.sleep(3600)
+
+
+if os.getenv("BIDPROOF_OFFLINE") != "1":
+    threading.Thread(target=watch, daemon=True).start()
 host, port = os.getenv("BIDPROOF_HOST", "127.0.0.1") if LOGIN else "127.0.0.1", int(os.getenv("PORT", "8010"))
 if os.getenv("BIDPROOF_BROWSER", "1") == "1":
     webbrowser.open(f"http://127.0.0.1:{port}")

@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import asyncio
 import datetime as dt
+import io
 import json
 import os
 import re
@@ -20,7 +21,7 @@ from pydantic import BaseModel, Field
 from ..core import vnpt
 from ..core.textvi import nfc
 from ..core.trace import ACTOR
-from ..tender import ask, draft, find, ingest, laws, market, matrix, plan, report, rules
+from ..tender import ask, draft, feed, find, ingest, laws, market, matrix, plan, report, rules
 from ..tender.pipeline import Service, replace_file
 from .auth import COOKIE, HOURS, PERMS, ROLES, AuthError, Users, can
 
@@ -894,7 +895,7 @@ class Amend(BaseModel):
 
 class LawIn(BaseModel):
     id: str = Field(max_length=40)
-    ten: str = Field(max_length=300)
+    ten: str = Field(max_length=700)          # tên thông tư sửa đổi thường rất dài
     tu: dt.date
     den: dt.date | None = None
     nguon: str = Field("", max_length=500)
@@ -947,6 +948,67 @@ def remove_law(d: LawRef):
     except ValueError as e:
         raise HTTPException(409, str(e)) from None
     return {}
+
+
+# ---------- tự cập nhật từ nguồn công khai ----------
+def feed_view() -> dict:
+    return svc.feed.state | {"dang_chay": svc.feed.busy, "van_ban_moi": svc.feed.laws(svc.laws)}
+
+
+@app.get("/api/feed")
+def get_feed():
+    return feed_view()
+
+
+@app.post("/api/feed", dependencies=[need("package.write")])
+async def run_feed():
+    """Đọc tin mới ngay. Chỉ tải trang công khai về, không gửi dữ liệu của gói hay của công ty đi."""
+    try:
+        got = await asyncio.to_thread(svc.feed.update, svc.laws)
+    except feed.FeedError as e:
+        raise HTTPException(409, str(e)) from None
+    svc.audit("tu_cap_nhat", goi=got["goi"], luat=got["luat"])
+    return feed_view()
+
+
+class Auto(BaseModel):
+    bat: bool
+
+
+@app.put("/api/feed", dependencies=[need("package.write")])
+def switch_feed(d: Auto):
+    svc.feed.switch(d.bat)
+    svc.audit("doi_tu_cap_nhat", bat=d.bat)
+    return feed_view()
+
+
+class Seen(BaseModel):
+    id: str = Field(max_length=40)
+
+
+@app.post("/api/feed/dismiss", dependencies=[need("rule.approve")])
+def dismiss_law(d: Seen):
+    if d.id not in {x["id"] for x in svc.feed.laws(svc.laws)}:
+        raise HTTPException(404, "Không có văn bản này trong danh sách chờ xem")
+    svc.feed.dismiss(d.id)
+    svc.audit("bo_qua_van_ban_moi", van_ban=d.id)
+    return feed_view()
+
+
+@app.post("/api/feed/law", dependencies=[need("rule.approve")])
+async def fetch_law(d: Seen):
+    """Tải toàn văn một văn bản mới từ nguồn chính thức rồi điền sẵn biểu mẫu. Chưa lưu gì vào bảng hiệu lực: người dùng xem lại rồi mới lưu."""
+    x = next((x for x in svc.feed.laws(svc.laws) if x["id"] == d.id), None)
+    if not x:
+        raise HTTPException(404, "Không có văn bản này trong danh sách chờ xem")
+    try:
+        name, data = await asyncio.to_thread(feed.full_text, x["nguon"])
+    except feed.FeedError as e:
+        raise HTTPException(502, str(e)) from None
+    got = await law_read(UploadFile(io.BytesIO(data), filename=name))
+    p = got["de_xuat"]
+    got["de_xuat"] = p | {"id": x["id"], "ten": x["ten"], "tu": x["tu"] or p["tu"], "nguon": x["nguon"]}          # số hiệu và ngày lấy theo trang công bố
+    return got
 
 
 @app.get("/api/laws/article")

@@ -1,5 +1,5 @@
 import { api } from "../api.js";
-import { $, can, check, chip, confirmBox, date, drop, esc, facts, field, head, icon, lawName, note, section, tag, task, tasks, toast } from "../ui.js";
+import { $, can, check, chip, confirmBox, date, drop, esc, facts, feedBar, field, head, icon, lawName, note, section, tag, task, tasks, toast } from "../ui.js";
 
 const back = '<a href="#/laws">Văn bản pháp luật</a>', link = (id) => `<a href="#/laws/${encodeURIComponent(id)}">${esc(id)}</a>`;
 const span = (x) => `Từ ${date(x.tu)}${x.den ? ` đến ${date(x.den)}` : ""}`;
@@ -28,7 +28,7 @@ function form(s, old, go, refresh) {
     },
     html: `<form class="stack col" data-submit="save">${head(old ? `Sửa ${old.id}` : "Thêm văn bản", "Tải toàn văn lên thì công cụ tự điền số hiệu, ngày hiệu lực và các điều bị sửa. Bạn xem lại rồi lưu.", "", back)}
       ${drop("full", draft ? `Đã đọc ${esc(draft.tep)}` : "Kéo toàn văn vào đây", draft ? `Nhận ra ${d.so_dieu} điều. Chọn tệp khác để thay.` : "PDF, Word hoặc TXT. Không có thì điền tay bên dưới.", { accept: ".pdf,.docx,.txt", multiple: false })}
-      <div class="narrow">${field("id", "Số hiệu", v("id"), { attrs: `required ${old ? "disabled" : ""}`, hint: old ? "" : "Ví dụ: 214/2025/NĐ-CP" })}${field("ten", "Tên văn bản", v("ten"), { attrs: 'required maxlength="300"' })}
+      <div class="narrow">${field("id", "Số hiệu", v("id"), { attrs: `required ${old ? "disabled" : ""}`, hint: old ? "" : "Ví dụ: 214/2025/NĐ-CP" })}${field("ten", "Tên văn bản", v("ten"), { attrs: 'required maxlength="700"' })}
         <div class="two">${field("tu", "Có hiệu lực từ", v("tu"), { type: "date", attrs: "required" })}${field("den", "Ngày cuối còn hiệu lực", v("den"), { type: "date", hint: "Để trống nếu chưa hết" })}</div>
         ${field("nguon", "Địa chỉ nguồn chính thức", v("nguon"), { type: "url", hint: "Trang công bố của cơ quan nhà nước" })}${check("kiem", "Tôi đã đối chiếu các thông tin trên với nguồn này", !!old?.kiem)}
         <p class="mut">Chưa đối chiếu thì công cụ chỉ báo ở mức “Chưa chắc” và không cho văn bản này thay thế văn bản khác.</p></div>
@@ -56,13 +56,19 @@ export default async function ({ id, tab, go, refresh }) {
         ${used.length ? section("Luật kiểm dựa vào văn bản này", tasks(used.map((r) => task(`#/rules/${r.id}`, esc(r.ten), `Khoản ${esc(r.can_cu.khoan)} Điều ${esc(r.can_cu.dieu)}`, "")))) : ""}</div>`,
     };
   }
-  const locked = s.luat.filter((r) => r.khoa);
+  const locked = s.luat.filter((r) => r.khoa), auto = await api.feed();
   return {
     title: "Văn bản pháp luật",
     on: { async find(f) { const q = new FormData(f).get("q"); found = { q, rows: await api.searchLaw(q) }; await refresh(); },
+      async pull() { toast("Đang đọc Cổng văn bản Chính phủ và Công báo, khoảng nửa phút…"); const r = await api.runFeed(); toast(r.luat.loi ? `Chưa đọc được: ${r.luat.loi}` : r.van_ban_moi.length ? `Có ${r.van_ban_moi.length} văn bản cần xem` : "Không có văn bản mới về đấu thầu", !!r.luat.loi); await refresh(); },
+      async auto(el) { await api.autoFeed(el.checked); toast(el.checked ? "Đã bật tự cập nhật mỗi ngày" : "Đã tắt tự cập nhật"); },
+      async take(el) { toast("Đang tải toàn văn…"); draft = await api.fetchLaw(el.dataset.id); toast(draft.chua_doc ? `${draft.chua_doc} trang là ảnh, chưa đọc được chữ. Mở nguồn để đọc và điền các điều bị sửa.` : "Đã điền sẵn từ toàn văn. Xem lại trước khi lưu.", !!draft.chua_doc); go("laws/new"); },
+      async skip(el) { await api.skipLaw(el.dataset.id); toast(`Không nhắc lại ${el.dataset.id}`); await refresh(); },
       async law(_, files) { draft = await api.readLaw(files[0]); toast(draft.de_xuat.id ? "Đã điền sẵn từ toàn văn. Xem lại trước khi lưu." : "Không nhận ra số hiệu, hãy điền tay.", !draft.de_xuat.id); go("laws/new"); } },
     html: `<div class="stack">${head("Văn bản pháp luật", "Mỗi gói được soát theo văn bản có hiệu lực tại ngày phát hành hồ sơ mời thầu, không theo ngày bạn chạy công cụ.", edit ? `<a class="btn" href="#/laws/new">${icon("plus")}Thêm văn bản</a>` : "")}
       ${s.sap_co_hieu_luc.map((x) => note("info", `<b>${esc(lawName(x.id))}</b> có hiệu lực từ ${date(x.tu)}, còn ${x.con_ngay} ngày. Có ${x.luat_anh_huong.length} luật kiểm cần rà lại trước mốc này. Hồ sơ phát hành trước ngày đó vẫn theo luật cũ.`)).join("")}
+      ${feedBar(auto, auto.luat, "Cổng văn bản Chính phủ và Công báo", `Đã đọc tên ${auto.luat?.da_doc} văn bản mới nhất trên Cổng văn bản Chính phủ và Công báo.`, edit)}
+      ${auto.van_ban_moi.length ? section("Văn bản mới cần xem", `<div class="scroll"><table><thead><tr><th>Văn bản</th><th>Hiệu lực</th><th>Liên quan tới</th><th><span class="skip">Việc tiếp theo</span></th></tr></thead><tbody>${auto.van_ban_moi.map((x) => `<tr><td><b class="nowrap">${esc(x.id)}</b><div class="mut">${esc(x.ten)}</div><a href="${esc(x.nguon)}" target="_blank" rel="noopener noreferrer">Mở nguồn</a></td><td class="nowrap">${x.tu ? `Từ ${date(x.tu)}` : "Chưa rõ"}</td><td>${x.lien_quan.length ? x.lien_quan.map((y) => link(y)).join("<br>") : '<span class="mut">Tên có nói về đấu thầu</span>'}</td><td class="act nowrap">${edit ? `<button class="btn sm" data-act="take" data-id="${esc(x.id)}">Đọc và điền sẵn</button><div><button class="link" data-act="skip" data-id="${esc(x.id)}">Không liên quan</button></div>` : ""}</td></tr>`).join("")}</tbody></table></div><p class="mut after">Công cụ chỉ đề xuất. Văn bản chỉ thành căn cứ soát sau khi bạn đọc và lưu.</p>`) : ""}
       ${locked.length ? note("warn", `${locked.length} luật kiểm đang bị khóa vì quy định thay đổi. <a href="#/rules">Rà và mở lại</a>`) : ""}
       <section class="card"><header><h2>Tìm trong toàn văn</h2></header><div class="pad"><form class="row askbar" data-submit="find"><input name="q" type="search" maxlength="300" required value="${esc(found.q)}" placeholder="Ví dụ: sửa lỗi số học, mức bảo đảm dự thầu, thay nhân sự" aria-label="Tìm trong toàn văn các văn bản đã nạp"><button class="btn pri" type="submit">Tìm</button></form>
         ${!found.rows ? "" : !found.rows.length ? '<p class="mut after">Không thấy khoản nào khớp.</p>' : `<div class="after">${found.rows.map((x) => `<details class="rule"><summary><span><b>${x.khoan ? `Khoản ${x.khoan} ` : ""}Điều ${x.dieu}</b> ${esc(lawName(x.van_ban_id))}<br><span class="mut">${esc(x.tieu_de.replace(/^Điều \S+ /, ""))}</span></span></summary><div class="body"><div class="quoted">${esc(x.text).replace(/\n/g, "<br>")}</div></div></details>`).join("")}</div>`}</div></section>

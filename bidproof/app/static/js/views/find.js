@@ -1,6 +1,6 @@
 // Tìm gói: danh sách gói đang mời thầu, gói hợp với công ty nhất đứng trước, mỗi gói nói rõ vì sao.
 import { api } from "../api.js";
-import { $, DOCS, FIELD, T, can, confirmBox, date, drop, dueCell, esc, field, head, icon, note, section, shortMoney, tag, toast } from "../ui.js";
+import { $, DOCS, FIELD, T, can, confirmBox, date, drop, dueCell, esc, feedBar, field, head, icon, note, section, shortMoney, tag, toast } from "../ui.js";
 
 const f = { q: "", loai: "", muc: "", all: false };
 const FIRST = 15;
@@ -22,7 +22,7 @@ function body(rows, w) {
 }
 
 export default async function ({ go, refresh }) {
-  const d = await api.find(), w = can("package.write"), top = d.goi.filter((x) => x.muc === "NEN_XEM").length, soon = d.goi.filter((x) => x.gap && x.muc !== "KHAC_LINH_VUC").length;
+  const [d, auto] = await Promise.all([api.find(), api.feed()]), w = can("package.write"), top = d.goi.filter((x) => x.muc === "NEN_XEM").length, soon = d.goi.filter((x) => x.gap && x.muc !== "KHAC_LINH_VUC").length;
   let pick = "";
   const draw = () => { $("#rows").innerHTML = body(d.goi, w); };
   const added = async (r) => { toast(`Đã thêm ${r.so_goi} gói${r.so_bo_qua ? `, bỏ ${r.so_bo_qua} dòng: ${r.bo_qua[0]}` : ""}`); await refresh(); };
@@ -31,6 +31,8 @@ export default async function ({ go, refresh }) {
     clear() { Object.assign(f, { q: "", loai: "", muc: "" }); return refresh(); },
     follow(el) { pick = el.dataset.id; $("#hsmtgoi").click(); },
     async hsmtgoi(_, files) { toast("Đang đọc hồ sơ mời thầu…"); const r = await api.upload(files, pick); go(`packages/${r.id}`); },
+    async pull() { toast("Đang đọc tin mời thầu mới, khoảng nửa phút…"); const r = await api.runFeed(); toast(r.goi.loi ? `Chưa đọc được: ${r.goi.loi}` : r.goi.moi ? `Có thêm ${r.goi.moi} gói` : "Chưa có gói mới", !!r.goi.loi); await refresh(); },
+    async auto(el) { await api.autoFeed(el.checked); toast(el.checked ? "Đã bật tự cập nhật mỗi ngày" : "Đã tắt tự cập nhật"); },
     async ds(_, files) { await added(await api.addNotices(files[0])); },
     async dan(form) { await added(await api.pasteNotices($("[name=chu]", form).value)); },
     async bo(el) { if (!(await confirmBox("Bỏ danh sách này?", `Các gói trong “${el.dataset.name}” sẽ không còn hiện ở đây.`, "Bỏ danh sách"))) return; await api.dropNotices(el.dataset.name); await refresh(); },
@@ -41,10 +43,11 @@ export default async function ({ go, refresh }) {
     html: `<div class="stack">${head("Tìm gói", "Các gói đang mời thầu, gói hợp với công ty bạn đứng trước. Dựa trên việc đã làm, địa phương đã làm và quy mô trong hồ sơ năng lực.")}
     ${d.thieu_ho_so ? note("warn", 'Hồ sơ năng lực chưa có hợp đồng nào nên chưa xếp được gói hợp. <a href="#/profile">Điền hợp đồng đã làm</a>') : ""}
     <div class="stats"><div><b>${d.goi.length}</b><span>gói trong danh sách</span></div><div><b>${top}</b><span>gói nên xem trước</span></div><div class="${soon ? "alert" : ""}"><b>${soon}</b><span>gói cùng lĩnh vực sắp đóng thầu</span></div></div>
+    ${feedBar(auto, auto.goi, "Báo Đấu thầu", `${auto.goi?.co} gói lấy tự động còn hạn, lượt này thêm ${auto.goi?.moi}.`, w)}
     <section class="card"><div class="filters"><input class="grow" type="search" data-input="q" value="${esc(f.q)}" placeholder="Tìm theo tên gói, chủ đầu tư hoặc tỉnh" aria-label="Tìm trong gói đang mời thầu"><select data-change="muc" aria-label="Lọc theo mức hợp">${opts(T.find, f.muc, "Mọi mức hợp")}</select><select data-change="loai" aria-label="Lọc theo lĩnh vực">${opts(FIELD, f.loai, "Mọi lĩnh vực")}</select></div>
     <div class="scroll"><table class="find"><thead><tr><th>Gói thầu</th><th>Vì sao</th><th class="num">Giá gói</th><th>Đóng thầu</th><th>Mức cạnh tranh</th><th><span class="skip">Việc tiếp theo</span></th></tr></thead><tbody id="rows">${body(d.goi, w)}</tbody></table></div></section>
     <input type="file" id="hsmtgoi" data-change="hsmtgoi" hidden multiple accept="${DOCS}" aria-label="Hồ sơ mời thầu của gói đã chọn">
-    ${note("info", `Dữ liệu có sẵn lấy từ mục đọc hồ sơ mời thầu và tin mời thầu của Báo Đấu thầu, chỉ là một phần thị trường. Kiểm lại ngày đóng thầu trên Hệ thống mạng đấu thầu quốc gia trước khi quyết định. ${d.nguon_ai ? `So nghĩa bằng ${esc(d.nguon_ai)}${d.nguon_ai.startsWith("VNPT") ? "" : ", chạy ngay trên máy này"}.` : "Chưa có mô hình so nghĩa nên đang so theo từ."}`)}
+    ${note("info", `Gói thầu lấy từ mục đọc hồ sơ mời thầu và tin mời thầu của Báo Đấu thầu, chỉ là một phần thị trường. Bài báo không ghi giá hoặc ngày đóng thầu thì để là chưa rõ. Kiểm lại ngày đóng thầu trên Hệ thống mạng đấu thầu quốc gia trước khi quyết định. ${d.nguon_ai ? `So nghĩa bằng ${esc(d.nguon_ai)}${d.nguon_ai.startsWith("VNPT") ? "" : ", chạy ngay trên máy này"}.` : "Chưa có mô hình so nghĩa nên đang so theo từ."}`)}
     ${w ? `${drop("ds", "Thêm danh sách gói đang mời thầu", 'Excel hoặc CSV, mỗi dòng một gói. Chỉ bắt buộc có tên gói. <a href="/api/find/template.csv">Tải bảng trống</a>', { multiple: false, accept: ".xlsx,.xlsm,.csv" })}
     ${section("Hoặc dán thông báo mời thầu", `<form class="pad form" data-submit="dan">${field("chu", "Nội dung chép từ trang thông báo", "", { type: "area", attrs: 'required rows="5" placeholder="Tên gói thầu: …&#10;Chủ đầu tư: …&#10;Thời điểm đóng thầu: …"', hint: "Dán được nhiều gói một lần, mỗi gói bắt đầu bằng dòng Tên gói thầu." })}<div class="row"><button class="btn" type="submit">Thêm vào danh sách</button></div></form>`)}` : ""}
     ${d.tep.length ? `<ul class="files">${d.tep.map((x) => `<li><span>${esc(x)}</span>${w ? `<button class="icon" data-act="bo" data-name="${esc(x)}" aria-label="Bỏ ${esc(x)}">${icon("trash")}</button>` : ""}</li>`).join("")}</ul>` : ""}
