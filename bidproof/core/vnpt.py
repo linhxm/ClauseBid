@@ -18,6 +18,7 @@ import httpx
 
 from .llm import Gateway, LLMError
 from .privacy import mask
+from .shield import clean
 from .textvi import nfc
 
 NAMES = {"LLM": "Mô hình ngôn ngữ", "EMBED": "Embedding", "READER": "SmartReader", "VOICE": "SmartVoice", "BOT": "SmartBot"}
@@ -101,14 +102,14 @@ def llm() -> Gateway | None:
     """Khóa VNPT AI trước, sau đó tới gateway kiểu OpenAI. Dữ liệu cá nhân được che trước khi gửi."""
     g = VnptLLM() if ready("LLM") else Gateway.from_env()
     if g:
-        g.clean = mask
+        g.clean = lambda t: clean(mask(t))
     return g
 
 
 # ---------- embedding ----------
 def embed(texts: list[str]) -> list[list[float]]:
     out = _call("EMBED", "/data-service/vnptai-hackathon-embedding", 40,
-                json={"model": "vnptai_hackathon_embedding", "input": [mask(t)[:6000] for t in texts], "encoding_format": "float"})
+                json={"model": "vnptai_hackathon_embedding", "input": [clean(mask(t))[:6000] for t in texts], "encoding_format": "float"})
     try:
         rows = [x["embedding"] for x in sorted(out["data"], key=lambda x: x.get("index", 0))]
     except (KeyError, TypeError) as e:
