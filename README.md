@@ -2,7 +2,7 @@
 
 Trợ lý kiểm chứng hồ sơ thầu cho nhà thầu (Track 1) và harness có kiểm chứng cho agent (Track 2).
 
-- **BidProof** giúp nhà thầu tìm gói hợp với công ty, tìm điều khoản cần hỏi trong hồ sơ mời thầu, soạn và kiểm giấy tờ trước khi nộp, xem đối thủ và mức giảm giá thường gặp.
+- **BidProof** giúp nhà thầu tìm gói hợp với công ty, tìm điều khoản cần hỏi trong hồ sơ mời thầu, soạn và kiểm giấy tờ trước khi nộp. **Trợ lý** nối các bước đó lại, tự kiểm kết quả của mình và chỉ dừng khi cần người quyết định.
 - **Harness** chỉ cho agent báo xong khi cổng kiểm lại từng điều kiện của đề và đều đạt.
 
 Bản đề xuất song ngữ để nộp: [Word](docs/BidProof-Proposal.docx), bản [PDF](docs/BidProof-Proposal.pdf) để xem. Nguồn là [tiếng Việt](docs/BidProof-Proposal.md) và [tiếng Anh](docs/BidProof-Proposal-EN.md). Câu hỏi phỏng vấn nhà thầu: [Interview-Guide](docs/Interview-Guide.md).
@@ -34,9 +34,10 @@ So nghĩa bằng AI khi chưa có khóa VNPT (không bắt buộc, tải khoản
 ## Thử nhanh
 
 1. **Tìm gói**: 64 gói thật do Báo Đấu thầu đăng, xếp theo hồ sơ năng lực và nêu lý do. Bấm **Tải hồ sơ** để thêm gói với thông tin điền sẵn.
-2. **Gói thầu**, **Nạp 5 gói mẫu**, rồi mở gói “đường giao thông xã Mẫu A”.
+2. Thử Trợ lý: ở **Gói thầu**, thả cùng lúc ba tệp `data/samples/01-road-a.pdf`, `data/bids/guarantee-missing-words.pdf`, `data/bids/price-table-errors.xlsx`. Mở gói vừa tạo, khối **Trợ lý** ở thẻ **Tổng quan** nêu việc cần quyết và các tệp đã soạn. Có thể gõ thêm một việc, ví dụ “soạn thư gửi ngân hàng”.
+   Hoặc bấm **Nạp 5 gói mẫu**, rồi mở gói “đường giao thông xã Mẫu A”.
 3. Thẻ **Soát HSMT**: danh sách phát hiện cạnh trang gốc. Bấm **Đưa vào đề nghị làm rõ** ở hai mục, rồi tải bản Word ở thẻ **Đề nghị làm rõ**.
-4. Thẻ **Hồ sơ dự thầu**: thử mẫu “Thư bảo lãnh: số và chữ lệch nhau”.
+4. Thẻ **Hồ sơ dự thầu**: thử các mẫu thư bảo lãnh. Hai mẫu dựng lại vụ thật báo đã nêu: thiếu hai chữ “hoặc không” (Vĩnh Long) và thiếu câu cam kết cuối (Phú Thọ).
 5. Vẫn ở thẻ đó, bấm **Chọn tệp** và tải `data/extra/guarantee-photo.jpg`. Thẻ **Trang ảnh** hiện ra để chép chữ từ ảnh.
 6. Vẫn ở thẻ đó, thử mẫu bảng giá có lỗi, rồi tải thư bảo lãnh soạn sẵn bản Word ở cuối trang.
 7. Thẻ **Đối thủ và giá**: ai từng trúng gói giống thế này, mức giảm thường gặp, dự báo đã đúng bao nhiêu lần.
@@ -54,7 +55,7 @@ Với hồ sơ thật, điền ngày phát hành và ngày đóng thầu ở th�
 | Việc cần làm | Số liệu chung, bước tiếp theo của từng gói, các mốc sắp tới |
 | Tìm gói | Gói đang mời thầu xếp theo mức hợp với công ty; nhập bảng Excel hoặc dán thông báo mời thầu |
 | Gói thầu | Tìm, lọc, xếp, thêm gói gồm nhiều tệp |
-| Tổng quan | Việc của gói, nạp bản sửa đổi, dấu kết quả để biết hai lần soát có giống nhau |
+| Tổng quan | Trợ lý: việc cần quyết, tệp đã soạn, các bước đã làm, ô giao việc. Việc của gói, nạp bản sửa đổi, dấu kết quả để biết hai lần soát có giống nhau |
 | Đọc nhanh | Chỉ phần riêng của gói, đã gạt chữ của mẫu ban hành |
 | Hỏi hồ sơ | Hỏi bằng câu thường, trả lời kèm đoạn trích và trang; không thấy thì nói không thấy |
 | Bản sửa đổi, Trang ảnh | Chỉ hiện khi gói có |
@@ -62,7 +63,7 @@ Với hồ sơ thật, điền ngày phát hành và ngày đóng thầu ở th�
 | Bảng đáp ứng | Mọi yêu cầu so với hồ sơ năng lực, đánh dấu từng việc, tải Excel |
 | Đối thủ và giá | Nhà thầu có thể gặp, khoảng giảm giá, các gói tương tự kèm link bài báo |
 | Đề nghị làm rõ | Văn bản Word gửi chủ đầu tư |
-| Hồ sơ dự thầu | Kiểm thư bảo lãnh, đơn, liên danh, bảng giá; soạn thư bảo lãnh và giấy ủy quyền |
+| Hồ sơ dự thầu | So từng chữ thư bảo lãnh với mẫu đang có hiệu lực; kiểm đơn, liên danh, bảng giá; soạn thư bảo lãnh, giấy ủy quyền và văn bản đề nghị ngân hàng phát hành lại |
 | Kế hoạch | Lịch lùi, trùng nguồn lực giữa các gói, tổ hợp gói nên làm, xuất lịch `.ics` |
 | Thị trường | Thống kê kết quả thầu, thêm bảng kết quả của công ty |
 | Hồ sơ năng lực | Doanh thu, hợp đồng, nhân sự, thiết bị, chứng chỉ |
@@ -107,6 +108,14 @@ Chép `.env.example` thành `.env` rồi điền khóa của VNPT AI. Điền d�
 
 Mô hình chỉ đề cử. Kết luận do quy tắc tất định đưa ra. Khi bật, **nội dung điều khoản được gửi tới VNPT**; họ tên sau danh xưng, số định danh, điện thoại, email và số tài khoản được che trước khi gửi. Ảnh gửi SmartReader và âm thanh thì chưa che được.
 
+## Trợ lý
+
+Vòng làm việc: lập kế hoạch, gọi một trong chín công cụ, tự kiểm, làm lại khi tệp thay đổi, rồi chuyển người. Mã ở `bidproof/tender/agent.py`.
+
+- Không nộp thầu, không gửi thư, không duyệt, không xóa. Mỗi lượt tối đa 14 bước và 90 giây.
+- Chưa có khóa VNPT thì kế hoạch theo thứ tự định sẵn. Có khóa thì mô hình được đổi thứ tự và nêu lý do, không được thêm công cụ, và không thấy chữ của tài liệu khi lập kế hoạch.
+- Câu trong tài liệu nhằm điều khiển AI bị chặn ở `bidproof/core/shield.py` trước khi gửi mô hình. Thử với `data/extra/hidden-instruction.pdf`.
+
 ## Track 2
 
 ```bash
@@ -118,8 +127,9 @@ python -m bidproof.harness --task task.txt --workdir /app --out /app/output --lo
 ## Kiểm tra và dựng tài liệu
 
 ```powershell
-.venv\Scripts\python tests\run_all.py       # 317 test
+.venv\Scripts\python tests\run_all.py       # 349 test
 .venv\Scripts\python bench\eval_real.py     # hồ sơ thật và lỗi thật do báo chỉ ra
+.venv\Scripts\python bench\eval_letter.py   # thư bảo lãnh bị bỏ từng chữ
 .venv\Scripts\python bench\eval_ai.py       # tìm gói, và vì sao quy tắc cần thêm mô hình ngôn ngữ
 .venv\Scripts\python bench\eval_rules.py    # precision và recall trên bộ câu tự soạn
 .venv\Scripts\python bench\run_samples.py   # kết quả trên toàn bộ dữ liệu mẫu
@@ -134,11 +144,14 @@ Kết quả đo ngoại tuyến, chưa có mô hình:
 | Lỗi thật báo nêu, tập giữ riêng: giấy phép bán hàng, uy tín, hợp đồng tương tự, nguồn lực | 21/21, 17/17, 25/35, 1/1 |
 | Hỏi hồ sơ: trả lời đúng; từ chối đúng khi hồ sơ không có | 22/22; 28/28 |
 | Tìm gói, 100 lần thử, gói đúng nằm trong 10 trên 60 gói: ghép tất cả, chỉ so từ, chỉ so nghĩa, ngẫu nhiên | 66, 41, 39, 17 |
+| 116 thư bảo lãnh bị bỏ một chữ “hoặc, không, từ, chối, phải”: báo lỗi; chuyển người xem; lọt | 112; 4; 0 |
+| 1.042 thư bị bỏ một chữ bất kỳ: báo lỗi; chuyển người xem; không báo (chữ phụ, tên riêng) | 786; 162; 94 |
+| 48 thư viết khác cách nhưng đủ ý: báo nhầm | 0 |
 | Bộ câu tự soạn: cảnh báo đúng; phát hiện vi phạm | 17/17; 17/32 |
 | Dự báo đối thủ, kiểm ngược 192 gói: nhà thầu trúng nằm trong 8 tên | 30/192, tính riêng nhà thầu từng xuất hiện: 30/57 |
 | Khoảng giảm giá 80% chứa đúng kết quả | 135/177 |
 
-Trong phép thử tìm gói, phần đóng góp chính là địa phương và quy mô; so nghĩa bằng mô hình nhỏ chưa hơn so từ. Nhãn yêu cầu và bộ câu do tác giả tự gán, chưa có chuyên gia duyệt. Bảy hồ sơ này cũng được dùng khi sửa bộ trích, nên hồ sơ mới có thể cho kết quả thấp hơn.
+Trong phép thử tìm gói, phần đóng góp chính là địa phương và quy mô; so nghĩa bằng mô hình nhỏ chưa hơn so từ. Nhãn yêu cầu và bộ câu do tác giả tự gán, chưa có chuyên gia duyệt. Thư bảo lãnh trong phép đo là lỗi tạo có hệ thống từ mẫu, không phải thư ngân hàng thật. Bảy hồ sơ này cũng được dùng khi sửa bộ trích, nên hồ sơ mới có thể cho kết quả thấp hơn.
 
 Dựng lại bản đề xuất (cần Chrome hoặc Edge; có Microsoft Word thì xuất thêm PDF):
 
@@ -159,10 +172,10 @@ Dựng lại bản đề xuất (cần Chrome hoặc Edge; có Microsoft Word th
 | Giọng nói, chữ viết tay | Chưa thử với bản ghi âm và ảnh chữ viết tay thật |
 | Docker | `Dockerfile` và `Dockerfile.harness` **chưa build thử** |
 | Gói đang mời thầu | 64 gói Báo Đấu thầu đăng từ 15 đến 24/12/2026, nhiều gói báo không ghi giá và ngày đóng. Không lấy tự động từ Hệ thống mạng đấu thầu quốc gia vì ô tìm kiếm có captcha |
-| Bộ luật có sẵn | 8 luật kiểm, 14 văn bản theo dõi. Chưa có chuyên gia duyệt |
+| Bộ luật có sẵn | 8 luật kiểm, 16 văn bản theo dõi. Chưa có chuyên gia duyệt |
 | Kết quả thầu có sẵn | 292 gói từ bài công khai của Báo Đấu thầu, chủ yếu xây lắp. Đây là gói báo chọn đăng, không phải toàn thị trường |
 | Dự báo đối thủ | Đếm từ gói đã có kết quả, không phải xác suất trúng thầu |
-| Mẫu thư bảo lãnh, giấy ủy quyền | Theo Thông tư 79/2025. Chưa đối chiếu với Thông tư 134/2026; hồ sơ mời thầu có mẫu riêng thì dùng mẫu đó |
+| Mẫu thư bảo lãnh, giấy ủy quyền | Chọn theo ngày phát hành: Thông tư 168/2026 từ 14/11/2026, trước đó là Thông tư 79/2025. Câu chữ theo Thông tư 134/2026 (gói phát hành từ 09/09 đến 13/11/2026) chưa đối chiếu. Hồ sơ mời thầu có mẫu riêng thì dùng mẫu đó |
 | Kiểm bảng giá, so bản sửa đổi | Mới thử với tệp tự tạo |
 | Lịch nghỉ lễ | `data/holidays.yaml` có ngày giả định, ảnh hưởng hạn đề nghị làm rõ |
 | Dữ liệu mẫu | Gói Mẫu A đến E là hư cấu, tạo bằng `data/make_samples.py`. Hồ sơ trong `data/public/` là thật, nguồn ở `sources.yaml` |
@@ -185,7 +198,7 @@ Công cụ hỗ trợ rà soát, không thay ý kiến pháp lý. “Không có 
 ```text
 bidproof/core/       sổ bằng chứng, cổng ba tầng, ngân sách, nhật ký, gateway
 bidproof/tender/     đọc hồ sơ, luật kiểm, hiệu lực văn bản, năng lực, kiểm và soạn hồ sơ dự thầu,
-                     kết quả thầu, kế hoạch, so bản sửa đổi
+                     kết quả thầu, kế hoạch, so bản sửa đổi, trợ lý
 bidproof/harness/    vòng chạy agent, hợp đồng, công cụ, chính sách
 bidproof/app/        máy chủ và giao diện
   auth.py                tài khoản và vai trò, chỉ dùng khi bật đăng nhập
