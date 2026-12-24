@@ -16,7 +16,7 @@ import yaml
 
 from ..core import vnpt
 from ..core.budget import Budget
-from ..core.gate import Gate
+from ..core.gate import VERIFIER_VERSION, Gate
 from ..core.llm import Gateway
 from ..core.textvi import nfc
 from ..core.trace import ACTOR, Trace, verify_chain
@@ -377,8 +377,12 @@ class Service:
     # ---- bước 2: kiểm HSDT ----
     def check_bid(self, rid: str, paths: list[str], company: str = "") -> dict:
         with self.busy[rid]:
-            got = bid.check_bid(self.package(self.get(rid)), [ingest.load(x) for x in paths], self.gate(), company)
-            Trace(self.var / "trace" / f"{rid}.jsonl").log("kiem_hsdt", tep=[d["tep"] for d in got["tai_lieu"]], ket_luan=got["ket_luan"], **got["dem"])
+            p, docs = self.package(self.get(rid)), [ingest.load(x) for x in paths]
+            got = bid.check_bid(p, docs, self.gate(), company)
+            Trace(self.var / "trace" / f"{rid}.jsonl").log("kiem_hsdt", tep=[d["tep"] for d in got["tai_lieu"]], ket_luan=got["ket_luan"], **got["dem"],
+                                                                 # đủ để dựng lại đúng lượt kiểm này khi khách báo có lỗi bị bỏ sót
+                                                                 sha256=[d.sha256 for d in docs], phat_hanh=str(p.phat_hanh or ""), mau_ho_so=p.mau, thuong_thao=p.thuong_thao, bo_kiem=VERIFIER_VERSION,
+                                                                 muc=[f"{i['id']}:{i['status']}" for d in got["tai_lieu"] for i in d["muc"]])
             with self.mutex:
                 r = self.get(rid)
                 r["hsdt"] = got
