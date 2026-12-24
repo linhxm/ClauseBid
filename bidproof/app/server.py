@@ -962,7 +962,7 @@ def try_rule(request: Request, form: dict):
 
 
 @app.post("/api/rules/draft", dependencies=[need("rule.draft")])
-def draft(request: Request, form: dict):
+def save_rule_draft(request: Request, form: dict):
     return svc.save_draft(built(request, form))
 
 
