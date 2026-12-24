@@ -55,7 +55,7 @@ def gw():
     s.shutdown()
 
 
-@pytest.mark.parametrize("label,vote3,want", [("SUPPORTED", "YES", "REVIEW"), ("SUPPORTED", "2NO", "UNCERTAIN"), ("UNSUPPORTED", "YES", None)])
+@pytest.mark.parametrize("label,vote3,want", [("SUPPORTED", "YES", "REVIEW"), ("SUPPORTED", "2NO", "UNCERTAIN"), ("UNSUPPORTED", "YES", "UNCERTAIN")])       # hai bước trái ý: người xem, không bỏ im lặng
 def test_track1_online(gw, tmp_path, label, vote3, want):
     url, seen = gw
     seen["label"] = label
@@ -63,8 +63,8 @@ def test_track1_online(gw, tmp_path, label, vote3, want):
         seen["vote"]["m2"] = "NO"
     r = Service(tmp_path, Gateway(url, "khoa", ["m1", "m2", "m3"])).review(ROOT / "data/samples/01-road-a.pdf")
     got = {c["verdict"] for c in r["phat_hien"] if c["checks"]["rule"] == "HSMT-HDTT-DIABAN"}
-    assert got == ({want} if want else set()) and seen["auth"] == {"Bearer khoa"}
-    assert set(seen["models"]) == ({"m1", "m2", "m3"} if want else {"m1"})
+    assert got == {want} and seen["auth"] == {"Bearer khoa"}
+    assert set(seen["models"]) == ({"m1", "m2", "m3"} if label == "SUPPORTED" else {"m1"})
 
 
 def test_model_can_nominate_what_keywords_miss(gw, tmp_path):

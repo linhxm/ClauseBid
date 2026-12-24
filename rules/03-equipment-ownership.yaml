@@ -1,5 +1,5 @@
 id: HSMT-SOHUU-THIETBI
-version: 1
+version: 2
 ten: Bắt buộc thiết bị thuộc sở hữu của nhà thầu
 can_cu: {van_ban_id: 214/2025/NĐ-CP, dieu: "26", khoan: "2", trich: "không được nêu điều kiện dẫn đến làm hạn chế sự tham gia của nhà thầu"}
 hieu_luc: {tu: 2025-08-04, den: null}
@@ -7,9 +7,9 @@ pham_vi: [xay_lap, phi_tu_van, tu_van, hang_hoa]
 high_impact: true
 loc: "sở hữu"
 ngoai_le:
-  - {id: NL1, mo_ta: "Cho phép đi thuê hoặc huy động", mau: "(?:đi thuê|thuê|huy động|hợp đồng nguyên tắc)"}
+  - {id: NL1, mo_ta: "Hồ sơ nói rõ được dùng thiết bị đi thuê", mau: '(?:(?<!không\s)(?<!không\sđược\s)đi thuê|(?<!dự\skiến\s)huy động|hợp đồng nguyên tắc|(?:hoặc|hay|có thể|cho|nếu|hợp đồng|(?<!không\s)được) thuê)'}
   - {id: NL2, mo_ta: "Sở hữu trí tuệ, tỷ lệ sở hữu vốn", mau: "sở hữu (?:trí tuệ|vốn|cổ phần)"}
-dieu_kien: "Hồ sơ mời thầu bắt buộc thiết bị phải thuộc sở hữu của nhà thầu và không cho phép đi thuê"
+dieu_kien: "Hồ sơ mời thầu bắt buộc thiết bị, toàn bộ hoặc một phần, phải thuộc sở hữu của nhà thầu"
 evidence_required:
   - {mo_ta: "đoạn nêu thiết bị, máy móc", mau: "(?:thiết bị|máy|xe|ô tô|phần mềm|cần cẩu|trạm trộn)"}
   - {mo_ta: "đoạn buộc phải sở hữu", mau: "(?:phải|bắt buộc|chỉ chấp nhận)[^.;]{0,40}sở hữu"}
@@ -17,6 +17,8 @@ goi_y: 'Sửa thành "thuộc sở hữu của nhà thầu hoặc đi thuê; tr�
 cau_hoi: "Nhà thầu có được sử dụng thiết bị đi thuê kèm hợp đồng nguyên tắc và tài liệu chứng minh sở hữu của bên cho thuê thay cho thiết bị thuộc sở hữu không?"
 vi_du_phai_bat:
   - "Máy đào phải thuộc sở hữu của nhà thầu, có đăng ký và kiểm định."
+  - "Thiết bị dự kiến huy động phải thuộc sở hữu của nhà thầu, không được đi thuê."
 vi_du_khong_bat:
   - "Thiết bị thuộc sở hữu của nhà thầu hoặc đi thuê, kèm hợp đồng nguyên tắc."
+  - "Máy ủi phải thuộc sở hữu của nhà thầu; trường hợp đi thuê thì kèm hợp đồng."
   - "Nhà thầu cam kết không vi phạm quyền sở hữu trí tuệ."

@@ -100,3 +100,51 @@ def test_broken_font_is_reported_not_guessed(svc):
 def test_one_demand_over_two_pages_is_one_finding(svc):
     r = svc.review(ROOT / "data/public/vista-phanmem.pdf")
     assert [c["checks"]["rule"] for c in r["phat_hien"]] == ["HSMT-GIAYPHEP-BANHANG"] and len(r["phat_hien"][0]["evidence"]) == 2
+
+
+@pytest.mark.parametrize("answer, label, want", [("YES", "SUPPORTED", {"UNCERTAIN"}), ("YES", "UNSUPPORTED", {"UNCERTAIN"}), ("NO", "SUPPORTED", set())])
+def test_model_finds_new_wording_and_contradiction_goes_to_a_person(tmp_path, answer, label, want):
+    """Câu lấy từ hồ sơ mời thầu thật mà quy tắc bỏ sót. Hai bước của mô hình trái ý nhau thì người xem quyết định, không lặng lẽ bỏ."""
+    from bidproof.core.llm import Gateway
+    asked = []
+
+    class Said(Gateway):
+        def _post(self, messages, model, timeout):
+            if "phân loại điều khoản" in messages[0]["content"]:
+                return '{"chon":[]}'
+            asked.append(messages[1]["content"])
+            return f'{{"answer":"{answer}","exception_hit":"NL1","confidence":0.95,"label":"{label}"}}'
+
+    f = tmp_path / "h.txt"
+    f.write_text("Đối với mỗi loại thiết bị dự kiến huy động, có tối thiểu 50% số lượng thuộc sở hữu của nhà thầu.", encoding="utf-8")
+    p, llm, rs, table = extract.parse(ingest.load(f)), Said("http://x", "k", ["m"]), rules.load_rules(), laws.LawTable.load()
+    assert not rules.run_rules(p, rs, table, Gate(None, ingest.read_span, Budget(60, 5)))[0]
+    got = rules.run_rules(p, rs, table, Gate(llm, ingest.read_span, Budget(60, 5)), llm)[0]
+    assert {c.verdict for c in got if c.checks["rule"] == "HSMT-SOHUU-THIETBI"} == want
+    assert "VÍ DỤ VI PHẠM" in asked[0] and "VÍ DỤ HỢP LỆ" in asked[0]
+
+
+@pytest.mark.parametrize("answer, label", [("NO", "SUPPORTED"), ("YES", "UNSUPPORTED"), ("exception", "SUPPORTED")])
+def test_model_cannot_delete_what_a_rule_already_proved(tmp_path, answer, label):
+    """Mô hình bất đồng thì phát hiện chuyển sang cần người xem, không biến mất."""
+    from bidproof.core.llm import Gateway
+
+    class Said(Gateway):
+        def __init__(self):
+            super().__init__("http://x", "k", ["m"])
+
+        def _post(self, messages, model, timeout):
+            if "phân loại điều khoản" in messages[0]["content"]:
+                return '{"chon":[]}'
+            if "đúng một luật kiểm" in messages[0]["content"]:
+                ex = next(e["id"] for r in rs if r.id == "HSMT-SOHUU-THIETBI" for e in r.ngoai_le)
+                return f'{{"exception_hit":"{ex}","answer":"NO","confidence":1}}' if answer == "exception" else f'{{"exception_hit":null,"answer":"{answer}","confidence":1}}'
+            return f'{{"label":"{label}","answer":"NO"}}'
+
+    rs = rules.load_rules()
+    f = tmp_path / "h.txt"
+    f.write_text("Máy đào và xe lu phải thuộc sở hữu của nhà thầu.", encoding="utf-8")
+    p, llm = extract.parse(ingest.load(f)), Said()
+    got = rules.run_rules(p, rs, laws.LawTable.load(), Gate(llm, ingest.read_span, Budget(60, 5)), llm)[0]
+    c = next(c for c in got if c.checks["rule"] == "HSMT-SOHUU-THIETBI")
+    assert c.verdict == "UNCERTAIN" and "mô hình cho là không vi phạm" in c.reason
