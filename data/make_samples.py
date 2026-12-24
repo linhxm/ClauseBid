@@ -34,8 +34,8 @@ def pdf(path: Path, pages: list[str], size: int = 12):
     d.save(path, garbage=4, deflate=True)
 
 
-def head(goi, cdt, loai, gia, dd, ph, dt_):
-    return (f"# HỒ SƠ MỜI THẦU\nTên gói thầu: {goi}\nChủ đầu tư: {cdt}\nLĩnh vực: {loai}\nGiá gói thầu: {gia}\n"
+def head(goi, cdt, loai, gia, dd, ph, dt_, tui="một"):
+    return (f"# HỒ SƠ MỜI THẦU\nTên gói thầu: {goi}\nChủ đầu tư: {cdt}\nLĩnh vực: {loai}\nPhương thức lựa chọn nhà thầu: Một giai đoạn {tui} túi hồ sơ\nGiá gói thầu: {gia}\n"
             f"Địa điểm thực hiện: {dd}\nNgày phát hành HSMT: {ph}\nThời điểm đóng thầu: 09 giờ 00, ngày {dt_}\n")
 
 
@@ -93,7 +93,7 @@ S["04-cleaning-service-d"] = [
     "Mục 4. Uy tín\nNhà thầu có bất kỳ hợp đồng nào bị chấm dứt trước thời hạn thì bị đánh giá không đạt.\n"]
 S["05-bridge-e"] = [
     head("Thi công xây dựng cầu Mẫu E và đường dẫn", "Ban Quản lý dự án giao thông Mẫu", "Xây lắp", "1.603.000.000.000 đồng",
-         "tỉnh Mẫu", "10/12/2026", "19/01/2027")
+         "tỉnh Mẫu", "10/12/2026", "19/01/2027", "hai")
     + ch1("24 tỷ đồng", 180, 150),
     "# Chương III: Tiêu chuẩn đánh giá\nMục 1. Năng lực tài chính\nDoanh thu bình quân 03 năm gần nhất tối thiểu là 1.200 tỷ đồng.\n"
     "Mục 2. Kinh nghiệm\nNhà thầu có tối thiểu 01 hợp đồng xây lắp cầu dây văng tương tự, có giá trị từ 800 tỷ đồng trở lên.\n"

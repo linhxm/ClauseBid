@@ -456,6 +456,7 @@ class Notice(BaseModel):
     dong_thau: dt.date | None = None
     bao_dam: int | None = None
     thoi_gian: str = Field("", max_length=20)
+    phuong_thuc: str = ""
 
 
 @app.put("/api/reports/{rid}/notice", dependencies=[need("package.write")])
@@ -465,6 +466,8 @@ async def notice(rid: str, n: Notice):
         raise HTTPException(422, "Ngày đóng thầu phải sau ngày phát hành")
     if n.loai not in {"", "Hàng hóa", "Xây lắp", "Phi tư vấn", "Tư vấn"}:
         raise HTTPException(422, "Lĩnh vực không hợp lệ")
+    if n.phuong_thuc not in {"", "Một giai đoạn một túi hồ sơ", "Một giai đoạn hai túi hồ sơ"}:
+        raise HTTPException(422, "Phương thức không hợp lệ")
     if n.thoi_gian and not re.fullmatch(r"\d{1,4} (?:ngày|tháng|năm)", nfc(n.thoi_gian.strip())):
         raise HTTPException(422, "Thời gian thực hiện ghi dạng 90 ngày, 12 tháng hoặc 2 năm")
     d = {k: f"{v:%d/%m/%Y}" if isinstance(v, dt.date) else f"{v:,} đồng".replace(",", ".") if isinstance(v, int) else v

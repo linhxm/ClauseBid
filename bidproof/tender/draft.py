@@ -28,10 +28,11 @@ def _data() -> dict:
     return json.loads(FILE.read_text(encoding="utf-8"))
 
 
-def wording(kind: str, day: dt.date | None) -> list[str]:
-    """Các dòng của mẫu áp dụng cho HSMT phát hành ngày `day`. Chưa biết ngày thì dùng mẫu mới nhất."""
+def wording(kind: str, day: dt.date | None, talk: bool = False) -> list[str]:
+    """Các dòng của mẫu áp dụng cho HSMT phát hành ngày `day`. Chưa biết ngày thì dùng mẫu mới nhất. `talk`: bản có cam kết thương thảo hợp đồng."""
     d = _data()
-    return d[f"{kind}-168" if f"{kind}-168" in d and (day is None or day >= TT168) else kind]["dong"]
+    key = f"{kind}-168" if f"{kind}-168" in d and (day is None or day >= TT168) else kind
+    return d[f"{key}-TT" if talk and f"{key}-TT" in d else key]["dong"]
 
 
 def values(p: Package, company: str, partners: list[str]) -> dict[str, str]:
@@ -53,10 +54,10 @@ def _pick(hint: str, v: dict[str, str], jv: bool) -> str:
     return ""
 
 
-def fill(kind: str, v: dict[str, str], day: dt.date | None = None) -> list[list[tuple[str, str]]]:
+def fill(kind: str, v: dict[str, str], day: dt.date | None = None, talk: bool = False) -> list[list[tuple[str, str]]]:
     """Mỗi dòng là các đoạn (chữ, loại): "" là nguyên văn mẫu, "co" là đã điền, "thieu" là chờ người điền."""
     out = []
-    for line in wording(kind, day):
+    for line in wording(kind, day, talk):
         if kind != "UQ" and re.match(r"Bảo lãnh (?:dự thầu )?này có hiệu lực", line):
             line = line.split(" có hiệu lực")[0] + " có hiệu lực trong ___[số ngày] ngày, kể từ ngày ___[ngày] tháng ___[tháng] năm ___[năm]."
         runs, at = [], 0
@@ -90,7 +91,7 @@ def docx_file(kind: str, p: Package, company: str, partners: list[str]) -> tuple
     st.font.name, st.font.size = "Times New Roman", Pt(13)
     st.paragraph_format.space_after, st.paragraph_format.line_spacing = Pt(6), 1.15
     holes = []
-    for runs in fill(kind, values(p, company, partners), p.phat_hanh):
+    for runs in fill(kind, values(p, company, partners), p.phat_hanh, bool(p.thuong_thao)):
         q, text = d.add_paragraph(), "".join(t for t, _ in runs)
         title = text.isupper() or text.startswith("(áp dụng")
         q.alignment = WD_ALIGN_PARAGRAPH.CENTER if title else WD_ALIGN_PARAGRAPH.RIGHT if text.startswith(("Đại diện hợp pháp", "[ghi tên, chức danh, ký")) else WD_ALIGN_PARAGRAPH.JUSTIFY
@@ -100,6 +101,8 @@ def docx_file(kind: str, p: Package, company: str, partners: list[str]) -> tuple
             if k == "thieu":
                 r.font.highlight_color = WD_COLOR_INDEX.YELLOW
                 holes.append(t.strip("[]"))
+    if kind != "UQ" and p.thuong_thao is None:
+        holes.append("chưa rõ phương thức một túi hay hai túi hồ sơ để chọn đúng bản mẫu, hãy điền ở Thông tin gói thầu")
     d.core_properties.author, d.core_properties.title = company, KINDS[kind]
     out = io.BytesIO()
     d.save(out)

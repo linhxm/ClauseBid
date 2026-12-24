@@ -17,7 +17,7 @@ from ..core.textvi import (DATE, MONEY, date_value, fmt_date, fmt_money, fold, m
                            number_to_words, rx, words_to_number)
 from .extract import Package
 from .ingest import Document
-from . import boq, pledge
+from . import boq, names, pledge
 from .laws import CITE, guarantee_form, norm_id
 
 CAN_CU = {"van_ban_id": "214/2025/NĐ-CP", "dieu": "26", "khoan": "3"}
@@ -26,7 +26,8 @@ MAU_04 = {"van_ban_id": "79/2025/TT-BTC", "mau": "04A", "trich": "Trường hợ
 PLEDGES = (("Rút hồ sơ dự thầu sau khi đóng thầu", r"rút (?:e- ?)?(?:hsdt|hồ sơ dự thầu)", False),
            ("Vi phạm pháp luật về đấu thầu dẫn đến hủy thầu", r"(?:phải )?hủy thầu|huỷ thầu", False),
            ("Không nộp bảo đảm thực hiện hợp đồng", r"không (?:thực hiện (?:biện pháp )?|nộp )(?:biện pháp )?bảo đảm thực hiện hợp đồng", False),
-           ("Không đối chiếu tài liệu", r"đối chiếu tài liệu|thương thảo hợp đồng", False),
+           ("Không đối chiếu tài liệu", r"đối chiếu tài liệu", False),
+           ("Không thương thảo hợp đồng", r"thương thảo hợp đồng", False),
            ("Không hoàn thiện hợp đồng", r"hoàn thiện(?: hợp đồng)?", False),
            ("Không ký kết hợp đồng", r"(?:không|từ chối)[^.;]{0,40}ký kết hợp đồng|không[^.;]{0,30}ký hợp đồng", False),
            ("Vi phạm của bất kỳ thành viên liên danh", r"bất kỳ thành viên(?: nào)?[^.;]{0,30}liên danh|thành viên (?:nào )?trong liên danh[^.;]{0,40}vi phạm", True))
@@ -34,7 +35,7 @@ PLEDGES = (("Rút hồ sơ dự thầu sau khi đóng thầu", r"rút (?:e- ?)?(
 
 # Tên hiện ra khi mục đó có lỗi: phải đọc thành lỗi, không đọc thành yêu cầu
 WRONG = {"BL-SOCHU": "Số tiền bằng số và bằng chữ không khớp", "DON-SOCHU": "Số tiền bằng số và bằng chữ không khớp", "BL-GIATRI": "Giá trị bảo lãnh thấp hơn yêu cầu", "BL-HIEULUC": "Thời gian hiệu lực ngắn hơn yêu cầu",
-         "BL-THUHUONG": "Sai tên đơn vị thụ hưởng", "BL-TENGOI": "Sai tên gói thầu", "BL-NGAYKY": "Ký trước khi phát hành hồ sơ mời thầu", "BL-DIEUKIEN": "Có câu có thể là điều kiện bất lợi",
+         "BL-THUHUONG": "Sai tên đơn vị thụ hưởng", "BL-TENGOI": "Sai tên gói thầu", "BL-NHATHAU": "Sai tên nhà thầu", "BL-NGAYKY": "Ký trước khi phát hành hồ sơ mời thầu", "BL-DIEUKIEN": "Có câu có thể là điều kiện bất lợi",
          "BL-CAMKET": "Nội dung cam kết thiếu so với mẫu", "BL-VODIEUKIEN": "Thiếu cam kết thanh toán vô điều kiện, không hủy ngang", "BL-MAU": "Dùng mẫu bảo lãnh đã bị sửa đổi", "BL-LIENDANH": "Bảo lãnh không bao trùm cả liên danh",
          "DON-HIEULUC": "Hiệu lực hồ sơ dự thầu ngắn hơn yêu cầu", "DON-NGAYKY": "Đơn ký trước khi phát hành hồ sơ mời thầu", "LD-TYLE": "Tổng tỷ lệ công việc khác 100%", "LD-CONGVIEC": "Chưa nêu công việc của từng thành viên",
          "GIA-CONG": "Tổng cộng khác tổng các dòng", "GIA-DON": "Tổng giá khác đơn dự thầu", "GIA-GOI": "Vượt giá gói thầu", "GIA-NHAN": "Khối lượng nhân đơn giá không ra thành tiền", "GIA-PHAMVI": "Lệch bảng khối lượng mời thầu"}
@@ -121,9 +122,15 @@ def _pledges(k: _Checker, joint: bool) -> None:
     form = "04B" if joint else "04A"
     law = guarantee_form(k.p.phat_hanh)[0] if k.p.phat_hanh else MAU_04["van_ban_id"]
     mau = MAU_04 | {"mau": form, "van_ban_id": law}
-    lines, score, gaps, at = pledge.compare(k.doc, form, k.p.phat_hanh)
+    talk = k.p.thuong_thao
+    lines, score, gaps, at = pledge.compare(k.doc, form, k.p.phat_hanh, bool(talk))
+    says = k.find(r"(?P<v>(?:từ chối|không)[^.;]{0,40}thương thảo hợp đồng)")[0] is not None
+    if talk is None and says:           # hồ sơ chưa rõ loại nhưng thư đã ghi thêm cam kết này, nên so với bản đầy đủ
+        lines, score, gaps, at = pledge.compare(k.doc, form, k.p.phat_hanh, True)
+    small, gaps = [g for g in gaps if g.kind == "CHU_PHU"], [g for g in gaps if g.kind != "CHU_PHU"]
     lost, loose = [], []
-    for i, (ten, pat, _) in enumerate(PLEDGES[:len(lines)]):
+    heads = [x for x in PLEDGES if (not x[2] or joint) and ("thương thảo" not in x[0] or len(lines) == 7 + joint)]
+    for i, (ten, pat, _) in enumerate(heads):
         if i not in score:
             (loose if k.find(rf"(?P<v>{pat})")[0] else lost).append((i + 1, ten))
     short, other = [g for g in gaps if g.kind == "THIEU_CHU"], [g for g in gaps if g.kind != "THIEU_CHU"]
@@ -135,10 +142,16 @@ def _pledges(k: _Checker, joint: bool) -> None:
     if loose:
         say.append("Diễn đạt khác hẳn mẫu, cần người đọc: " + "; ".join(t for _, t in loose) + ".")
     ok = False if lost or short else None if other or loose else True
-    ev = [pledge.span(k.doc, at, *g.at) for g in (short or other)[:4]] or [k.find(r"(?P<v>(?:trong các trường hợp sau(?: đây)?|cam kết[^.;]{0,80}(?:thanh toán|bảo lãnh))[^.;\n]{0,80})")[1]
+    if talk is None and not says:
+        ok = ok and None
+        say.append("Hồ sơ mời thầu chưa cho biết một túi hay hai túi hồ sơ. Nếu là hai túi, hoặc là gói hỗn hợp, thì thư phải có thêm cam kết về thương thảo hợp đồng.")
+    if small:
+        say.append("Khác chữ phụ, không đổi nghĩa: " + "; ".join(f"cam kết {g.no}, " + (f"thiếu “{g.text}”" if "[" in g.official else f"“{g.official}” thành “{g.text}”" if g.official else f"thêm “{g.text}”") for g in small[:6]) + ".")
+    which = ", bản có cam kết về thương thảo hợp đồng" if len(lines) == 7 + joint else ""
+    ev = [pledge.span(k.doc, at, *g.at) for g in (short or other or small)[:4]] or [k.find(r"(?P<v>(?:trong các trường hợp sau(?: đây)?|cam kết[^.;]{0,80}(?:thanh toán|bảo lãnh))[^.;\n]{0,80})")[1]
                                                                      or k.doc.span(1, 0, min(80, len(k.doc.pages[0].text)), k.doc.name)]
-    k.add("BL-CAMKET", "Nội dung cam kết đúng từng chữ theo mẫu", ok, " ".join(say) or f"Đủ {len(lines)} nội dung cam kết, khớp từng chữ với Mẫu số {form} của Thông tư {law}.",
-          ev, f"Yêu cầu ngân hàng phát hành lại theo đúng nguyên văn Mẫu số {form} của Thông tư {law}.", mau)
+    k.add("BL-CAMKET", "Nội dung cam kết đúng từng chữ theo mẫu", ok, ("" if say and ok is not True else f"Đủ {len(lines)} nội dung cam kết, khớp Mẫu số {form} của Thông tư {law}{which}. ") + " ".join(say),
+          ev, f"Yêu cầu ngân hàng phát hành lại theo đúng nguyên văn Mẫu số {form} của Thông tư {law}{which}.", mau)
 
 
 def members(doc: Document) -> list[str]:
@@ -172,7 +185,36 @@ def _joint(k: _Checker, jv: list[Document], letters: list[Document]) -> bool:
     return True
 
 
-def check_guarantee(p: Package, doc: Document, gate: Gate, others: list[Document] = ()) -> list[Item]:
+def _named(k: _Checker, id_: str, ten: str, src: str, right: list[str], base: Evidence | None, text: str, at: list, others: list[str], lead: tuple) -> None:
+    """Tên phải đúng nguyên văn ở mọi chỗ. Một chỗ thiếu chữ hoặc sai dấu là lỗi, viết tắt thì để người xem."""
+    right = [x if id_ == "BL-TENGOI" else re.sub(r"\s*\([^)]*\)\s*$", "", x) for x in right if x]          # phần trong ngoặc cuối tên là ghi chú địa phương, không thuộc tên
+    m, ev = lead
+    if not right:
+        return k.add(id_, ten, None, f"Chưa có tên chuẩn ở {src} để so.", [])
+    bad, short, seen, none = [], [], [], []
+    for name in right:
+        got = names.mentions(text, name, [*others, *(x for x in right if x != name)], "gói thầu" if id_ == "BL-TENGOI" else "")
+        seen += [x for x in got if x[0]]
+        bad += [(name, *x) for x in got if x[0] is False]
+        short += [(name, *x) for x in got if x[0] is None]
+        if not got:
+            none.append(name)
+    spans = lambda rows: [pledge.span(k.doc, at, a, b) for *_, a, b in rows[:3]]          # noqa: E731
+    fix = f"Sửa thành đúng nguyên văn “{'” và “'.join(right)}”."
+    if bad:
+        say = [f"Thư ghi “{' '.join(text[a:b].split())}”, {why}. Tên đúng theo {src} là “{name}”." for name, _, why, a, b in bad[:3]]
+        return k.add(id_, ten, False, " ".join(say) + (f" Có {len(seen)} chỗ khác ghi đúng, nhưng thư phải thống nhất." if seen else ""), [*spans(bad), base], fix)
+    if none and not (seen or short):
+        return k.add(id_, ten, False if m else None, f"Thư ghi “{' '.join(m['v'].split())}”, tên đúng theo {src} là “{none[0]}”." if m else f"Không tìm thấy “{none[0]}” trong thư.", [ev, base], fix)
+    if short:
+        name, _, _, a, b = short[0]
+        return k.add(id_, ten, None, f"Thư viết tắt “{' '.join(text[a:b].split())}”, tên đầy đủ là “{name}”. Nên ghi đúng nguyên văn.", [*spans(short), base], fix)
+    if none:
+        return k.add(id_, ten, None, f"Không tìm thấy “{'”, “'.join(none)}” trong thư.", [ev, *spans(seen)], fix)
+    k.add(id_, ten, True, f"Khớp từng chữ với tên ở {src}" + (f", kiểm ở {len(seen)} chỗ." if len(seen) > 1 else "."), [*spans(seen), base], fix)
+
+
+def check_guarantee(p: Package, doc: Document, gate: Gate, others: list[Document] = (), company: str = "") -> list[Item]:
     k = _Checker(p, doc, gate)
     full = "\n".join(x.text for x in doc.pages)
 
@@ -218,24 +260,16 @@ def check_guarantee(p: Package, doc: Document, gate: Gate, others: list[Document
     else:
         k.add("BL-HIEULUC", "Thời gian hiệu lực đủ yêu cầu", None, "Không tìm thấy số ngày hiệu lực ở HSMT hoặc thư bảo lãnh.", [])
 
-    # đơn vị thụ hưởng
-    m, ev = k.find(r"(?:bên thụ hưởng|đơn vị thụ hưởng|bên nhận bảo lãnh)(?: ?\([^)\n]{0,40}\))? ?: ?(?P<v>[^\n]{3,200})")
-    if m and p.chu_dau_tu:
-        k.add("BL-THUHUONG", "Đúng tên đơn vị thụ hưởng", _same(m["v"], p.chu_dau_tu),
-              f"Thư ghi “{m['v'].strip()}”, chủ đầu tư là “{p.chu_dau_tu}”.", [ev, p.ev.get("chu_dau_tu")],
-              f"Sửa bên thụ hưởng thành “{p.chu_dau_tu}”.")
-    else:
-        k.add("BL-THUHUONG", "Đúng tên đơn vị thụ hưởng", None, "Không tìm thấy bên thụ hưởng hoặc tên chủ đầu tư.", [])
-
-    # tên gói thầu
-    m, ev = k.find(r"gói thầu ?:? ?[“\"]?(?P<v>[^”\"\n]{5,220})")
-    if m and p.ten_goi:
-        k.add("BL-TENGOI", "Đúng tên gói thầu", fold(p.ten_goi) in fold(full),
-              "Tên gói thầu trong thư khớp HSMT." if fold(p.ten_goi) in fold(full) else
-              f"Thư ghi “{m['v'].strip()}”, HSMT là “{p.ten_goi}”.", [ev, p.ev.get("ten_goi")],
-              f"Sửa tên gói thầu thành “{p.ten_goi}”.")
-    else:
-        k.add("BL-TENGOI", "Đúng tên gói thầu", None, "Không tìm thấy tên gói thầu trong thư bảo lãnh.", [])
+    # tên riêng: so từng chữ ở mọi chỗ nhắc tới
+    joined, where = pledge.join(doc)
+    team = [n for d in others if kind_of(d) == "lien_danh" for n in members(d)]
+    _named(k, "BL-THUHUONG", "Đúng tên đơn vị thụ hưởng", "chủ đầu tư", [p.chu_dau_tu], p.ev.get("chu_dau_tu"), joined, where, [company, *team],
+           k.find(r"(?:bên thụ hưởng|đơn vị thụ hưởng|bên nhận bảo lãnh)(?: ?\([^)\n]{0,40}\))? ?: ?(?P<v>[^\n]{3,200})"))
+    _named(k, "BL-TENGOI", "Đúng tên gói thầu", "hồ sơ mời thầu", [p.ten_goi], p.ev.get("ten_goi"), joined, where, [p.chu_dau_tu, company, *team],
+           k.find(r"gói thầu ?:? ?[“\"]?(?P<v>[^”\"\n]{5,220})"))
+    who = k.find(r"bên được bảo lãnh(?: ?\([^)\n]{0,40}\))?(?: là)? ?:? ?(?P<v>[^\n]{4,260})")
+    if company or team:
+        _named(k, "BL-NHATHAU", "Đúng tên nhà thầu", "hồ sơ năng lực" if not team else "thỏa thuận liên danh", team or [company], None, joined, where, [p.chu_dau_tu], who)
 
     # ngày ký
     m, ev = k.find(r"(?P<v>(?:ngày phát hành(?: bảo lãnh)?|ngày ký) ?: ?(?:ngày )?\d{1,2} ?(?:/|-|tháng) ?\d{1,2} ?(?:/|-|năm) ?\d{4})")
@@ -319,10 +353,6 @@ def check_jv(p: Package, doc: Document, gate: Gate, others: list[Document] = ())
     else:
         k.add("LD-CONGVIEC", "Nêu rõ công việc từng thành viên", None, "Người soát đối chiếu công việc với bảng giá dự thầu.", [])
     return k.items
-
-
-def _same(a: str, b: str) -> bool:
-    return fold(a) == fold(b)
 
 
 _ORG = re.compile(nfc(r"\b(?:Tổng\s+)?(?:Công\s+ty|CÔNG\s+TY|công\s+ty)\b"))
@@ -420,7 +450,7 @@ def check_bid(p: Package, docs: list[Document], gate: Gate, company: str = "") -
     for d in docs:
         k = kind_of(d)
         kinds.append(k)
-        items = fn[k](p, d, gate, docs) if k in fn else check_prices(p, d, gate, docs) if k == "bang_gia" else []
+        items = check_guarantee(p, d, gate, docs, company) if k == "bao_lanh" else fn[k](p, d, gate, docs) if k in fn else check_prices(p, d, gate, docs) if k == "bang_gia" else []
         items += (seen := traces(p, d, gate, known, authors))
         if k not in fn and k != "bang_gia" and not seen:
             items.append(Item("KHAC", "Nhận dạng tài liệu", "CAN_XEM", "Chỉ soi được dấu vết sao chép và chỗ chưa điền, không thấy điểm nào. Nội dung chuyên môn cần người đọc."))

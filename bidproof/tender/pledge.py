@@ -18,7 +18,7 @@ from .ingest import Document
 SAME = [(a.split(), b.split()) for a, b in (
     ("e hồ sơ dự thầu", "hsdt"), ("hồ sơ dự thầu", "hsdt"), ("e hsdt", "hsdt"), ("e hồ sơ mời thầu", "hsmt"), ("hồ sơ mời thầu", "hsmt"), ("e hsmt", "hsmt"),
     ("bên được bảo lãnh", "nhà thầu"), ("bên thụ hưởng", "chủ đầu tư"), ("bên nhận bảo lãnh", "chủ đầu tư"),
-    ("thỏa thuận khung", ""), ("thương thảo hợp đồng nếu có", ""), ("nghị định số", "nghị định"), ("luật đấu thầu số 22 2023 qh15", "luật đấu thầu"), ("điều 34 của", "điều 34"))]
+    ("thỏa thuận khung", ""), ("thương thảo hợp đồng nếu có", ""), ("nghị định số", "nghị định"), ("luật đấu thầu số 22 2023 qh15", "luật đấu thầu"), ("điều 34 của", "điều 34"), ("ký kết biên bản", "ký biên bản"))]
 TONE = str.maketrans({"\u2019": "'"})
 OLD = (("huỷ", "hủy"), ("uỷ", "ủy"), ("thoả", "thỏa"), ("hoá", "hóa"), ("toà", "tòa"))
 SMALL = {"của", "số", "theo", "tại", "về", "các", "này", "đó", "và", "đã", "thì", "là", "được"}      # thiếu các chữ này không làm hẹp cam kết
@@ -30,7 +30,7 @@ END = re.compile(r"\.\s+(?=[A-ZĐ])")
 @dc.dataclass
 class Gap:
     no: int                     # thứ tự cam kết trong mẫu
-    kind: str                   # THIEU_CHU | KHAC_CHU | KHAC_CACH_VIET
+    kind: str                   # THIEU_CHU | KHAC_CHU | CHU_PHU (không đổi nghĩa, vẫn ghi ra)
     official: str               # đoạn của mẫu, phần thiếu nằm trong [ ]
     text: str                   # chữ thiếu hoặc chữ khác
     at: tuple[int, int]         # vị trí trong toàn văn thư
@@ -84,9 +84,9 @@ def segments(text: str) -> list[tuple[int, int]]:
     return cuts
 
 
-def compare(doc: Document, form: str, day: dt.date | None) -> tuple[list[str], dict[int, float], list[Gap], list[tuple[int, int]]]:
+def compare(doc: Document, form: str, day: dt.date | None, talk: bool = False) -> tuple[list[str], dict[int, float], list[Gap], list[tuple[int, int]]]:
     """Trả về (cam kết của mẫu, độ khớp từng cam kết, các chỗ khác mẫu, vị trí trang)."""
-    lines = [re.sub(r"_+\s*\[[^\]]*\]|_{2,}", " ", re.sub(r"^\d\.\s*", "", x)).strip(" ;.") for x in wording(form, day) if re.match(r"\d\. ", x)]
+    lines = [re.sub(r"_+\s*\[[^\]]*\]|_{2,}", " ", re.sub(r"^\d\.\s*", "", x)).strip(" ;.") for x in wording(form, day, talk) if re.match(r"\d\. ", x)]
     text, at = join(doc)
     segs = [(a, b, tokens(text[a:b], a)) for a, b in segments(text)]
     want = [tokens(x) for x in lines]
@@ -99,31 +99,31 @@ def compare(doc: Document, form: str, day: dt.date | None) -> tuple[list[str], d
             continue
         score[i] = r
         used.add(j)
-        gaps += _gaps(i, lines[i], want[i], segs[j][2], sm, form)
+        gaps += _gaps(i, lines[i], want[i], segs[j][2], sm, "bất kỳ thành viên" in lines[i])
     return lines, score, sorted(gaps, key=lambda g: g.no), at
 
 
-def _gaps(i: int, line: str, t: list, s: list, sm: difflib.SequenceMatcher, form: str) -> list[Gap]:
+def _gaps(i: int, line: str, t: list, s: list, sm: difflib.SequenceMatcher, joint: bool) -> list[Gap]:
     out, words = [], [w for w, *_ in t]
     cut = next((k for k in range(len(words) - 1) if words[k:k + 2] == ["trừ", "trường"]), len(words))      # sau chữ “trừ trường hợp” là phần ngoại lệ
     for op, a1, a2, b1, b2 in sm.get_opcodes():
         if op == "equal":
             continue
         lost, got = words[a1:a2], [w for w, *_ in s[b1:b2]]
-        if form == "04B" and i == 6 and op == "insert":          # chỗ điền tên liên danh
+        if joint and op == "insert":          # chỗ điền tên liên danh, tên được so riêng ở names.py
             continue
-        if form == "04B" and i == 6 and set(lost) - SMALL:       # chữ mất nằm ngay cạnh tên liên danh
+        if joint and set(lost) - SMALL:       # chữ mất nằm ngay cạnh tên liên danh
             op = "delete"
         near = s[max(0, b1 - 4):b2 + 4] or s[:4]
         at = (near[0][1], near[-1][2])
         if op == "delete":
-            if set(lost) <= SMALL:
-                continue
             p, q = t[a1][1], t[a2 - 1][2]
             lead, tail = max(0, line.rfind(" ", 0, max(0, p - 22))), line.find(" ", q + 24)
-            out.append(Gap(i + 1, "THIEU_CHU" if a1 < cut else "KHAC_CHU", f"{line[lead:p].lstrip()}[{line[p:q]}]{line[q:tail if tail > 0 else None]}", line[p:q], at))
-        elif set(lost) | set(got) <= SMALL or (op == "insert" and all(w.isdigit() for w in got)):
+            out.append(Gap(i + 1, "CHU_PHU" if set(lost) <= SMALL else "THIEU_CHU" if a1 < cut else "KHAC_CHU", f"{line[lead:p].lstrip()}[{line[p:q]}]{line[q:tail if tail > 0 else None]}", line[p:q], at))
+        elif op == "insert" and all(w.isdigit() for w in got):
             continue
+        elif set(lost) | set(got) <= SMALL:
+            out.append(Gap(i + 1, "CHU_PHU", line[t[a1][1]:t[a2 - 1][2]] if lost else "", " ".join(got), at))
         else:
             out.append(Gap(i + 1, "KHAC_CHU", line[t[a1][1]:t[a2 - 1][2]] if lost else "", " ".join(got), at))
     return out

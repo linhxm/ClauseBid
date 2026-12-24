@@ -24,7 +24,7 @@ from . import agent, ask, bid, checks, compare, draft, extract, find, fit, inges
 
 NOTICE = {"ten_goi": "Tên gói thầu", "chu_dau_tu": "Chủ đầu tư", "loai": "Lĩnh vực", "gia": "Giá gói thầu",
           "phat_hanh": "Ngày phát hành HSMT", "dong_thau": "Thời điểm đóng thầu", "bao_dam": "Giá trị bảo đảm dự thầu",
-          "thoi_gian": "Thời gian thực hiện gói thầu"}
+          "thoi_gian": "Thời gian thực hiện gói thầu", "phuong_thuc": "Phương thức lựa chọn nhà thầu"}
 ORDER = {"CONFIRMED": 0, "REVIEW": 1, "UNCERTAIN": 2}
 
 
@@ -207,7 +207,7 @@ class Service:
         r = {"id": rid, "luc": dt.datetime.now().isoformat(timespec="seconds"), "tep": doc.name, "path": str(path),
              "sha256": doc.sha256, "tep_kem": [{"tep": d.name, "path": d.path, "sha256": d.sha256, "trang": len(d.pages)} for d in extra],
              "che_do": self.mode, "canh_bao": warn, "chua_doc": n_unread,
-             "goi": {k: getattr(p, k) for k in ("ten_goi", "chu_dau_tu", "loai", "gia", "dia_diem", "phat_hanh", "dong_thau", "thoi_gian")}
+             "goi": {k: getattr(p, k) for k in ("ten_goi", "chu_dau_tu", "loai", "gia", "dia_diem", "phat_hanh", "dong_thau", "thoi_gian", "mau", "tui")}
                     | {"suy_loai": p.suy_loai}, "phan": p.phan,
              "luat_ap_dung": self.laws.framework_at(p.phat_hanh) if p.phat_hanh else None,
              "han": checks.deadlines(p), "phat_hien": [c.as_dict() for c in claims], "thong_ke": stats,

@@ -7,6 +7,8 @@ from pathlib import Path
 
 import pytest
 
+from bidproof.core.budget import Budget
+from bidproof.core.gate import Gate
 from bidproof.core.textvi import fold
 from bidproof.tender import bid, extract, ingest, laws, matrix, pledge, template
 from bidproof.tender.draft import wording
@@ -93,6 +95,65 @@ def test_harmless_rewriting_is_not_an_error(road, tmp_path, change):
     f.write_text(change("BẢO LÃNH DỰ THẦU\nvi phạm trong các trường hợp sau đây:\n" + "\n".join(x for x in wording("04A", None) if re.match(r"\d\. ", x)) + "\nTrường hợp Nhà thầu trúng thầu, bảo lãnh hết hiệu lực."), encoding="utf-8")
     _, score, gaps, _ = pledge.compare(ingest.load(f), "04A", None)
     assert len(score) == 6 and not gaps, gaps
+
+
+BUYER, PACK, FIRM = "Ban Quản lý dự án xã Mẫu A", "Thi công xây dựng đường giao thông xã Mẫu A", "Công ty Xây dựng Mẫu"
+
+
+@pytest.mark.parametrize("code,name", [("BL-THUHUONG", BUYER), ("BL-TENGOI", PACK), ("BL-NHATHAU", FIRM)])
+def test_one_missing_word_in_a_name_is_an_error(svc, road, tmp_path, code, name):
+    """Thư ghi sai tên đơn vị thụ hưởng là không hợp lệ, nên không được bỏ qua chữ nào, kể cả chỗ nhắc lại phía sau."""
+    base = letter() + f"\nThư phát hành theo đề nghị của {FIRM} để nộp cho {BUYER}, gói thầu {PACK}."
+    w = name.split(" ")
+    for at in (base.index(name), base.rindex(name)):
+        for j in {0, len(w) // 2, len(w) - 1}:
+            _, x = check(svc, road, tmp_path, bl=base[:at] + " ".join(w[:j] + w[j + 1:]) + base[at + len(name):])
+            assert x[code]["status"] == "LOI" and w[j].lower() in x[code]["detail"].lower(), (at, w[j], x[code]["detail"])
+    _, x = check(svc, road, tmp_path, bl=base)
+    assert x[code]["status"] == "DAT"
+
+
+def test_name_details(svc, road, tmp_path):
+    """Sai dấu là lỗi; ghi thêm địa chỉ sau tên thì đúng theo mẫu; viết tắt thì để người xem; viết hoa không sao."""
+    st = lambda a, b: check(svc, road, tmp_path, bl=letter().replace(a, b))[1]          # noqa: E731
+    assert st(BUYER, BUYER.replace("dự án", "dự an"))["BL-THUHUONG"]["status"] == "LOI"
+    assert st(BUYER, BUYER + ", số 1 đường Mẫu, tỉnh Mẫu")["BL-THUHUONG"]["status"] == "DAT"
+    assert st(BUYER, "Ban QLDA xã Mẫu A")["BL-THUHUONG"]["status"] == "CAN_XEM"
+    assert st(FIRM, FIRM.upper())["BL-NHATHAU"]["status"] == "DAT"
+
+
+def test_small_words_are_reported_not_hidden(svc, road, tmp_path):
+    _, x = check(svc, road, tmp_path, bl=letter().replace("trúng thầu của Chủ đầu tư", "trúng thầu Chủ đầu tư"))
+    assert x["BL-CAMKET"]["status"] == "DAT" and "Khác chữ phụ" in x["BL-CAMKET"]["detail"] and "“của”" in x["BL-CAMKET"]["detail"]
+
+
+def test_negotiation_pledge_follows_the_bid_form(svc, road, tmp_path):
+    """Phụ lục I và II của TT 168/2026: gói hai túi hồ sơ và gói hỗn hợp phải có thêm cam kết về thương thảo hợp đồng."""
+    P = lambda **k: extract.Package(None, [], loai="xay_lap", **k)          # noqa: E731
+    new, old = dt.date(2026, 12, 1), dt.date(2026, 9, 1)
+    assert [P(mau=m, phat_hanh=new).thuong_thao for m in ("3A", "4A", "5A", "11A", "12A")] == [False] * 5
+    assert all(P(mau=m, phat_hanh=new).thuong_thao for m in ("3B", "7A", "8A", "9A", "10A", "11B", "12B")) and not P(mau="12B", phat_hanh=old).thuong_thao
+    assert P(tui=2).thuong_thao and P(tui=1, gop=True).thuong_thao and P(tui=1).thuong_thao is False and P().thuong_thao is None
+    for kind, n in (("04A", 6), ("04B", 7)):
+        for day in (old, new):
+            count = lambda t: [x for x in wording(kind, day, t) if re.match(r"\d\. ", x)]        # noqa: E731,B023
+            assert len(count(False)) == n and [x[0] for x in count(True)] == [str(i) for i in range(1, n + 2)] and "thương thảo" in count(True)[4]
+    svc.review(ROOT / "data/samples/01-road-a.pdf", PROF, road["id"], {"phuong_thuc": "Một giai đoạn hai túi hồ sơ"})
+    _, x = check(svc, road, tmp_path, bl=letter())
+    assert x["BL-CAMKET"]["status"] == "LOI" and "thương thảo hợp đồng" in x["BL-CAMKET"]["detail"] and "1 trên 7" in x["BL-CAMKET"]["detail"]
+    lines = [t for t in wording("04A", None, True) if re.match(r"\d\. ", t)]
+    good = letter()
+    a, b = good.index("1. Sau thời điểm"), good.index("Chúng tôi cam kết thanh toán vô")
+    _, x = check(svc, road, tmp_path, bl=good[:a] + "\n".join(lines) + "\n" + good[b:])
+    assert x["BL-CAMKET"]["status"] == "DAT" and "thương thảo" in x["BL-CAMKET"]["detail"]
+
+
+def test_unknown_method_is_sent_to_a_person(tmp_path):
+    f = tmp_path / "bl.txt"
+    f.write_text(letter(), encoding="utf-8")
+    p = extract.Package(ingest.load(ROOT / "data/samples/01-road-a.pdf"), [], phat_hanh=dt.date(2026, 12, 1), chu_dau_tu=BUYER, ten_goi=PACK)
+    x = {i.id: i for i in bid.check_guarantee(p, ingest.load(f), Gate(None, ingest.read_span, Budget(60, 5)))}["BL-CAMKET"]
+    assert x.status == "CAN_XEM" and "hai túi" in x.detail
 
 
 def test_the_missing_words_are_named_and_highlighted(svc, road):

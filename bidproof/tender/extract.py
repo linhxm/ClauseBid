@@ -37,6 +37,9 @@ class Package:
     dong_thau: dt.date | None = None
     thoi_gian: float | None = None  # thời gian thực hiện gói thầu, tính bằng tháng
     quoc_te: bool = False
+    mau: str = ""                   # số hiệu mẫu hồ sơ mời thầu, ví dụ 3B
+    tui: int = 0                    # một hay hai túi hồ sơ, 0 là chưa rõ
+    gop: bool = False               # gói hỗn hợp EPC, EP, EC, PC
     suy_loai: bool = False          # lĩnh vực suy từ tiêu đề mẫu hoặc tên gói, không phải do HSMT ghi rõ
     phan: list[dict] = dc.field(default_factory=list)           # các phần (lô) của gói chia phần
     reqs: list[Req] = dc.field(default_factory=list)
@@ -50,12 +53,29 @@ class Package:
     def files(self) -> list[Document]:
         return [self.doc, *self.more]
 
+    @property
+    def thuong_thao(self) -> bool | None:
+        """Thư bảo lãnh có phải ghi thêm cam kết về thương thảo hợp đồng không. None là hồ sơ chưa đủ căn cứ để biết.
+
+        Theo khoản 5 Điều 7 và Phụ lục I, II của TT 168/2026. Tệp mẫu gốc của TT 79/2025 cũng chia như vậy, trừ Mẫu 12B chỉ thêm từ 14/11/2026.
+        """
+        if self.mau in FORMS_PLAIN:
+            return False
+        if self.mau == "12B":
+            return self.phat_hanh is None or self.phat_hanh >= dt.date(2026, 11, 14)
+        if self.mau in FORMS_TALK or self.tui == 2 or self.gop:
+            return True
+        return False if self.tui == 1 and self.loai in ("xay_lap", "hang_hoa", "phi_tu_van") else None
+
     def find(self, kind: str) -> list[Req]:
         return [r for r in self.reqs if r.kind == kind]
 
     def one(self, kind: str) -> Req | None:
         return next(iter(self.find(kind)), None)
 
+
+FORMS_PLAIN = {"3A", "4A", "5A", "11A", "12A"}
+FORMS_TALK = {"3B", "4B", "5B", "7A", "7B", "8A", "8B", "9A", "9B", "10A", "10B", "11B", "12B"}
 
 LABELS = {
     "bao_dam_gia_tri": "Giá trị bảo đảm dự thầu", "bao_dam_ngay": "Hiệu lực bảo đảm dự thầu (ngày)",
@@ -147,7 +167,26 @@ def _fields(p: Package) -> None:
             break
     if p.loai == "khac":
         _guess_field(p)
+    _method(p)
     p.quoc_te = bool(grab("quoc_te", r"(?P<v>đấu thầu (?:rộng rãi )?quốc tế)", False))
+
+
+_COVER = re.compile(r"^[ \t]*mẫu số (?P<v>(?:3|4|5|7|8|9|10|11|12)[ab])\b", re.I | re.M)
+
+
+def _method(p: Package) -> None:
+    """Số hiệu mẫu hồ sơ ở trang bìa, số túi hồ sơ, gói hỗn hợp: ba điều quyết định bản mẫu bảo lãnh. Mẫu 04A trong Chương IV không phải số hiệu này."""
+    for doc in p.sources:
+        for pg in doc.pages[:2]:
+            top = "\n".join([x for x in pg.text.split("\n") if x.strip()][:6])
+            if not p.mau and (m := _COVER.search(top)) and (at := pg.text.find(m[0].strip())) >= 0:
+                p.mau, p.ev["mau"] = m["v"].upper(), doc.span(pg.no, at, at + len(m[0].strip()), "Mẫu hồ sơ")
+        for pg in doc.pages if not p.tui else ():
+            if (m := rx(r"(?P<v>(?:một|hai) giai đoạn,? (?P<n>một|hai) túi hồ sơ)").search(pg.text)):
+                p.tui, p.ev["tui"] = {"một": 1, "hai": 2}[m["n"].lower()], doc.span(pg.no, m.start("v"), m.end("v"), "Phương thức")
+                break
+    cover = " ".join([p.ten_goi, *(pg.text[:400] for pg in p.doc.pages[:1])])
+    p.gop = bool(re.search(r"\bEPC\b|\((?:EP|EC|PC)\)", cover) or rx(r"thiết kế,? cung cấp hàng h(?:óa|oá)|thiết kế và xây lắp|cung cấp hàng h(?:óa|oá) và xây lắp").search(cover))
 
 
 # Lĩnh vực: tiêu đề mẫu hồ sơ nói rõ nhất, sau đó mới tới động từ mở đầu tên gói.
