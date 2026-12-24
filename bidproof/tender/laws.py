@@ -7,6 +7,7 @@ import difflib
 import json
 import re
 import threading
+from functools import lru_cache
 from pathlib import Path
 
 import yaml
@@ -84,6 +85,18 @@ class LawTable:
         """Luật Đấu thầu áp dụng cho HSMT phát hành ngày `day` (Điều 59.1.b Luật 60/2026: gói đã
         phát hành trước ngày hiệu lực thì tiếp tục theo Luật 22/2023)."""
         return "60/2026/QH16" if day >= dt.date(2027, 3, 1) else "22/2023/QH15"
+
+
+@lru_cache(maxsize=1)
+def _forms() -> list[tuple[dt.date, str]]:
+    x = LawTable.load().get("79/2025/TT-BTC")
+    return sorted([(x.tu, x.id), *((s["tu"], s["id"]) for s in x.sua_boi if "04A" in s.get("mau", ()))])
+
+
+def guarantee_form(day: dt.date) -> tuple[str, dt.date, set[str]]:
+    """Mẫu bảo lãnh dự thầu áp dụng cho HSMT phát hành ngày `day`: (thông tư, ngày bắt đầu, các thông tư đã cũ)."""
+    past = [x for x in _forms() if x[0] <= day] or _forms()[:1]
+    return past[-1][1], past[-1][0], {i for _, i in past[:-1]}
 
 
 # ---------- tìm trong toàn văn ----------

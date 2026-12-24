@@ -61,9 +61,10 @@ van_ban:
     tu: 2025-08-04
     sua_boi:
       - {id: 134/2026/TT-BTC, tu: 2026-09-09, mau: ["04A", "04B"]}
+      - {id: 168/2026/TT-BTC, tu: 2026-11-14, mau: ["04A", "04B"]}
     nguon: https://baodauthau.vn/thong-tu-1342026tt-btc-mot-so-goi-thau-chua-cap-nhat-quy-dinh-moi-post209324.html
     kiem: 2026-12-23
-    ghi_chu: Mẫu bảo lãnh dự thầu được sửa bởi TT 134/2026.
+    ghi_chu: Mẫu bảo lãnh dự thầu được sửa bởi TT 134/2026, sau đó bởi TT 168/2026.
   - id: 80/2025/TT-BTC
     ten: Thông tư về mẫu hồ sơ yêu cầu (cũ)
     tu: 2025-08-08
@@ -77,6 +78,18 @@ van_ban:
     nguon: https://baodauthau.vn/ban-hanh-thong-tu-1342026tt-btc-so-hoa-quy-trinh-thu-tuc-chi-dinh-thau-post207080.html
     kiem: 2026-12-23
     ghi_chu: Chưa đọc được điều khoản chuyển tiếp của thông tư; công cụ áp dụng theo ngày phát hành HSMT.
+  - id: 374/2026/NĐ-CP
+    ten: Nghị định hướng dẫn đấu thầu theo các hiệp định thương mại tự do
+    tu: 2026-09-30
+    nguon: https://mcdn.thuvienphapluat.vn/uploads/tintuc/2026/11/18/Th%C3%B4ng-t%C6%B0-168-2026-TT-BTC.pdf
+    kiem:
+    ghi_chu: Mới thấy qua phần căn cứ của TT 168/2026, chưa mở văn bản gốc. Chưa dùng làm căn cứ cho luật kiểm nào.
+  - id: 168/2026/TT-BTC
+    ten: Thông tư về mẫu hồ sơ gói thầu theo hiệp định thương mại, sửa mẫu bảo lãnh dự thầu
+    tu: 2026-11-14
+    nguon: https://mcdn.thuvienphapluat.vn/uploads/tintuc/2026/11/18/Th%C3%B4ng-t%C6%B0-168-2026-TT-BTC.pdf
+    kiem: 2026-12-24
+    ghi_chu: Điểm a và b khoản 5 Điều 7 sửa Mẫu số 04A, 04B ban hành kèm TT 79/2025, nên áp dụng cho cả gói thông thường. Hệ thống mạng đấu thầu quốc gia cập nhật biểu mẫu từ 21/11/2026.
   - id: 50/2014/QH13
     ten: Luật Xây dựng 2014 (cũ)
     tu: 2015-01-01

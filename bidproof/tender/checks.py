@@ -10,7 +10,7 @@ from ..core.gate import Gate
 from ..core.ledger import Claim
 from ..core.textvi import fmt_date, fmt_money, rx, workdays_before
 from .extract import LABELS, Package
-from .laws import CITE, ROOT, LawTable, norm_id
+from .laws import CITE, ROOT, LawTable, guarantee_form, norm_id
 
 ND214 = {"van_ban_id": "214/2025/NĐ-CP"}
 GUAR_FORM = rx(r"(?:mẫu (?:số )?0?4 ?[ab]\b|bảo lãnh dự thầu|bảo đảm dự thầu)")
@@ -37,6 +37,7 @@ def run_checks(p: Package, laws: LawTable, gate: Gate) -> list[Claim]:
     # D1 và D2: văn bản viện dẫn tại ngày phát hành
     if p.phat_hanh:
         seen = set()
+        new, since, old = guarantee_form(p.phat_hanh)
         for c in p.clauses:
             for m in CITE.finditer(c.text):
                 id_ = norm_id(m)
@@ -54,18 +55,14 @@ def run_checks(p: Package, laws: LawTable, gate: Gate) -> list[Claim]:
                         f"Thay viện dẫn {id_} bằng {law.thay_boi} và rà lại nội dung yêu cầu theo văn bản mới.",
                         f"Hồ sơ mời thầu viện dẫn {id_} đã hết hiệu lực. Nhà thầu áp dụng yêu cầu theo văn bản nào?",
                         verified=bool(law.kiem))
-                if id_ == "79/2025/TT-BTC" and st == "AMENDED" and "mau" not in seen \
-                        and GUAR_FORM.search(c.text) and not any(
-                            x and norm_id(x) == "134/2026/TT-BTC" for d in p.files for pg in d.pages for x in CITE.finditer(pg.text)):
+                if id_ in old and "mau" not in seen and GUAR_FORM.search(c.text) and not any(
+                        x and norm_id(x) == new for d in p.files for pg in d.pages for x in CITE.finditer(pg.text)):
                     seen.add("mau")
                     add("D2-MAUBAOLANH", "Dùng mẫu bảo lãnh dự thầu đã bị sửa",
-                        f"HSMT phát hành {fmt_date(p.phat_hanh)} dẫn mẫu bảo lãnh dự thầu của 79/2025/TT-BTC, trong khi "
-                        "134/2026/TT-BTC đã sửa mẫu này từ 09/09/2026",
-                        [ev], {"van_ban_id": "134/2026/TT-BTC", "trich": "sửa đổi, bổ sung Mẫu số 04A",
-                               "nguon": laws.get("134/2026/TT-BTC").nguon},
-                        "Thay bằng mẫu bảo lãnh dự thầu theo 134/2026/TT-BTC.",
-                        "Nhà thầu phải dùng mẫu bảo lãnh dự thầu theo 79/2025/TT-BTC hay theo 134/2026/TT-BTC?",
-                        verified=bool(laws.get("134/2026/TT-BTC").kiem))
+                        f"HSMT phát hành {fmt_date(p.phat_hanh)} dẫn mẫu bảo lãnh dự thầu của {id_}, trong khi {new} đã sửa mẫu này từ {fmt_date(since)}",
+                        [ev], {"van_ban_id": new, "trich": "sửa đổi, bổ sung Mẫu số 04A", "nguon": laws.get(new).nguon},
+                        f"Thay bằng mẫu bảo lãnh dự thầu theo {new}.", f"Nhà thầu phải dùng mẫu bảo lãnh dự thầu theo {id_} hay theo {new}?",
+                        verified=bool(laws.get(new).kiem))
 
     # D3: thời gian chuẩn bị HSDT tối thiểu (điểm a khoản 2 Điều 28 NĐ 214/2025)
     if p.phat_hanh and p.dong_thau and p.phat_hanh >= dt.date(2025, 8, 4) and p.loai != "tu_van":

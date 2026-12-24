@@ -18,7 +18,7 @@ from ..core.textvi import (DATE, MONEY, date_value, fmt_date, fmt_money, fold, m
 from .extract import Package
 from .ingest import Document
 from . import boq
-from .laws import CITE, norm_id
+from .laws import CITE, guarantee_form, norm_id
 
 CAN_CU = {"van_ban_id": "214/2025/NĐ-CP", "dieu": "26", "khoan": "3"}
 MAU_04 = {"van_ban_id": "79/2025/TT-BTC", "mau": "04A", "trich": "Trường hợp bảo lãnh dự thầu thiếu một hoặc một số nội dung cam kết nêu trên thì bị coi là điều kiện gây bất lợi cho Chủ đầu tư"}
@@ -239,14 +239,14 @@ def check_guarantee(p: Package, doc: Document, gate: Gate, others: list[Document
               [doc.span(1, 0, min(80, len(doc.pages[0].text)), doc.name)], "Yêu cầu ngân hàng ghi đúng câu của mẫu.", MAU_04)
 
     # phiên bản mẫu
-    if p.phat_hanh and p.phat_hanh >= dt.date(2026, 9, 9):
+    if p.phat_hanh:
+        new, since, old = guarantee_form(p.phat_hanh)
         for pg in doc.pages:
             ids = {norm_id(x): x for x in CITE.finditer(pg.text)}
-            if "79/2025/TT-BTC" in ids and "134/2026/TT-BTC" not in ids:
-                x = ids["79/2025/TT-BTC"]
+            if new not in ids and (x := next((ids[i] for i in old if i in ids), None)):
                 k.add("BL-MAU", "Dùng mẫu bảo lãnh còn áp dụng", False,
-                      "Thư dẫn mẫu theo 79/2025/TT-BTC; HSMT phát hành từ 09/09/2026 phải theo mẫu đã sửa bởi 134/2026/TT-BTC.",
-                      [doc.span(pg.no, x.start(), x.end(), doc.name)], "Phát hành lại theo mẫu của 134/2026/TT-BTC.")
+                      f"Thư dẫn mẫu theo {norm_id(x)}; HSMT phát hành từ {fmt_date(since)} phải theo mẫu đã sửa bởi {new}.",
+                      [doc.span(pg.no, x.start(), x.end(), doc.name)], f"Phát hành lại theo mẫu của {new}.")
 
     has_sign = rx(r"(?:ký tên|đã ký|chữ ký|đại diện hợp pháp của (?:ngân hàng|bên bảo lãnh))").search(full)
     k.add("BL-CHUKY", "Có chữ ký hợp lệ", None,

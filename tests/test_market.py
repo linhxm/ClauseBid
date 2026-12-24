@@ -163,7 +163,7 @@ def test_drafted_letter_passes_our_own_check(svc, tmp_path, kind, ally, n):
 
 
 def test_draft_keeps_official_wording():
-    src = json.loads(draft.FILE.read_text(encoding="utf-8"))["04A"]["dong"]
+    src = json.loads(draft.FILE.read_text(encoding="utf-8"))["04A-168"]["dong"]
     out = ["".join(t for t, _ in runs) for runs in draft.fill("04A", {})]
     assert len(out) == len(src) and [x for x in src if "_" not in x and "(" not in x] == [o for x, o in zip(src, out) if "_" not in x and "(" not in x]
 

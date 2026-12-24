@@ -21,13 +21,13 @@ def moved(t: str) -> str:
                   + dt.timedelta(days=SHIFT)).strftime("%d/%m/%Y"), t)
 
 
-def pdf(path: Path, pages: list[str]):
+def pdf(path: Path, pages: list[str], size: int = 12):
     d = pymupdf.open()
     for i, t in enumerate(map(moved, pages), 1):
         pg = d.new_page()
         html = "".join(f"<h3>{x[2:]}</h3>" if x.startswith("# ") else f"<p>{x}</p>" for x in t.strip().split("\n") if x.strip())
         spare, _ = pg.insert_htmlbox(pymupdf.Rect(56, 62, 540, 780), html,
-                                     css="*{font-family:serif;font-size:12px;line-height:1.45} h3{font-size:14px}")
+                                     css=f"*{{font-family:serif;font-size:{size}px;line-height:1.45}} h3{{font-size:14px}}")
         assert spare >= 0, f"tràn trang {path.name} {i}"
         pg.insert_htmlbox(pymupdf.Rect(56, 30, 540, 50), f"<p style='font-size:8px;color:#999'>{WM}, trang {i}</p>")
     d.subset_fonts()
@@ -39,7 +39,7 @@ def head(goi, cdt, loai, gia, dd, ph, dt_):
             f"Địa điểm thực hiện: {dd}\nNgày phát hành HSMT: {ph}\nThời điểm đóng thầu: 09 giờ 00, ngày {dt_}\n")
 
 
-def ch1(gtri, bl, hsdt, tt="Thông tư số 134/2026/TT-BTC", mau="Mẫu số 04A"):
+def ch1(gtri, bl, hsdt, tt="Thông tư số 168/2026/TT-BTC", mau="Mẫu số 04A"):
     return ("# Chương I: Chỉ dẫn nhà thầu\n"
             "Mục 1. Căn cứ pháp lý\nGói thầu thực hiện theo Luật Đấu thầu số 22/2023/QH15 và Nghị định số 214/2025/NĐ-CP.\n"
             "Mục 2. Tư cách hợp lệ\nNhà thầu hạch toán tài chính độc lập, không đang trong thời gian bị cấm tham dự thầu.\n"
@@ -100,23 +100,20 @@ S["05-bridge-e"] = [
     "Mục 3. Nhân sự\nNhà thầu bố trí tối thiểu 01 chỉ huy trưởng; tối thiểu 03 kỹ sư cầu đường.\n"]
 
 
-PLEDGE = ("khi nhận được văn bản thông báo từ Bên thụ hưởng về vi phạm của nhà thầu trong các trường hợp sau đây:\n"
-          "1. Sau thời điểm đóng thầu và trong thời gian có hiệu lực của hồ sơ dự thầu, nhà thầu có văn bản rút hồ sơ dự thầu hoặc từ chối thực hiện một hoặc các công việc đã đề xuất;\n"
-          "2. Nhà thầu có hành vi vi phạm quy định tại Điều 16 của Luật Đấu thầu hoặc vi phạm pháp luật về đấu thầu dẫn đến phải hủy thầu;\n"
-          "3. Nhà thầu không thực hiện biện pháp bảo đảm thực hiện hợp đồng theo quy định tại Điều 68 của Luật Đấu thầu;\n"
-          "4. Nhà thầu không tiến hành hoặc từ chối đối chiếu tài liệu trong thời hạn 05 ngày làm việc, trừ trường hợp bất khả kháng;\n"
-          "5. Nhà thầu không tiến hành hoặc từ chối hoàn thiện hợp đồng trong thời hạn 10 ngày kể từ ngày nhận được thông báo trúng thầu;\n"
-          "6. Nhà thầu không tiến hành hoặc từ chối ký kết hợp đồng trong thời hạn 10 ngày kể từ ngày hoàn thiện hợp đồng.\n")
+# Nguyên văn sáu cam kết của Mẫu số 04A theo Thông tư 168/2026/TT-BTC
+FORM = [x for x in json.loads((HERE / "templates" / "drafts.json").read_text(encoding="utf-8"))["04A-168"]["dong"]]
+PLEDGE = "khi nhận được văn bản thông báo từ Bên thụ hưởng về vi phạm của nhà thầu trong các trường hợp sau đây:\n" + "\n".join(x for x in FORM if re.match(r"\d\. ", x)) + "\n"
+PAY = "Chúng tôi cam kết thanh toán vô điều kiện, không hủy ngang cho Chủ đầu tư bất cứ khoản tiền nào trong giới hạn số tiền bảo lãnh nêu trên khi có yêu cầu bồi thường của Chủ đầu tư."
 
 
 def letter(so="2.500.000.000 đồng", chu="Hai tỷ năm trăm triệu đồng", ngay=150, thu="Ban Quản lý dự án xã Mẫu A",
-           goi="Thi công xây dựng đường giao thông xã Mẫu A", ky="28/12/2026", tt="134/2026/TT-BTC", them="", cam_ket=PLEDGE):
+           goi="Thi công xây dựng đường giao thông xã Mẫu A", ky="28/12/2026", tt="168/2026/TT-BTC", them="", cam_ket=PLEDGE, tra=PAY):
     return ["# BẢO LÃNH DỰ THẦU\n"
             f"Theo mẫu ban hành kèm Thông tư {tt}\nSố: BL-MAU-001\nNgày phát hành bảo lãnh: {ky}\n"
             f"Bên bảo lãnh: Ngân hàng Mẫu Việt\nBên thụ hưởng: {thu}\nBên được bảo lãnh: Công ty Xây dựng Mẫu\nTên gói thầu: {goi}\n"
             f"Chúng tôi cam kết bảo lãnh cho nhà thầu tham dự thầu gói thầu này bằng một khoản tiền là {so} (bằng chữ: {chu}).\n"
             f"Bảo lãnh này có hiệu lực {ngay} ngày, kể từ ngày 08/01/2027.\n"
-            f"Chúng tôi cam kết thanh toán vô điều kiện, không hủy ngang cho Bên thụ hưởng số tiền tối đa là {so} (bằng chữ: {chu}) {cam_ket}{them}\n"
+            f"Theo yêu cầu của nhà thầu, chúng tôi cam kết sẽ thanh toán cho Bên thụ hưởng một khoản tiền là {so} (bằng chữ: {chu}) {cam_ket}{them}{tra}\n"
             "Đại diện hợp pháp của ngân hàng (ký tên, đóng dấu)\n"]
 
 
@@ -129,7 +126,7 @@ B = {
     "guarantee-low-value": letter(so="2.000.000.000 đồng", chu="Hai tỷ đồng"),
     "guarantee-signed-early": letter(ky="01/12/2026"),
     "guarantee-outdated-form": letter(tt="79/2025/TT-BTC"),
-    "guarantee-conditional": letter(them="Bên bảo lãnh chỉ thanh toán sau khi nhận được sự đồng ý của bên được bảo lãnh."),
+    "guarantee-conditional": letter(them="Bên bảo lãnh chỉ thanh toán sau khi nhận được sự đồng ý của bên được bảo lãnh. "),
     "guarantee-missing-pledge": letter(cam_ket=PLEDGE.replace(PLEDGE.split("\n")[4] + "\n", "").replace(PLEDGE.split("\n")[6] + "\n", "")),
     "bid-form": ["# ĐƠN DỰ THẦU\nNgày: 30/12/2026\nTên gói thầu: Thi công xây dựng đường giao thông xã Mẫu A\n"
                     "Kính gửi: Ban Quản lý dự án xã Mẫu A\nHồ sơ dự thầu này có hiệu lực trong thời gian 120 ngày, kể từ ngày có thời điểm đóng thầu.\n"],
@@ -212,7 +209,7 @@ if __name__ == "__main__":
     for n, pages in S.items():
         pdf(HERE / "samples" / f"{n}.pdf", pages)
     for n, pages in B.items():
-        pdf(HERE / "bids" / f"{n}.pdf", pages)
+        pdf(HERE / "bids" / f"{n}.pdf", pages, 11)
     (HERE / "profiles" / "sample-company.json").write_text(json.dumps(PROFILE, ensure_ascii=False, indent=1), encoding="utf-8")
     extra(HERE / "extra")
     print(len(S), "HSMT,", len(B), "tệp hồ sơ dự thầu")
