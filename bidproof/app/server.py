@@ -407,6 +407,11 @@ def remove(rid: str):
 def history(rid: str):
     fetch(rid)
     return svc.history(rid)
+@app.get("/api/reports/{rid}/bank.docx")
+async def bank_file(rid: str):
+    r = fetch(rid)
+    data = await guarded(lambda: report.bank_docx(r, svc.desk(rid).p, profile()["ten"]))
+    return Response(data, media_type="application/vnd.openxmlformats-officedocument.wordprocessingml.document", headers={"Content-Disposition": "attachment; filename=bank-guarantee-request.docx"})
 
 
 @app.post("/api/reports/{rid}/rerun", dependencies=[need("package.write")])
