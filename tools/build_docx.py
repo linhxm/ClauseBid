@@ -1,8 +1,8 @@
 """Dựng bản đề xuất song ngữ thành một tệp Word, và xuất PDF nếu máy có Microsoft Word.
 
-    python tools/build_docx.py docs/ClauseBid-Proposal.docx docs/ClauseBid-Proposal.md docs/ClauseBid-Proposal-EN.md
+    python tools/build_docx.py docs/ClauseBid-Proposal.docx docs/ClauseBid-Proposal-EN.md docs/ClauseBid-Proposal.md
 
-Mỗi ngôn ngữ mở đầu bằng trang bìa, trang mục lục, rồi vào nội dung. Mẫu: Times New Roman, đen trắng (trừ bìa), bảng kẻ mảnh, chữ đậm chỉ ở đề mục và hàng đầu bảng. Hình SVG được chuyển thành ảnh bằng Chrome hoặc Edge.
+Tệp ghi trước trong lệnh nằm ở phần đầu. Mỗi ngôn ngữ mở đầu bằng trang bìa, trang mục lục, rồi vào nội dung. Mẫu: Times New Roman, đen trắng (trừ bìa), bảng kẻ mảnh, chữ đậm chỉ ở đề mục và hàng đầu bảng. Hình SVG được chuyển thành ảnh bằng Chrome hoặc Edge.
 """
 import os
 import re
@@ -30,7 +30,7 @@ BROWSERS = [os.getenv("CHROME", ""), r"C:\Program Files\Google\Chrome\Applicatio
 FONT, WIDE, GREY = "Times New Roman", 165, RGBColor(0x55, 0x55, 0x55)
 SIZE = {"screen-find": 100, "screen-bid-check": 100, "screen-review": 112, "screen-price": 84, "agent-loop": 146, "gate": 146, "architecture": 146, "plan": 150}  # thu nhỏ để các hình của cùng một bước nằm chung trang
 WHITE, SOFT = RGBColor(0xFF, 0xFF, 0xFF), RGBColor(0xCB, 0xD3, 0xDD)  # chữ trên nền bìa
-TOC, PART2 = {"vi": "Mục lục", "en": "Contents"}, "Part 2: English version"
+TOC, PART2 = {"vi": "Mục lục", "en": "Contents"}, {"vi": "Part 2: Vietnamese version", "en": "Phần 2: Bản tiếng Anh"}  # dòng dẫn ở mục lục phần đầu, theo ngôn ngữ của phần sau
 
 
 def el(tag: str, **a):
@@ -38,6 +38,10 @@ def el(tag: str, **a):
     for k, v in a.items():
         x.set(qn("w:" + k), str(v))
     return x
+
+
+def language(src: Path) -> str:
+    return "en" if src.stem.endswith("-EN") else "vi"
 
 
 def picture(src: Path, tmp: Path) -> Path:
@@ -171,7 +175,7 @@ class Book:
         self.pages[name] = num
         return p
 
-    def contents(self, heads: list[tuple[int, str]], lang: str):
+    def contents(self, heads: list[tuple[int, str]], lang: str, after: str):
         p = self.d.add_paragraph()
         p.paragraph_format.space_after = Pt(8)
         r = p.add_run(TOC[lang])
@@ -188,8 +192,8 @@ class Book:
         r = el("w:r")
         r.append(el("w:fldChar", fldCharType="end"))
         rows[-1]._p.append(r)
-        if lang == "vi":
-            self.entry(1, PART2, "part_en").paragraph_format.space_before = Pt(20)
+        if after:
+            self.entry(1, PART2[after], f"part_{after}").paragraph_format.space_before = Pt(20)
 
     def fill_pages(self, outline: list):
         """Ghi số trang thật (lấy từ PDF do Word xuất) vào mục lục, để mở tệp ra là đúng ngay."""
@@ -197,7 +201,8 @@ class Book:
         assert len(names) == len(outline), (len(names), len(outline))
         for n, (_, _, page) in zip(names, outline):
             self.pages[n].text = str(page)
-        self.pages["part_en"].text = str(int(self.pages["toc_en_0"].text) - 2)
+        for n in [n for n in self.pages if n.startswith("part_")]:
+            self.pages[n].text = str(int(self.pages[f"toc_{n[5:]}_0"].text) - 2)
 
     # ---- chữ trong dòng ----
     def link(self, p, href: str, text: str, size=None):
@@ -309,8 +314,8 @@ class Book:
         return parse_xml('<a:ln xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" w="6350"><a:solidFill><a:srgbClr val="8C8C8C"/></a:solidFill></a:ln>')
 
     # ---- cả bài ----
-    def add(self, src: Path, first: bool):
-        lang = "en" if src.stem.endswith("-EN") else "vi"
+    def add(self, src: Path, first: bool, after: str = ""):
+        lang = language(src)
         text = src.read_text(encoding="utf-8")
         head, body = text.split("\n## ", 1)
         if not first:
@@ -321,7 +326,7 @@ class Book:
         toks, i, kind = MarkdownIt("commonmark").enable("table").parse("## " + body), 0, ""
         quote = refs = False
         n = at = 0
-        self.contents([(1 if t.tag == "h2" else 2, toks[k + 1].content) for k, t in enumerate(toks) if t.type == "heading_open"], lang)
+        self.contents([(1 if t.tag == "h2" else 2, toks[k + 1].content) for k, t in enumerate(toks) if t.type == "heading_open"], lang, after)
         while i < len(toks):
             t = toks[i]
             if t.type == "heading_open":
@@ -392,9 +397,9 @@ def main() -> None:
         with ThreadPoolExecutor(3) as pool:
             list(pool.map(lambda f: picture(f, Path(d)), sorted(svg)))
         for i, x in enumerate(parts):
-            b.add(x, i == 0)
+            b.add(x, i == 0, language(parts[1]) if i == 0 and len(parts) > 1 else "")
         c = b.d.core_properties
-        c.title, c.author, c.language, c.comments = "ClauseBid Proposal", "Nguyễn Văn Linh, Nguyễn Minh Nhật", "vi-VN", ""
+        c.title, c.author, c.language, c.comments = "ClauseBid Proposal", "Nguyễn Văn Linh, Nguyễn Minh Nhật", {"vi": "vi-VN", "en": "en-US"}[language(parts[0])], ""
         b.d.save(out)
     print(f"Đã ghi {out.name}")
     if os.name == "nt":

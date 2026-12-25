@@ -175,7 +175,7 @@ Dựng lại bản đề xuất (cần Chrome hoặc Edge; có Microsoft Word th
 
 ```powershell
 .venv\Scripts\python tools\build_figures.py
-.venv\Scripts\python tools\build_docx.py docs\ClauseBid-Proposal.docx docs\ClauseBid-Proposal.md docs\ClauseBid-Proposal-EN.md
+.venv\Scripts\python tools\build_docx.py docs\ClauseBid-Proposal.docx docs\ClauseBid-Proposal-EN.md docs\ClauseBid-Proposal.md
 ```
 
 ## Đưa lên máy chủ
