@@ -173,6 +173,9 @@ label.f{display:block;color:var(--mut);font-size:var(--t4)}label.f>input,label.f
 /* Biểu đồ thanh, kế hoạch */
 .bars{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:7px}.bars li{display:grid;grid-template-columns:var(--lab,116px) minmax(60px,1fr) auto;gap:10px;align-items:center}.bars .track{height:12px;border-left:1px solid var(--line-d)}.bars i{display:block;height:12px;background:var(--pri);border-radius:0}.bars li:hover i{background:var(--pri-d)}.bars .num{min-width:28px}
 .gantt{list-style:none;margin:0;padding:0}.gantt li{display:grid;grid-template-columns:minmax(200px,1fr) minmax(200px,1.3fr) 150px;gap:20px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}.gantt .axis{border:0;padding-top:4px}.lane{position:relative;height:12px}.lane span{position:absolute;top:0;height:12px;background:var(--line-d)}.gantt .on .lane span{background:var(--pri)}.lane i{position:absolute;font-style:normal;font-size:var(--t4);color:var(--mut);transform:translateX(-50%)}
+/* Phương án giá chào */
+.offer{display:grid;grid-template-columns:minmax(200px,320px) minmax(150px,200px) auto;gap:12px 20px;align-items:start;justify-content:start;padding:14px 0 10px}.offer .btn{margin-top:22px}.offer~.note{margin:4px 0 10px}.offer~p{margin-top:10px}tr.on{background:var(--side)}tr.on td{background:none}
+@media(max-width:620px){.offer{grid-template-columns:1fr}.offer .btn{margin-top:0}}
 @media(max-width:900px){.gantt li{grid-template-columns:1fr}.gantt .right{text-align:left}.gantt .axis{display:none}}
 
 /* Trang ảnh: ô chữ trái, ảnh gốc chiếm phần còn lại */

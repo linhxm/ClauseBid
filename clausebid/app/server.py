@@ -670,6 +670,19 @@ async def forecast(rid: str):
     return await guarded(svc.forecast, rid, profile()["ten"])
 
 
+class Quote(BaseModel):
+    gia_von: str = Field(max_length=40)
+    lai: float = Field(5, ge=0, lt=100)
+
+
+@app.post("/api/reports/{rid}/quote", dependencies=[need("package.write")])
+async def quote(rid: str, d: Quote):
+    fetch(rid)
+    if not (cost := market.money(d.gia_von)):
+        raise HTTPException(422, "Giá vốn chưa đọc được, hãy nhập số đồng hoặc như “105 tỷ”")
+    return await guarded(svc.quote, rid, cost, d.lai)
+
+
 # ---------- hỏi hồ sơ ----------
 @app.get("/api/reports/{rid}/ask")
 async def ask_package(rid: str, q: str):

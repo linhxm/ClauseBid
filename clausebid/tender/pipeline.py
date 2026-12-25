@@ -263,6 +263,10 @@ class Service:
         r = self.get(rid)
         return market.forecast(self.awards(), r["goi"], market.key(company))
 
+    def quote(self, rid: str, cost: int, margin: float) -> dict:
+        """Không lưu và không ghi nhật ký: giá vốn là bí mật của công ty."""
+        return market.quote(self.awards(), self.get(rid)["goi"], cost, margin)
+
     def portfolio(self, profile: dict, skip: set[str]) -> dict:
         return plan.portfolio(self.all(), profile, dt.date.today(), skip)
 

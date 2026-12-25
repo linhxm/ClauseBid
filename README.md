@@ -40,7 +40,7 @@ So nghĩa bằng AI khi chưa có khóa VNPT (không bắt buộc, tải khoản
 4. Thẻ **Hồ sơ dự thầu**: thử các mẫu thư bảo lãnh. Hai mẫu dựng lại vụ thật báo đã nêu: thiếu hai chữ “hoặc không” (Vĩnh Long) và thiếu câu cam kết cuối (Phú Thọ).
 5. Vẫn ở thẻ đó, bấm **Chọn tệp** và tải `data/extra/guarantee-photo.jpg`. Thẻ **Trang ảnh** hiện ra để chép chữ từ ảnh.
 6. Vẫn ở thẻ đó, thử mẫu bảng giá có lỗi, rồi tải thư bảo lãnh soạn sẵn bản Word ở cuối trang.
-7. Thẻ **Đối thủ và giá**: ai từng trúng gói giống thế này, mức giảm thường gặp, dự báo đã đúng bao nhiêu lần.
+7. Thẻ **Đối thủ và giá**: ai từng trúng gói giống thế này, mức giảm thường gặp, dự báo đã đúng bao nhiêu lần. Nhập giá vốn và lãi tối thiểu ở mục **Phương án giá chào** để xem giá sàn và lãi còn lại ở từng mức giảm.
 8. Thẻ **Tổng quan**, nạp bản sửa đổi `data/extra/road-a-revised.pdf`. Thẻ **Bản sửa đổi** chỉ ra từng câu và con số đổi.
 9. **Kế hoạch**: lịch lùi từ ngày đóng thầu, các gói dùng trùng nhân sự hoặc thiết bị.
 10. Với hồ sơ thật: thêm gói từ `data/public/vista-phanmem.pdf` (171 trang), mở **Đọc nhanh** và **Soát HSMT**.
@@ -61,7 +61,7 @@ Với hồ sơ thật, điền ngày phát hành và ngày đóng thầu ở th�
 | Bản sửa đổi, Trang ảnh | Chỉ hiện khi gói có |
 | Soát HSMT | Phát hiện cạnh trang gốc, căn cứ còn hiệu lực đúng ngày phát hành |
 | Bảng đáp ứng | Mọi yêu cầu so với hồ sơ năng lực, đánh dấu từng việc, tải Excel |
-| Đối thủ và giá | Nhà thầu có thể gặp, khoảng giảm giá, các gói tương tự kèm link bài báo |
+| Đối thủ và giá | Nhà thầu có thể gặp, khoảng giảm giá, phương án giá chào theo giá vốn, các gói tương tự kèm link bài báo |
 | Đề nghị làm rõ | Văn bản Word gửi chủ đầu tư |
 | Hồ sơ dự thầu | So từng chữ thư bảo lãnh với mẫu đang có hiệu lực; kiểm đơn, liên danh, bảng giá; soạn thư bảo lãnh, giấy ủy quyền và văn bản đề nghị ngân hàng phát hành lại |
 | Kế hoạch | Lịch lùi, trùng nguồn lực giữa các gói, tổ hợp gói nên làm, xuất lịch `.ics` |
@@ -137,7 +137,7 @@ python -m clausebid.harness --task task.txt --workdir /app --out /app/output --l
 ## Kiểm tra và dựng tài liệu
 
 ```powershell
-.venv\Scripts\python tests\run_all.py       # 375 bài kiểm
+.venv\Scripts\python tests\run_all.py       # 377 bài kiểm
 .venv\Scripts\python bench\eval_real.py     # hồ sơ thật và lỗi thật do báo chỉ ra
 .venv\Scripts\python bench\eval_letter.py   # thư bảo lãnh bị bỏ từng chữ
 .venv\Scripts\python bench\eval_ai.py       # tìm gói, và vì sao quy tắc cần thêm mô hình ngôn ngữ
@@ -192,7 +192,7 @@ Dựng lại bản đề xuất (cần Chrome hoặc Edge; có Microsoft Word th
 | Gói đang mời thầu | 64 gói có sẵn, thêm gói tự lấy từ Báo Đấu thầu; nhiều gói báo không ghi giá và ngày đóng. Trang đổi cấu trúc thì phải sửa bộ đọc. Không lấy tự động từ Hệ thống mạng đấu thầu quốc gia vì ô tìm kiếm có captcha |
 | Bộ luật có sẵn | 8 luật kiểm, 16 văn bản theo dõi. Chưa có chuyên gia duyệt |
 | Kết quả thầu có sẵn | 292 gói từ bài công khai của Báo Đấu thầu, chủ yếu xây lắp. Đây là gói báo chọn đăng, không phải toàn thị trường |
-| Dự báo đối thủ | Đếm từ gói đã có kết quả, không phải xác suất trúng thầu |
+| Dự báo đối thủ, phương án giá chào | Đếm từ gói đã có kết quả, không phải xác suất trúng thầu. Giá vốn do người dùng nhập, không lưu và không ghi nhật ký |
 | Mẫu thư bảo lãnh, giấy ủy quyền | Chọn theo ngày phát hành: Thông tư 168/2026 từ 14/11/2026, trước đó là Thông tư 79/2025. Câu chữ theo Thông tư 134/2026 (gói phát hành từ 09/09 đến 13/11/2026) chưa đối chiếu. Hồ sơ mời thầu có mẫu riêng thì dùng mẫu đó |
 | Kiểm bảng giá, so bản sửa đổi | Mới thử với tệp tự tạo |
 | Lịch nghỉ lễ | `data/holidays.yaml` có ngày giả định, ảnh hưởng hạn đề nghị làm rõ |

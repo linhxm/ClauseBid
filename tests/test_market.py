@@ -66,6 +66,25 @@ def test_too_few_packages_gives_no_price():
     assert f["chung"] is None and f["bac"] == [] and f["thieu"] == ["chủ đầu tư"]
 
 
+def test_quote_floor_and_steps_add_up():
+    rows = [award(i, cut=c) for i, c in enumerate([0.2, 0.4, 0.8, 1.5, 2.5, 4, 6, 8] * 3)] + [award(99, cut=9, n=1)]
+    q = market.quote(rows, {"loai": "xay_lap", "gia": 30_000_000_000}, 27_900_000_000, 5)
+    s = q["san"]
+    assert s["gia"] == 29_368_421_053 and s["muc"] == "DAT" and s["lai"] / s["gia"] >= .05 > (s["gia"] - 1 - 27_900_000_000) / (s["gia"] - 1)
+    assert s["giam"] == 2.11 and s["canh_tranh"] == 12 and q["so_canh_tranh"] == 24          # gói chỉ có một nhà thầu không tính
+    b = {x["giam"]: x for x in q["bac"]}
+    assert (b[2]["muc"], b[3]["muc"], b[10]["muc"]) == ("DAT", "DUOI_SAN", "LO") and b[2]["lai"] == 1_500_000_000 and b[10]["lai"] == -900_000_000
+    assert [x["canh_tranh"] for x in q["bac"]] == sorted(x["canh_tranh"] for x in q["bac"])
+
+
+def test_quote_above_package_price_and_bad_input():
+    goi = {"loai": "xay_lap", "gia": 1_000_000_000}
+    assert market.quote([], goi, 990_000_000, 5)["vuot_gia_goi"] and market.quote([], goi, 950_000_000, 5)["san"]["giam"] == 0
+    for g, c, m in (({"loai": "xay_lap"}, 1, 5), (goi, 0, 5), (goi, 1, 100)):
+        with pytest.raises(ValueError):
+            market.quote([], g, c, m)
+
+
 def test_backtest_never_uses_the_future():
     rows = [award(i, f"Công ty {i}", day=f"2026-01-{1 + i // 10:02d}") for i in range(120)]
     b = market.backtest(rows, warm=50)
@@ -181,6 +200,10 @@ def test_api_round_trip(c):
     r = c.post(f"/api/reports/{rid}/revise", files={"file": ("moi.pdf", (ROOT / "data/extra/road-a-revised.pdf").read_bytes())})
     assert r.status_code == 200 and r.json()["sua_doi"]["dem"]["sua"] == 3 and r.json()["tep"] == "moi.pdf"
     assert c.get(f"/api/reports/{rid}/forecast").json()["doi_thu"]
+    q = c.post(f"/api/reports/{rid}/quote", json={"gia_von": "105 tỷ", "lai": 5})
+    assert q.status_code == 200 and q.json()["gia_von"] == 105_000_000_000 and q.json()["so_canh_tranh"] > 0
+    assert "105000000000" not in json.dumps(c.get(f"/api/reports/{rid}").json()) and "gia_von" not in json.dumps(c.get(f"/api/reports/{rid}/history").json())
+    assert c.post(f"/api/reports/{rid}/quote", json={"gia_von": "rẻ"}).status_code == 422
     assert c.get("/api/plan").json()["goi"] and "BEGIN:VCALENDAR" in c.get("/api/plan.ics").text
     n = c.get("/api/market").json()["thong_ke"]["so_goi"]
     csv = "Tên gói thầu,Giá gói thầu,Nhà thầu,Giá dự thầu,Lĩnh vực\nGói thử,10 tỷ,Công ty Thử,\"9,5 tỷ\",Xây lắp\n"

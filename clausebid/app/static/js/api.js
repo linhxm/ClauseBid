@@ -55,6 +55,7 @@ export const api = {
   accuracy: () => call("GET", "market/accuracy"),
   addMarket: (file) => { const d = new FormData(); d.append("file", file); return call("POST", "market", { form: d }); },
   dropMarket: (name) => call("DELETE", `market/${encodeURIComponent(name)}`),
+  quote: (id, gia_von, lai) => call("POST", `reports/${id}/quote`, { json: { gia_von, lai } }),
   forecast: (id) => call("GET", `reports/${id}/forecast`),
   suggest: (id) => call("GET", `reports/${id}/suggest`),
   brief: (id) => call("GET", `reports/${id}/brief`),

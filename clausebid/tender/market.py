@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import csv
 import datetime as dt
+import math
 import re
 import unicodedata
 from collections import defaultdict
@@ -273,6 +274,28 @@ def forecast(rows: list[Award], goi: dict, me: str = "") -> dict:
         "so_canh_tranh": len(many), "doi_thu": rivals(rows, kind, price, buyer, place, me),
         "ben_mua": [view(a) for a in sorted((a for a in rows if buyer and key(a.buyer) == key(buyer)), key=lambda a: a.day, reverse=True)[:8]],
     }
+
+
+def quote(rows: list[Award], goi: dict, cost: int, margin: float) -> dict:
+    """Phương án giá chào: ở mỗi mức giảm còn lãi bao nhiêu, và đứng ở đâu so với các giá đã trúng.
+
+    Tỷ lệ lãi tính trên giá chào. Giá sàn là giá thấp nhất còn đạt tỷ lệ lãi người dùng đặt. Chỉ là phép tính và phép đếm,
+    không phải xác suất trúng thầu.
+    """
+    price = goi.get("gia")
+    if not price:
+        raise ValueError("gói này chưa có giá gói thầu, hãy bổ sung ở thẻ Tổng quan")
+    if cost <= 0 or not 0 <= margin < 100:
+        raise ValueError("giá vốn phải lớn hơn 0 và tỷ lệ lãi phải từ 0 đến dưới 100%")
+    base, _ = similar(rows, goi.get("loai") or "", price)
+    many = [a.cut for a in base if a.n and a.n > 1]
+    floor = math.ceil(round(cost / (1 - margin / 100), 4))
+
+    def at(bid: int, cut: float) -> dict:
+        return {"giam": cut, "gia": bid, "lai": bid - cost, "ty_le": round(100 * (bid - cost) / bid, 2), "canh_tranh": sum(c < cut for c in many),
+                "muc": "DAT" if bid >= floor else "DUOI_SAN" if bid >= cost else "LO"}
+    return {"gia_goi": price, "gia_von": cost, "lai_toi_thieu": margin, "so_canh_tranh": len(many), "vuot_gia_goi": floor > price,
+            "san": at(floor, off(floor, price)), "bac": [at(round(price * (1 - s / 100)), s) for s in STEPS]}
 
 
 def backtest(rows: list[Award], warm: int = 100, k: int = 8) -> dict:
