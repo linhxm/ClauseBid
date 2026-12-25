@@ -5,15 +5,14 @@
 | Thông tin | Nội dung |
 | --- | --- |
 | Cuộc thi | VNPT AI Hackathon, Track 1, đề 06 |
-| Tác giả | Nguyễn Văn Linh |
-| Ngày | 25/12/2026 |
-| Liên hệ | nguyenvanlinh1710.it@gmail.com |
+| Tác giả | Nguyễn Văn Linh, Nguyễn Minh Nhật |
+| Liên hệ | nguyenvanlinh1710.it@gmail.com, minhnhat178.ai@gmail.com |
 
 ## 1. Tổng quan
 
 Tại Quảng Trị, một nhà thầu chào thấp hơn giá trúng 11,8 tỷ đồng ở gói 115 tỷ đồng nhưng vẫn bị loại, vì số tiền trong thư bảo lãnh ghi bằng số và bằng chữ không khớp [1]. Tại Vĩnh Long, một liên danh bị loại khỏi gói 90,22 tỷ đồng vì thư bảo lãnh thiếu hai chữ “hoặc không” [2]. Cả hai dừng lại vì một dòng chữ, không phải vì giá.
 
-ClauseBid là trợ lý AI cho những công ty chỉ có một, hai người làm hồ sơ thầu. Người dùng thả hồ sơ mời thầu và hồ sơ dự thầu vào; trợ lý tự đọc, đối chiếu, soạn văn bản cần gửi và chỉ dừng lại ở việc phải có người quyết định. Mỗi kết luận đều mở được đúng dòng trong tài liệu gốc.
+ClauseBid là trợ lý AI cho doanh nghiệp tham gia đấu thầu. Người dùng thả hồ sơ mời thầu và hồ sơ dự thầu vào; trợ lý tự đọc, đối chiếu, soạn văn bản cần gửi và chỉ dừng lại ở việc phải có người quyết định. Mỗi kết luận đều mở được đúng dòng trong tài liệu gốc.
 
 ![Sáu tính năng chính](figures/highlights.svg)
 
@@ -24,18 +23,18 @@ Kết quả đo ngày 25/12/2026, chưa nối dịch vụ của VNPT; mô hình 
 <!-- kpi -->
 | Số | Ý nghĩa | Số | Ý nghĩa |
 | --- | --- | --- | --- |
-| 15/16 | câu vi phạm viết theo cách mới được AI nhận ra, quy tắc viết sẵn không nhận ra câu nào; AI cũng nhắc thừa 4/16 câu hợp lệ | 70/71 | yêu cầu đọc đúng trong 7 bộ hồ sơ mời thầu thật, 845 trang, không có cảnh báo nhầm |
-| 64/74 | lỗi thật được phát hiện, lấy từ các vụ việc Báo Đấu thầu đã nêu | 264/272 | thư bảo lãnh thử bị bỏ một chữ như “hoặc”, “không” được báo lỗi; 8 thư còn lại chuyển người xem |
+| 15/16 | câu vi phạm viết theo cách mới được AI nhận ra; không có AI là 0/16. AI cũng nhắc thừa 4/16 câu hợp lệ | 70/71 | yêu cầu đọc đúng trong 7 bộ hồ sơ mời thầu thật, 845 trang, không có cảnh báo nhầm |
+| 64/74 | lỗi thật trong hồ sơ mời thầu được phát hiện, do Báo Đấu thầu nêu | 264/272 | thư bảo lãnh thử bị bỏ một chữ như “hoặc”, “không” được báo lỗi; 8 thư còn lại chuyển người xem |
 
 ## 2. Vấn đề và bối cảnh
 
-*Ai gặp vấn đề.* Doanh nghiệp nhỏ và vừa dự thầu xây lắp, hàng hóa và dịch vụ, nơi người làm hồ sơ thường kiêm nhiều việc. Đề 06 hỏi cách giúp họ tiếp cận nhiều cơ hội hơn mà không phải tăng tương ứng nguồn lực. Có ba điểm nghẽn, mỗi điểm đều có số liệu công khai.
+*Ai gặp vấn đề.* Doanh nghiệp dự thầu xây lắp, hàng hóa và dịch vụ, nhất là nơi người làm hồ sơ phải kiêm nhiều việc. Đề 06 hỏi cách giúp họ tiếp cận nhiều cơ hội hơn mà không phải tăng tương ứng nguồn lực. Có ba điểm nghẽn, mỗi điểm đều có số liệu công khai.
 
 *Bảng 1. Ba điểm nghẽn và bằng chứng*
 
 | Điểm nghẽn | Bằng chứng |
 | --- | --- |
-| Bỏ lỡ gói phù hợp | Năm 2025 có 548.789 gói được đăng tải [3], một công ty nhỏ không thể đọc hết. Khảo sát của VCCI và UNDP nêu thư mời thầu không được công bố rộng rãi là một khó khăn thường gặp [4]. Trong các gói đã có kết quả, 51,56% chỉ có một nhà thầu dự [3]: cạnh tranh còn thấp, dù số này chưa chứng minh nhà thầu bỏ lỡ gói |
+| Bỏ lỡ gói phù hợp | Năm 2025 có 548.789 gói được đăng tải [3], một công ty không thể đọc hết. Khảo sát của VCCI và UNDP nêu thư mời thầu không được công bố rộng rãi là một khó khăn thường gặp [4]. Trong các gói đã có kết quả, 51,56% chỉ có một nhà thầu dự [3]: cạnh tranh còn thấp, dù số này chưa chứng minh nhà thầu bỏ lỡ gói |
 | Hồ sơ dài, thời gian ngắn | Thời gian chuẩn bị quá ngắn cũng nằm trong nhóm khó khăn doanh nghiệp gặp nhiều nhất [4]. Một bộ hồ sơ mời thầu thật dài 171 trang, chỉ 34 trang là phần riêng của gói [5] |
 | Bị loại vì giấy tờ | Báo Đấu thầu xem bảo đảm dự thầu sai là nhóm lỗi phổ biến nhất [6]; thư bảo lãnh sai không được bổ sung sau khi đóng thầu |
 
@@ -48,7 +47,7 @@ Kết quả đo ngày 25/12/2026, chưa nối dịch vụ của VNPT; mô hình 
 | 12,68 tỷ đồng, Phú Thọ [7] | Thiếu câu cuối “cam kết thanh toán vô điều kiện” | Chào 11,863 tỷ đồng, thấp hơn giá trúng 11,995 tỷ đồng |
 | 108,256 tỷ đồng, Quảng Ninh [8] | Thiếu nội dung về nghĩa vụ thanh toán | Nhà thầu nhận là không kiểm tra lại thư của ngân hàng; gói bị hủy thầu |
 
-*Người trong nghề nói gì.* Ở vụ Phú Thọ, ông L.V.T., giám đốc nhà thầu đứng đầu liên danh bị loại, cho biết ngân hàng đã đánh máy thiếu dòng cuối của mẫu [7]. Nhiều nhà thầu thừa nhận nội dung thư phụ thuộc vào ngân hàng, nơi đôi khi vẫn dùng mẫu chung hoặc mẫu cũ [2]. TS. N.V.H., nguyên Vụ trưởng Vụ Quản lý đấu thầu, nói về các sai sót khi nộp hồ sơ: “Đây đều là những sai sót hoàn toàn có thể loại trừ nếu doanh nghiệp xây dựng quy trình kiểm soát hồ sơ chặt chẽ trước khi nộp” [9]. Doanh nghiệp nhỏ thiếu đúng thứ đó: một người thứ hai để đọc lại.
+*Người trong nghề nói gì.* Ở vụ Phú Thọ, ông L.V.T., giám đốc nhà thầu đứng đầu liên danh bị loại, cho biết ngân hàng đã đánh máy thiếu dòng cuối của mẫu [7]. Nhiều nhà thầu thừa nhận nội dung thư phụ thuộc vào ngân hàng, nơi đôi khi vẫn dùng mẫu chung hoặc mẫu cũ [2]. TS. N.V.H., nguyên Vụ trưởng Vụ Quản lý đấu thầu, nói về các sai sót khi nộp hồ sơ: “Đây đều là những sai sót hoàn toàn có thể loại trừ nếu doanh nghiệp xây dựng quy trình kiểm soát hồ sơ chặt chẽ trước khi nộp” [9]. ClauseBid bổ sung đúng khâu đó: một lượt đọc lại trước khi nộp.
 
 *Vì sao là lúc này.* Chỉ trong hơn hai tháng, mẫu thư bảo lãnh đã được sửa hai lần, bởi Thông tư 134/2026 từ 09/09 và Thông tư 168/2026 từ 14/11 [10] [11]. Luật Đấu thầu mới có hiệu lực từ 01/03/2027. Mẫu dùng đúng tháng trước có thể đã lỗi thời ở gói phát hành tháng này.
 
@@ -68,11 +67,11 @@ Kết quả đo ngày 25/12/2026, chưa nối dịch vụ của VNPT; mô hình 
 | Tách phần riêng khỏi mẫu | Không | Không | Không thấy nêu | Có, so với 38 mẫu |
 | Công khai độ chính xác | Không | Không | Không thấy nêu | Có, kèm chương trình đo |
 
-ThauSo mạnh hơn về dữ liệu gói thầu; DauThau.info mạnh về tra cứu và hỏi đáp pháp luật [13]; Trí Nghĩa hỗ trợ viết hồ sơ [14]. Với một công ty hai người làm thầu, nhiều cơ hội hơn không có nghĩa là nhiều tin hơn, mà là biết vài gói nào đáng làm và nộp được hồ sơ không bị loại. ClauseBid tập trung vào hai việc đó.
+ThauSo mạnh hơn về dữ liệu gói thầu; DauThau.info mạnh về tra cứu và hỏi đáp pháp luật [13]; Trí Nghĩa hỗ trợ viết hồ sơ [14]. Với doanh nghiệp dự thầu, nhiều cơ hội hơn không có nghĩa là nhiều tin hơn, mà là biết vài gói nào đáng làm và nộp được hồ sơ không bị loại. ClauseBid tập trung vào hai việc đó.
 
 *Thế giới đang đi về đâu.* Trung Quốc đưa việc gợi ý gói hợp với nhà thầu và tự đối chiếu hồ sơ dự thầu trước khi nộp vào định hướng ứng dụng AI toàn quốc [15]. Hàn Quốc chi 1,78 tỷ won cho nền tảng AI giúp cơ quan nhà nước lập hồ sơ mời thầu [16]. Một nghiên cứu năm 2026 về trợ lý AI cho nhà thầu nhận xét phần lớn công trình vẫn phục vụ bên mua [17]. Tại Croatia và Romania, công sức chuẩn bị hồ sơ là rào cản hành chính hàng đầu trước khi ký hợp đồng công, với 44% và 55% doanh nghiệp được hỏi [18].
 
-*Khoảng trống:* bên mời thầu đang được AI hỗ trợ ngày càng nhiều, còn nhà thầu nhỏ vẫn tự đọc bằng mắt. ClauseBid đứng về phía nhà thầu.
+*Khoảng trống:* bên mời thầu đang được AI hỗ trợ ngày càng nhiều, còn nhiều nhà thầu vẫn tự đọc bằng mắt. ClauseBid đứng về phía nhà thầu.
 
 ## 4. Mục tiêu và tiêu chí thành công
 
@@ -82,7 +81,7 @@ ThauSo mạnh hơn về dữ liệu gói thầu; DauThau.info mạnh về tra c�
 | --- | --- | --- | --- |
 | Gói đúng nằm trong 10 gói đầu | 66/100, khoảng tin cậy 95% từ 56 đến 75; bằng cách chỉ dùng địa phương và quy mô | Hơn cách chỉ dùng địa phương và quy mô, khoảng tin cậy của mức chênh nằm trên 0 | Từ 300 lần thử, cùng một bộ cho cả hai cách |
 | Vi phạm trong hồ sơ mời thầu được phát hiện | Câu viết theo cách mới: 0/16 chỉ với quy tắc, 15/16 với mô hình dùng tạm | Từ 80% với mô hình VNPT, nhắc thừa dưới 10% | 60 điều khoản mới, so có và không có mô hình ngôn ngữ |
-| Cảnh báo là đúng | 17/17 câu | Từ 85% | Cùng bộ 60 điều khoản |
+| Cảnh báo là đúng, không tính gợi ý “Chưa chắc” | 17/17 câu với quy tắc | Từ 85%, tính cả quy tắc và AI | Cùng bộ 60 điều khoản |
 | Yêu cầu được đọc đúng | 70/71, bộ đã dùng khi phát triển | Từ 90% | 3 bộ hồ sơ chưa từng dùng |
 | Thời gian rà một bộ hồ sơ | Chưa đo | Giảm từ 30% | 3 đến 5 người làm thầu, có và không có ClauseBid |
 
@@ -110,7 +109,7 @@ Trợ lý nhận tệp hoặc một câu giao việc, lập kế hoạch, gọi 
 
 *Hình 4. Các tính năng theo ba bước của một gói thầu. Năm ô nền xám là luồng chính sẽ hoàn thiện ở vòng 2, các ô còn lại là phần hỗ trợ đã chạy được*
 
-*Bước 1. Tìm và chọn gói.* Công ty khai năng lực một lần. Tin mời thầu mới được tự lấy mỗi ngày từ trang công khai, mỗi gói giữ liên kết nguồn. ClauseBid xếp các gói theo ba căn cứ: việc giống hợp đồng đã làm, địa phương đã làm, quy mô vừa sức. Gói vượt quá xa năng lực bị đẩy xuống, thông tin nào chưa có thì ghi là chưa rõ.
+*Bước 1. Tìm và chọn gói.* Công ty khai năng lực một lần. Tin mời thầu mới được tự lấy mỗi ngày từ trang công khai, mỗi gói giữ liên kết nguồn. ClauseBid xếp các gói theo ba căn cứ: việc giống hợp đồng đã làm, địa phương đã làm, quy mô vừa sức. Phần giúp nhiều nhất hiện nay là địa phương và quy mô; AI so nghĩa mới đưa gói đúng lên cao hơn một chút, chưa thêm gói nào vào 10 gói đầu (mục 6). Gói vượt quá xa năng lực bị đẩy xuống, thông tin nào chưa có thì ghi là chưa rõ.
 
 ![Tìm gói](figures/screen-find.png)
 
@@ -159,10 +158,10 @@ Quy tắc viết sẵn chỉ nhận ra những cách viết đã biết. Hồ s�
 | 7 câu trong hồ sơ thật mà báo đã nêu | Phát hiện 4 | Phát hiện 7 |
 | 16 câu hợp lệ mới | Không nhắc thừa | Nhắc thừa 4 |
 | 62 điều khoản từ 7 hồ sơ thật, không có vi phạm đã biết | Không nhắc thừa | Nhắc thừa 10 |
-| Tìm gói, 100 lần thử | 66 | 66, chưa có lợi |
+| Tìm gói, 100 lần thử: gói đúng trong 10 gói đầu | 66 | 66, thứ hạng cao hơn một chút |
 | Kiểm thư bảo lãnh, bảng giá, ngày tháng | Đủ | Không dùng AI |
 
-AI nhận ra nhiều hơn nhưng cũng nhắc thừa, nên phát hiện của AI chia hai mức. Đoạn vượt qua cả cổng kiểm chứng mới thành cảnh báo: với mô hình nhỏ này chỉ còn 3/16 câu, không nhắc thừa câu nào trong 16 câu hợp lệ. Phần còn lại hiện là “Chưa chắc”, gợi ý người dùng đọc lại. AI không được xóa phát hiện của quy tắc: hai bên khác ý thì người dùng quyết định.
+AI nhận ra nhiều hơn nhưng cũng nhắc thừa, nên phát hiện của AI chia hai mức. Đoạn vượt qua cả cổng kiểm chứng mới thành cảnh báo: với mô hình nhỏ này chỉ còn 3/16 câu, không nhắc thừa câu nào trong 16 câu hợp lệ. Phần còn lại hiện là “Chưa chắc”, gợi ý người dùng đọc lại, vì tính chung AI mới đúng 15 trên 19 lần nhắc (79%), dưới mức 85% đặt ra cho cảnh báo. AI không được xóa phát hiện của quy tắc: hai bên khác ý thì người dùng quyết định.
 
 ### 5.4 Kiến trúc và công nghệ
 
@@ -217,23 +216,23 @@ Năm luật dựa vào quy định chung ở khoản 2 nên chỉ nêu là đi�
 | --- | --- |
 | Tìm gói, 100 lần nhà thầu quay lại dự thầu | Gói đúng nằm trong 10 gói đầu: 66 lần. Chỉ địa phương và quy mô: 66. Chỉ so từ: 41. Chỉ so nghĩa bằng AI: 39. Ngẫu nhiên: 17 |
 | 7 bộ hồ sơ mời thầu thật, 845 trang | Đọc đúng 70/71 yêu cầu, tìm ra 1 điều khoản đáng hỏi, không có cảnh báo nhầm |
-| Lỗi thật do Báo Đấu thầu nêu, tập giữ riêng | Phát hiện 64/74 |
+| Lỗi thật trong hồ sơ mời thầu do Báo Đấu thầu nêu, tập giữ riêng | Phát hiện 64/74 |
 | Hỏi hồ sơ thật | Trả lời đúng 22/22; từ chối đúng 28/28 câu hồ sơ không có |
 | 272 thư bảo lãnh bị bỏ một trong các chữ “hoặc, không, từ, chối, phải” | 264 thư báo lỗi, 8 thư chuyển người xem, không lọt thư nào |
-| 2.284 thư bị bỏ một chữ bất kỳ trong phần cam kết | 1.740 thư báo lỗi, 376 chuyển người xem, 156 ghi chú khác chữ phụ, 12 không báo (chữ “số”, “của” khi dẫn số hiệu văn bản) |
+| 2.284 thư bị bỏ một chữ bất kỳ trong phần cam kết | 1.740 thư báo lỗi, 376 chuyển người xem, 156 ghi chú thiếu chữ phụ, 12 không báo. Cả 12 thư chỉ thiếu “của” hoặc “số” trong cụm “của Nghị định số 214/2025”, số hiệu vẫn đủ |
 | 2.419 thư ghi thiếu một chữ hoặc sai dấu một chữ trong tên, theo 16 gói thật | Báo lỗi cả 2.419 thư |
 | 112 thư viết khác cách nhưng đủ ý, hoặc ghi đúng tên | Không báo nhầm thư nào |
 | Trợ lý trên 7 bộ hồ sơ thật | 6 đến 7 bước, soạn 3 đến 5 tệp, còn 2 đến 7 việc cần người quyết định; khoảng 1 giây sau khi đọc xong |
-| Tự lấy tin và văn bản | Giấu 5 văn bản đấu thầu đã biết rồi cho hệ thống tự tìm trong 266 văn bản: thấy lại 4, không đề xuất thừa; văn bản còn lại đã cũ hơn danh sách trên cổng. Một lượt lấy tin được 38 gói đang mời |
+| Tự lấy tin và văn bản | Một lượt lấy được 38 gói đang mời. Giấu 5 văn bản đấu thầu đã biết rồi cho tự tìm trong 266 văn bản: thấy lại 4, không đề xuất thừa |
 | Tốc độ đọc | 845 trang trong 12 giây trên máy tính xách tay |
 
 ![Kết quả trước và sau](figures/results.svg)
 
 *Hình 10. Bản đầu và bản hiện tại trên dữ liệu thật*
 
-*Cách đo tìm gói.* Mỗi lần thử chỉ cho hệ thống biết những gói nhà thầu đã dự trước đó, rồi xếp 60 gói công bố gần thời điểm ấy. Chỉ địa phương và quy mô đã đạt 66 lần, nên AI so nghĩa chưa đưa thêm được gói nào vào 10 gói đầu; nó mới giúp gói đúng đứng cao hơn một chút (hạng nghịch đảo trung bình 0,41 so với 0,37). Embedding của VNPT phải vượt được mốc này thì mới đáng dùng.
+*Cách đo tìm gói.* Mỗi lần thử chỉ cho hệ thống biết những gói nhà thầu đã dự trước đó, rồi xếp 60 gói công bố gần thời điểm ấy. AI so nghĩa chỉ nâng thứ hạng của gói đúng (hạng nghịch đảo trung bình 0,41 so với 0,37); Embedding của VNPT phải vượt mốc này mới đáng dùng.
 
-*Tập giữ riêng.* Luật kiểm được viết theo 91 lỗi từ 14 bài báo. Sau đó mới đo trên 74 lỗi từ 12 bài khác, chưa xem khi viết luật; người chỉ ra lỗi là Báo Đấu thầu, không phải tác giả. Bản đầu đạt 0/74 vì lúc đó chưa có các phép kiểm này.
+*Tập giữ riêng.* Luật kiểm được viết theo 91 lỗi từ 14 bài báo. Sau đó mới đo trên 74 lỗi từ 12 bài khác, chưa xem khi viết luật; đều là lỗi của bên mời thầu, như đòi giấy phép bán hàng hay đặt mức hợp đồng tương tự quá cao, và do Báo Đấu thầu chỉ ra, không phải tác giả. Bản đầu đạt 0/74 vì lúc đó chưa có các phép kiểm này.
 
 *Đã có:* trọn luồng từ tìm gói tới kiểm hồ sơ trên giao diện web, 375 bài kiểm thử tự động đều đạt. *Chưa có:* kết quả với dịch vụ VNPT thật (phần kết nối đã viết, mới thử với máy chủ mô phỏng), số đo trên thư bảo lãnh bản quét và chữ viết tay, thử nghiệm với người làm đấu thầu.
 
@@ -291,7 +290,7 @@ Năm luật dựa vào quy định chung ở khoản 2 nên chỉ nêu là đi�
 | Gói đang mời thầu | Tự lấy mỗi ngày từ mục đấu thầu của Báo Đấu thầu; người dùng nhập bảng Excel hoặc dán thông báo | Chỉ đọc trang cho phép đọc tự động, chỉ giữ dữ kiện và liên kết. Không lấy tự động từ Hệ thống mạng đấu thầu quốc gia vì ô tìm kiếm có captcha; nối trực tiếp cần cơ quan quản lý hoặc VNPT hỗ trợ |
 | Hồ sơ mời thầu, kết quả thầu | 7 bộ hồ sơ công khai; 292 gói có kết quả từ báo | Giữ liên kết nguồn cho từng mục |
 | Văn bản pháp luật | 16 văn bản, 5 văn bản có toàn văn; văn bản mới tự lấy từ Cổng văn bản Chính phủ và Công báo | Văn bản công khai của Nhà nước |
-| Hồ sơ của công ty | Người dùng tải lên | Nằm trên máy hoặc máy chủ của họ, xóa được, có nhật ký thao tác. MVP phục vụ một công ty mỗi bản cài và chưa tự mã hóa tệp; bản dùng chung phải tách kho, mã hóa khi lưu và khi truyền trước khi mở bán |
+| Hồ sơ của công ty | Người dùng tải lên | Nằm trên máy hoặc máy chủ của họ, xóa được, có nhật ký thao tác. MVP phục vụ một công ty mỗi bản cài và chưa tự mã hóa tệp; bản dùng chung phải tách kho, mã hóa khi lưu và khi truyền trước khi cung cấp rộng rãi |
 
 *Bảng 14. Rủi ro chính và cách xử lý*
 
@@ -299,12 +298,12 @@ Năm luật dựa vào quy định chung ở khoản 2 nên chỉ nêu là đi�
 | --- | --- | --- | --- |
 | AI bịa hoặc trích sai | Cao | Trích dẫn phải khớp nguyên văn; con số trong câu trả lời phải có trong đoạn trích | Loại kết luận đó, chỉ hiện đoạn gốc |
 | Tài liệu cài chỉ dẫn để điều khiển AI | Vừa | Tìm và chặn câu nhắm vào AI trước khi gửi; mô hình không có quyền nộp, gửi, xóa | Chỉ dùng quy tắc với tệp đó |
-| ClauseBid bỏ sót lỗi, khách bị loại | Cao | Mỗi lượt kiểm ghi lại tệp, mẫu, ngày áp dụng và kết quả từng mục; ghi rõ phần chưa kiểm | Dựng lại ca lỗi, thêm vào bộ kiểm thử, báo cho khách có hồ sơ cùng dạng, hoàn phí gói đó |
+| ClauseBid bỏ sót lỗi, khách bị loại | Cao | Mỗi lượt kiểm ghi lại tệp, mẫu, ngày áp dụng và kết quả từng mục; ghi rõ phần chưa kiểm | Dựng lại ca lỗi, thêm vào bộ kiểm thử, báo cho khách có hồ sơ cùng dạng |
 | Lộ dữ liệu cá nhân (Luật 91/2025, Nghị định 356/2025) | Vừa | Che họ tên, số định danh, điện thoại, tài khoản trước khi gửi AI | Chạy hoàn toàn tại máy, tắt dịch vụ ngoài |
 | Quy định thay đổi, luật kiểm hiểu sai | Cao | Luật kiểm gắn ngày hiệu lực, tự khóa khi văn bản đổi; mời người có chuyên môn duyệt | Chuyển người xem đến khi cập nhật |
-| Người dùng tin tuyệt đối | Vừa | Ghi “không thấy lỗi trong phạm vi kiểm”, không ghi “hợp lệ”; chữ ký, con dấu chuyển người xem | Bắt buộc xác nhận trước khi xuất |
+| Người dùng tin tuyệt đối | Vừa | Không ghi “hợp lệ”; chữ ký, con dấu luôn chuyển người xem | Bắt buộc xác nhận trước khi xuất |
 | Luật Trí tuệ nhân tạo 134/2025, hiệu lực từ 01/03/2026 [20] | Vừa | Người dùng biết mình đang dùng AI (khoản 1 Điều 11), xem được bằng chứng và luôn là người quyết định | Tắt mô hình, chỉ dùng quy tắc |
-| Thiếu dữ liệu gói mới | Cao | Tự lấy tin mới mỗi ngày, nhập bảng, dán thông báo; ghi rõ đây là một phần thị trường | Hợp tác lấy dữ liệu chính thức |
+| Thiếu dữ liệu gói mới | Cao | Tự lấy tin mỗi ngày, nhập bảng; ghi rõ là một phần thị trường | Hợp tác lấy dữ liệu chính thức |
 
 Trang quét gửi SmartReader là ảnh nên chưa che được dữ liệu cá nhân; giao diện ghi rõ điều này. Thư viện mã nguồn mở được ghi kèm giấy phép; PyMuPDF dùng giấy phép AGPL nên bản thương mại phải mua giấy phép hoặc thay thư viện khác. ClauseBid chỉ đưa khuyến nghị, người dùng quyết định và chịu trách nhiệm nộp.
 
@@ -321,7 +320,7 @@ Trang quét gửi SmartReader là ảnh nên chưa che được dữ liệu cá 
 9. [Tối ưu hoá cơ hội trúng thầu: bắt đúng “bệnh”, chọn đúng chiến lược](https://baodauthau.vn/toi-uu-hoa-co-hoi-trung-thau-bat-dung-benh-chon-dung-chien-luoc-post203303.html). Phỏng vấn TS. N.V.H., Báo Đấu thầu.
 10. [Thông tư 134/2026/TT-BTC: một số gói thầu chưa cập nhật quy định mới](https://baodauthau.vn/thong-tu-1342026tt-btc-mot-so-goi-thau-chua-cap-nhat-quy-dinh-moi-post209324.html). Báo Đấu thầu.
 11. [Thông tư 168/2026/TT-BTC, khoản 5 Điều 7](https://congbao.chinhphu.vn/van-ban/thong-tu-so-168-2026-tt-btc-472042.htm). Công báo điện tử Chính phủ.
-12. [ThauSo, trang chủ và bảng giá](https://thauso.vn/). Đọc ngày 24/12/2026.
+12. [ThauSo, trang chủ](https://thauso.vn/). Đọc ngày 24/12/2026.
 13. [DauThau.info ra mắt AI tư vấn đấu thầu phiên bản mới](https://dauthau.asia/news/savefile/tin-tuc/dauthau-info-hop-tac-luatvietnam-vn-ra-mat-ai-tu-van-dau-thau-phien-ban-moi-1696.html). DauThau.info, mới đọc qua phần tóm tắt.
 14. [Ứng dụng AI trong phân tích và viết hồ sơ dự thầu](https://tringhiatech.vn/vi/cau-chuyen-chuyen-doi-so/ung-dung-ai-trong-phan-tich-va-viet-ho-so-du-thau-sr85). Trí Nghĩa.
 15. [Ý kiến thực hiện về đẩy nhanh ứng dụng AI trong đấu thầu, văn bản 195 năm 2026](https://www.gov.cn/zhengce/zhengceku/202602/content_7058164.htm). Ủy ban Cải cách và Phát triển Quốc gia Trung Quốc, tiếng Trung.

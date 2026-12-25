@@ -48,7 +48,7 @@ EN = {
     "Điểm nghi vấn": "Suspected issue", "kèm đoạn trích": "with its quote", "Tầng 1": "Stage 1", "Tầng 2": "Stage 2", "Tầng 3": "Stage 3", "Trích dẫn có thật?": "Is the quote real?", "Đủ căn cứ kết luận?": "Does it prove it?", "Mô hình đồng thuận?": "Do models agree?",
     "đối chiếu đúng trang,": "matched to the exact page", "đúng dòng trong tài liệu": "and line of the file", "mô hình chỉ thấy đoạn trích": "model sees the quote only", "cần ít nhất hai phiếu": "at least two votes", "Trích dẫn sai: loại bỏ. AI trái ý nhau: ghi Chưa chắc": "False quote: dropped. AI steps disagree: Uncertain",
     "Đã xác định": "Confirmed", "theo quy tắc": "by rule", "Đáng hỏi": "Worth asking", "bằng chứng đủ": "well supported", "Chưa chắc": "Uncertain", "cần đọc kỹ": "read carefully", "Cổng kiểm chứng ba tầng": "Three-stage verification gate",
-    "Đọc đúng yêu cầu": "Requirements read correctly", "7 bộ hồ sơ thật, 845 trang": "7 real documents, 845 pages", "Phát hiện lỗi thật": "Real errors detected", "từ báo chí, tập giữ riêng": "from the press, held-out set", "Bản đầu": "First version", "Bản hiện tại": "Current version",
+    "Đọc đúng yêu cầu": "Requirements read correctly", "7 bộ hồ sơ thật, 845 trang": "7 real documents, 845 pages", "Phát hiện lỗi thật": "Real errors detected", "trong hồ sơ mời thầu, báo đã nêu": "in bidding documents, from the press", "Bản đầu": "First version", "Bản hiện tại": "Current version",
     "Kết quả trước và sau khi cải tiến": "Results before and after improvement",
     "Việc chính": "Main work", "Kết quả cần có": "Expected output", "Gắn nhãn 60 điều khoản từ hồ sơ thật": "Label 60 clauses from real documents", "Bộ câu kiểm mới": "New test set",
     "Nối dịch vụ VNPT AI thật, chạy trọn luồng": "Connect live VNPT AI, run the full flow", "Luồng chính chạy thật": "Main flow live", "Đo có và không có mô hình, chỉnh câu lệnh": "Measure with and without the model", "Bảng số so sánh": "Comparison table",
@@ -199,7 +199,7 @@ def gate():
 
 
 def results():
-    rows = [("Đọc đúng yêu cầu", "7 bộ hồ sơ thật, 845 trang", 24 / 71, "24/71", 70 / 71, "70/71"), ("Phát hiện lỗi thật", "từ báo chí, tập giữ riêng", 0, "0/74", 64 / 74, "64/74")]
+    rows = [("Đọc đúng yêu cầu", "7 bộ hồ sơ thật, 845 trang", 24 / 71, "24/71", 70 / 71, "70/71"), ("Phát hiện lỗi thật", "trong hồ sơ mời thầu, báo đã nêu", 0, "0/74", 64 / 74, "64/74")]
     b = [rc(330, 2, 14, 14, LINE), tx(352, 15, "Bản đầu", "s"), rc(440, 2, 14, 14, DARK), tx(462, 15, "Bản hiện tại", "s")]
     for i, (n, d, a, ta, c, tc) in enumerate(rows):
         y = 34 + i * 60

@@ -5,15 +5,14 @@
 | Field | Content |
 | --- | --- |
 | Competition | VNPT AI Hackathon, Track 1, Topic 06 |
-| Author | Nguyễn Văn Linh |
-| Date | 25/12/2026 |
-| Contact | nguyenvanlinh1710.it@gmail.com |
+| Authors | Nguyễn Văn Linh, Nguyễn Minh Nhật |
+| Contact | nguyenvanlinh1710.it@gmail.com, minhnhat178.ai@gmail.com |
 
 ## 1. Overview
 
 In Quảng Trị, a bidder offered VND 11.8 billion less than the winner of a VND 115 billion tender and was still disqualified, because the amount in its bid bond did not match in figures and in words [1]. In Vĩnh Long, a joint venture was removed from a VND 90.22 billion tender because two words, “hoặc không” (“or fails to”), were missing from its bid bond [2]. Both were stopped by a line of text, not by price.
 
-ClauseBid is an AI assistant for companies with only one or two people preparing bids. Users drop in the bidding documents and their own bid; the assistant reads, compares, drafts the papers that need to go out, and stops only where a person must decide. Every finding opens at the exact line in the source document.
+ClauseBid is an AI assistant for companies bidding for public contracts. Users drop in the bidding documents and their own bid; the assistant reads, compares, drafts the papers that need to go out, and stops only where a person must decide. Every finding opens at the exact line in the source document.
 
 ![Six key features](figures/highlights-en.svg)
 
@@ -24,18 +23,18 @@ Results measured on 25/12/2026, before connecting any VNPT service; an open mode
 <!-- kpi -->
 | No. | Meaning | No. | Meaning |
 | --- | --- | --- | --- |
-| 15/16 | violations in unfamiliar wording recognised by AI, where written rules recognised none; the AI also flagged 4/16 valid sentences | 70/71 | requirements read correctly in 7 real bidding documents, 845 pages, with no false warnings |
-| 64/74 | real errors detected, taken from cases reported by the Bidding Newspaper (Báo Đấu thầu) | 264/272 | test bid bonds missing one word such as “or” or “not” flagged as errors; the other 8 passed to a person |
+| 15/16 | violations in unfamiliar wording recognised by AI; without AI it is 0/16. The AI also flagged 4/16 valid sentences | 70/71 | requirements read correctly in 7 real bidding documents, 845 pages, with no false warnings |
+| 64/74 | real errors in buyers' bidding documents detected, as reported by the Bidding Newspaper | 264/272 | test bid bonds missing one word such as “or” or “not” flagged as errors; the other 8 passed to a person |
 
 ## 2. Problem and context
 
-*Who is affected.* Small and medium-sized companies bidding for construction, goods and services, where the person preparing bids usually has other duties. Topic 06 asks how to help them reach more opportunities without a matching increase in resources. There are three bottlenecks, each backed by public data.
+*Who is affected.* Companies bidding for construction, goods and services, especially where the person preparing bids has other duties. Topic 06 asks how to help them reach more opportunities without a matching increase in resources. There are three bottlenecks, each backed by public data.
 
 *Table 1. Three bottlenecks and the evidence*
 
 | Bottleneck | Evidence |
 | --- | --- |
-| Missing suitable tenders | 548,789 tenders were published in 2025 [3], more than a small company can read. A VCCI and UNDP survey lists invitations that are not widely published among the common difficulties [4]. Among tenders with results, 51.56% had only one bidder [3]: competition is low, although this does not prove that bidders missed tenders |
+| Missing suitable tenders | 548,789 tenders were published in 2025 [3], more than one company can read. A VCCI and UNDP survey lists invitations that are not widely published among the common difficulties [4]. Among tenders with results, 51.56% had only one bidder [3]: competition is low, although this does not prove that bidders missed tenders |
 | Long documents, short deadlines | Too little time to prepare is also among the difficulties companies report most often [4]. One real document runs to 171 pages, of which only 34 are specific to the tender [5] |
 | Disqualification over paperwork | The Bidding Newspaper calls faulty bid security the most common group of errors [6]; an incorrect bid bond cannot be corrected after bid closing |
 
@@ -48,11 +47,11 @@ Results measured on 25/12/2026, before connecting any VNPT service; an open mode
 | VND 12.68 billion, Phú Thọ [7] | The final sentence, an unconditional promise to pay, was missing | It offered VND 11.863 billion against a winning price of 11.995 billion |
 | VND 108.256 billion, Quảng Ninh [8] | Wording on the obligation to pay was missing | The bidder admitted it had not rechecked the bank's letter; the tender was cancelled |
 
-*What practitioners say.* In the Phú Thọ case, L.V.T., director of the lead company in the disqualified joint venture, said the bank had left out the last line of the form while typing [7]. Many bidders acknowledge that the wording depends on the bank, which sometimes still uses a generic or outdated form [2]. Dr N.V.H., former head of the Public Procurement Agency, said of errors made at submission: “These are all errors that can be ruled out entirely if companies set up strict document control before submitting” (translated) [9]. Small companies lack exactly that: a second reader.
+*What practitioners say.* In the Phú Thọ case, L.V.T., director of the lead company in the disqualified joint venture, said the bank had left out the last line of the form while typing [7]. Many bidders acknowledge that the wording depends on the bank, which sometimes still uses a generic or outdated form [2]. Dr N.V.H., former head of the Public Procurement Agency, said of errors made at submission: “These are all errors that can be ruled out entirely if companies set up strict document control before submitting” (translated) [9]. ClauseBid adds exactly that step: a second reading before submission.
 
 *Why now.* In little more than two months the bid bond form was amended twice, by Circular 134/2026 from 09/09 and Circular 168/2026 from 14/11 [10] [11]. The new Law on Bidding takes effect on 01/03/2027. A form that was right last month may already be outdated for a tender issued this month.
 
-*Not yet validated.* The evidence above comes from the press, surveys and published data, not from a survey by the author.
+*Not yet validated.* The evidence above comes from the press, surveys and published data, not from a survey by the authors.
 
 ## 3. Current solutions and the gap
 
@@ -68,11 +67,11 @@ Results measured on 25/12/2026, before connecting any VNPT service; an open mode
 | Separating tender-specific text from forms | No | No | Not mentioned | Yes, against 38 forms |
 | Published accuracy | No | No | Not mentioned | Yes, with test code |
 
-ThauSo is stronger in tender data; DauThau.info is strong in search and legal Q&A [13]; Trí Nghĩa supports bid writing [14]. For a company with two people preparing bids, more opportunities does not mean more notices; it means knowing which few tenders are worth the work and submitting bids that are not rejected. ClauseBid concentrates on those two tasks.
+ThauSo is stronger in tender data; DauThau.info is strong in search and legal Q&A [13]; Trí Nghĩa supports bid writing [14]. For a bidder, more opportunities does not mean more notices; it means knowing which few tenders are worth the work and submitting bids that are not rejected. ClauseBid concentrates on those two tasks.
 
 *Where the world is heading.* China's national guidance on AI in bidding includes suggesting suitable tenders to bidders and letting them check their own bids before submission [15]. South Korea is spending KRW 1.78 billion on an AI platform that helps public agencies prepare requests for proposals [16]. A 2026 study of an AI assistant for bidders notes that most research still serves the buying side [17]. In Croatia and Romania, the effort of preparing a bid is the leading administrative obstacle before a public contract is signed, cited by 44% and 55% of companies surveyed [18].
 
-*The gap:* buyers are getting more and more help from AI while small bidders still check everything by eye. ClauseBid stands on the bidder's side.
+*The gap:* buyers are getting more and more help from AI while many bidders still check everything by eye. ClauseBid stands on the bidder's side.
 
 ## 4. Goals and success criteria
 
@@ -82,7 +81,7 @@ ThauSo is stronger in tender data; DauThau.info is strong in search and legal Q&
 | --- | --- | --- | --- |
 | Correct tender in the top 10 | 66/100, 95% confidence interval 56 to 75; equal to using location and size only | Better than location and size only, with the confidence interval of the difference above 0 | At least 300 trials, same set for both methods |
 | Violations in bidding documents detected | Unfamiliar wording: 0/16 with rules only, 15/16 with the stand-in model | 80% or more with the VNPT model, under 10% flagged unnecessarily | 60 new clauses, with and without the model |
-| Warnings that are correct | 17/17 sentences | 85% or more | Same 60 clauses |
+| Warnings that are correct, excluding “Uncertain” suggestions | 17/17 sentences with rules | 85% or more, rules and AI together | Same 60 clauses |
 | Requirements read correctly | 70/71, on documents used in development | 90% or more | 3 documents never used before |
 | Time to review one document | Not measured | At least 30% less | 3 to 5 bid staff, with and without ClauseBid |
 
@@ -110,7 +109,7 @@ The assistant takes files or a one-line request, plans the work, calls the right
 
 *Figure 4. Features across the three steps of a tender. The five shaded cells form the main flow to be completed in Round 2; the others are supporting features that already run*
 
-*Step 1. Find and choose.* The company enters its profile once. New tender notices are collected every day from public pages, each with its source link. ClauseBid ranks them on three grounds: work similar to completed contracts, locations already served, and a manageable size. Tenders far beyond its capacity are pushed down; missing information is marked unknown.
+*Step 1. Find and choose.* The company enters its profile once. New tender notices are collected every day from public pages, each with its source link. ClauseBid ranks them on three grounds: work similar to completed contracts, locations already served, and a manageable size. Location and size help most today; AI matching of meaning moves the right tender slightly higher but has not yet added any to the top 10 (Section 6). Tenders far beyond its capacity are pushed down; missing information is marked unknown.
 
 ![Tender finder](figures/screen-find.png)
 
@@ -136,7 +135,7 @@ The assistant takes files or a one-line request, plans the work, calls the right
 
 ### 5.3 Why AI is needed
 
-Written rules only recognise wording they already know. The bidding documents for a road in Bình Định required that “for each type of equipment to be mobilised, at least 50% must be owned by the bidder” (translated) [21]. The rules miss this sentence; the language model catches it. To choose an approach, the author measured options that run locally on 32 violating and 32 valid sentences written for the test.
+Written rules only recognise wording they already know. The bidding documents for a road in Bình Định required that “for each type of equipment to be mobilised, at least 50% must be owned by the bidder” (translated) [21]. The rules miss this sentence; the language model catches it. To choose an approach, the authors measured options that run locally on 32 violating and 32 valid sentences written for the test.
 
 *Table 5. Options for clause review*
 
@@ -149,7 +148,7 @@ Written rules only recognise wording they already know. The bidding documents fo
 | Rules plus a medium model (Qwen3.5 4B), asked rule by rule with examples | Detected 30/32, wrong on 3/32 | The approach ClauseBid chose; stands in for the VNPT model |
 | Rules plus the VNPT large language model | Not measured, awaiting access keys | Must beat the stand-in, above all on unnecessary flags |
 
-*What is lost if the AI is switched off?* The ability to recognise unfamiliar wording. To measure this, the author wrote 32 more sentences after the way of questioning the model had been fixed. Checking of papers does not change, because that part is deliberately not given to AI.
+*What is lost if the AI is switched off?* The ability to recognise unfamiliar wording. To measure this, the authors wrote 32 more sentences after the way of questioning the model had been fixed. Checking of papers does not change, because that part is deliberately not given to AI.
 
 *Table 6. With and without AI*
 
@@ -159,10 +158,10 @@ Written rules only recognise wording they already know. The bidding documents fo
 | 7 clauses from real documents, reported by the press | 4 detected | 7 detected |
 | 16 new valid sentences | None flagged | 4 flagged unnecessarily |
 | 62 clauses from 7 real documents with no known violation | None flagged | 10 flagged unnecessarily |
-| Tender finder, 100 trials | 66 | 66, no gain yet |
+| Tender finder, 100 trials: right tender in the top 10 | 66 | 66, ranked slightly higher |
 | Checking bid bonds, price tables, dates | Complete | AI not used |
 
-The AI recognises more but also flags too much, so its findings are shown at two levels. Only a clause that also passes the verification gate becomes a warning: with this small model that leaves 3 of the 16 violations and none of the 16 valid sentences. The rest are shown as “Uncertain”, a suggestion to read the clause again. The AI cannot delete a finding made by a rule: when the two disagree, the user decides.
+The AI recognises more but also flags too much, so its findings are shown at two levels. Only a clause that also passes the verification gate becomes a warning: with this small model that leaves 3 of the 16 violations and none of the 16 valid sentences. The rest are shown as “Uncertain”, a suggestion to read the clause again, because overall the AI was right in 15 of its 19 flags (79%), below the 85% target set for warnings. The AI cannot delete a finding made by a rule: when the two disagree, the user decides.
 
 ### 5.4 Architecture and technology
 
@@ -217,27 +216,27 @@ Five checks rely on the general provision in Article 26(2), so they are shown on
 | --- | --- |
 | Tender finder, 100 cases of a bidder returning | Correct tender in the top 10: 66 times. Location and size only: 66. Words only: 41. Meaning only, by AI: 39. Random: 17 |
 | 7 real bidding documents, 845 pages | 70/71 requirements read correctly, 1 clause worth asking about, no false warnings |
-| Real errors reported by the press, held-out set | 64/74 detected |
+| Real errors in bidding documents reported by the press, held-out set | 64/74 detected |
 | Questions on real documents | 22/22 answered correctly; 28/28 questions with no answer in the document correctly declined |
 | 272 bid bonds missing one of five key Vietnamese words for “or”, “not”, “refuse” and “must” | 264 flagged as errors, 8 passed to a person, none missed |
-| 2,284 bid bonds missing any one word in the undertakings | 1,740 flagged as errors, 376 passed to a person, 156 noted as a minor word, 12 not flagged (the words for “number” and “of” when citing a legal text) |
+| 2,284 bid bonds missing any one word in the undertakings | 1,740 flagged as errors, 376 passed to a person, 156 noted as missing a minor word, 12 not flagged. All 12 only lack the word for “of” or “number” in the citation of Decree 214/2025; the decree number is intact |
 | 2,419 bid bonds with one word missing or one accent wrong in a name, from 16 real tenders | All 2,419 flagged as errors |
 | 112 bid bonds worded differently but complete, or with correct names | No false warnings |
 | Assistant on the 7 real documents | 6 to 7 steps, 3 to 5 files drafted, 2 to 7 decisions left for a person; about 1 second after reading |
-| Automatic collection of tenders and legal texts | Five known bidding regulations were hidden and the system searched 266 texts for them: 4 found, no false suggestions; the fifth was older than the list on the portal. One run collected 38 open tenders |
+| Automatic collection of tenders and legal texts | One run collected 38 open tenders. Five known bidding regulations were hidden and searched for among 266 texts: 4 found, no false suggestions |
 | Reading speed | 845 pages in 12 seconds on a laptop |
 
 ![Before and after](figures/results-en.svg)
 
 *Figure 10. First and current versions on real data*
 
-*How the finder was tested.* In each trial the system only knows the tenders a bidder had entered before, then ranks 60 tenders published around that time. Location and size alone already reach 66, so AI matching of meaning has not yet brought any extra tender into the top 10; it only moves the correct one slightly higher (mean reciprocal rank 0.41 against 0.37). VNPT Embedding must beat this baseline to be worth using.
+*How the finder was tested.* In each trial the system only knows the tenders a bidder had entered before, then ranks 60 tenders published around that time. AI matching of meaning only raises the rank of the correct tender (mean reciprocal rank 0.41 against 0.37); VNPT Embedding must beat this baseline to be worth using.
 
-*Held-out set.* The rules were written from 91 errors in 14 articles. They were then measured on 74 errors in 12 other articles not seen while writing the rules; the errors were identified by the newspaper, not by the author. The first version scored 0/74 because these checks did not exist yet.
+*Held-out set.* The rules were written from 91 errors in 14 articles. They were then measured on 74 errors in 12 other articles not seen while writing the rules; all were made by buyers, such as demanding a sales licence or setting similar-contract values too high, and were identified by the newspaper, not by the authors. The first version scored 0/74 because these checks did not exist yet.
 
 *Available now:* the full flow from finding tenders to checking bids in a web interface, with 375 automated tests passing. *Not yet available:* results with live VNPT services (the connection is written and has only been tested against a simulated server), figures for scanned bid bonds and handwriting, and trials with bid staff.
 
-*Limits.* The seven real documents were also used to improve the reader, so new documents may give lower results. The test bid bonds contain errors generated systematically from the official form, not letters from real banks. The clause review sentences were written by the author and have not been reviewed by an expert; the sample is small, so 15/16 has a 95% confidence interval of 72 to 99%. The result shows that AI is worth adding, not the accuracy to expect in operation.
+*Limits.* The seven real documents were also used to improve the reader, so new documents may give lower results. The test bid bonds contain errors generated systematically from the official form, not letters from real banks. The clause review sentences were written by the authors and have not been reviewed by an expert; the sample is small, so 15/16 has a 95% confidence interval of 72 to 99%. The result shows that AI is worth adding, not the accuracy to expect in operation.
 
 ## 7. MVP scope and plan
 
@@ -291,7 +290,7 @@ Five checks rely on the general provision in Article 26(2), so they are shown on
 | Open tenders | Collected daily from the tender section of the Bidding Newspaper; users import an Excel table or paste a notice | Only pages that allow automated reading; only facts and links are kept. No automated collection from the national e-procurement system because its search is protected by a captcha; a direct connection needs support from the authority or VNPT |
 | Bidding documents, award results | 7 public documents; 292 awards from the press | A source link is kept for every item |
 | Legal texts | 16 texts, 5 of them in full; new texts collected from the Government document portal and the Official Gazette | Public documents of the State |
-| Company files | Uploaded by users | Stay on their computer or server, can be deleted, and actions are logged. The MVP serves one company per installation and does not encrypt files itself; a shared version must separate each customer's data and encrypt it at rest and in transit before it goes on sale |
+| Company files | Uploaded by users | Stay on their computer or server, can be deleted, and actions are logged. The MVP serves one company per installation and does not encrypt files itself; a shared version must separate each customer's data and encrypt it at rest and in transit before wider release |
 
 *Table 14. Main risks and responses*
 
@@ -299,12 +298,12 @@ Five checks rely on the general provision in Article 26(2), so they are shown on
 | --- | --- | --- | --- |
 | AI invents or misquotes | High | Quotes must match verbatim; numbers in an answer must appear in the quote | Drop the finding and show only the source passage |
 | Documents carry instructions to steer the AI | Medium | Sentences aimed at the AI are found and blocked before sending; the model cannot submit, send or delete | Use rules only for that file |
-| ClauseBid misses an error and a customer is disqualified | High | Every check records the files, form, applicable date and result of each item; unchecked parts are stated | Reproduce the case, add it to the tests, alert customers with similar bids, refund that tender |
+| ClauseBid misses an error and a customer is disqualified | High | Every check records the files, form, applicable date and result of each item; unchecked parts are stated | Reproduce the case, add it to the tests, alert customers with similar bids |
 | Personal data leaks (Law 91/2025, Decree 356/2025) | Medium | Names, ID numbers, phones and accounts are masked before text is sent to AI | Run fully on the local machine with external services off |
 | Regulations change or a rule misreads the law | High | Rules carry effective dates and lock when a text changes; experts are invited to review them | Pass to a person until updated |
 | Users trust the result blindly | Medium | The wording is “no error found within the checks”, never “valid”; signatures and seals go to a person | Require confirmation before export |
 | Law on Artificial Intelligence 134/2025, in force from 01/03/2026 [20] | Medium | Users know they are working with AI (Article 11(1)), can see the evidence and always decide | Turn the model off and use rules only |
-| Too little data on new tenders | High | Collect new notices daily, import tables, paste notices; state clearly that this is part of the market | Partner for official data |
+| Too little data on new tenders | High | Collect notices daily, import tables; state that this is only part of the market | Partner for official data |
 
 Scanned pages sent to SmartReader are images, so personal data in them cannot yet be masked; the interface states this. Open-source libraries are listed with their licences; PyMuPDF is under AGPL, so a commercial release must buy a licence or replace it. ClauseBid only recommends; the user decides and is responsible for submission.
 
@@ -321,7 +320,7 @@ Scanned pages sent to SmartReader are images, so personal data in them cannot ye
 9. [Improving the chance of winning: the right diagnosis, the right strategy](https://baodauthau.vn/toi-uu-hoa-co-hoi-trung-thau-bat-dung-benh-chon-dung-chien-luoc-post203303.html). Interview with Dr N.V.H., Bidding Newspaper, in Vietnamese.
 10. [Circular 134/2026/TT-BTC: some tenders have not adopted the new rules](https://baodauthau.vn/thong-tu-1342026tt-btc-mot-so-goi-thau-chua-cap-nhat-quy-dinh-moi-post209324.html). Bidding Newspaper, in Vietnamese.
 11. [Circular 168/2026/TT-BTC, Article 7(5)](https://congbao.chinhphu.vn/van-ban/thong-tu-so-168-2026-tt-btc-472042.htm). Official Gazette of the Government, in Vietnamese.
-12. [ThauSo, home page and pricing](https://thauso.vn/). Read on 24/12/2026.
+12. [ThauSo, home page](https://thauso.vn/). Read on 24/12/2026.
 13. [DauThau.info launches a new version of its bidding AI](https://dauthau.asia/news/savefile/tin-tuc/dauthau-info-hop-tac-luatvietnam-vn-ra-mat-ai-tu-van-dau-thau-phien-ban-moi-1696.html). DauThau.info, read through a summary only.
 14. [Using AI to analyse and write bids](https://tringhiatech.vn/vi/cau-chuyen-chuyen-doi-so/ung-dung-ai-trong-phan-tich-va-viet-ho-so-du-thau-sr85). Trí Nghĩa.
 15. [Implementation opinions on accelerating AI in bidding, Document 195 of 2026](https://www.gov.cn/zhengce/zhengceku/202602/content_7058164.htm). National Development and Reform Commission of China, in Chinese.
