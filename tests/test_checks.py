@@ -6,10 +6,10 @@ from pathlib import Path
 import pytest
 import yaml
 
-from bidproof.core.budget import Budget
-from bidproof.core.gate import Gate
-from bidproof.core.search import Index
-from bidproof.tender import checks, extract, ingest, laws, rules
+from clausebid.core.budget import Budget
+from clausebid.core.gate import Gate
+from clausebid.core.search import Index
+from clausebid.tender import checks, extract, ingest, laws, rules
 
 ROOT = Path(__file__).resolve().parents[1]
 HEAD = "Tên gói thầu: Mua sắm vật tư\nNgày phát hành HSMT: 01/12/2026\nThời điểm đóng thầu: 25/12/2026\nGiá gói thầu: 2.000.000.000 đồng\nChương III. TIÊU CHUẨN ĐÁNH GIÁ\n"
@@ -105,7 +105,7 @@ def test_one_demand_over_two_pages_is_one_finding(svc):
 @pytest.mark.parametrize("answer, label, want", [("YES", "SUPPORTED", {"UNCERTAIN"}), ("YES", "UNSUPPORTED", {"UNCERTAIN"}), ("NO", "SUPPORTED", set())])
 def test_model_finds_new_wording_and_contradiction_goes_to_a_person(tmp_path, answer, label, want):
     """Câu lấy từ hồ sơ mời thầu thật mà quy tắc bỏ sót. Hai bước của mô hình trái ý nhau thì người xem quyết định, không lặng lẽ bỏ."""
-    from bidproof.core.llm import Gateway
+    from clausebid.core.llm import Gateway
     asked = []
 
     class Said(Gateway):
@@ -127,7 +127,7 @@ def test_model_finds_new_wording_and_contradiction_goes_to_a_person(tmp_path, an
 @pytest.mark.parametrize("answer, label", [("NO", "SUPPORTED"), ("YES", "UNSUPPORTED"), ("exception", "SUPPORTED")])
 def test_model_cannot_delete_what_a_rule_already_proved(tmp_path, answer, label):
     """Mô hình bất đồng thì phát hiện chuyển sang cần người xem, không biến mất."""
-    from bidproof.core.llm import Gateway
+    from clausebid.core.llm import Gateway
 
     class Said(Gateway):
         def __init__(self):

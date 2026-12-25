@@ -4,7 +4,7 @@ async function call(method, url, { json, form } = {}) {
   if (json !== undefined) { opt.headers = { "Content-Type": "application/json" }; opt.body = JSON.stringify(json); }
   if (form) opt.body = form;
   let res;
-  try { res = await fetch("/api/" + url, opt); } catch { throw Error("Không kết nối được máy chủ. Kiểm tra cửa sổ lệnh đang chạy BidProof."); }
+  try { res = await fetch("/api/" + url, opt); } catch { throw Error("Không kết nối được máy chủ. Kiểm tra cửa sổ lệnh đang chạy ClauseBid."); }
   const body = await res.json().catch(() => ({}));
   if (res.status === 401 && url !== "login") dispatchEvent(new Event("signed-out"));
   if (!res.ok) throw Object.assign(Error(typeof body.detail === "string" ? body.detail : `Máy chủ báo lỗi ${res.status}`), { status: res.status });

@@ -1,4 +1,4 @@
-# BidProof
+# ClauseBid
 
 *An AI assistant that helps companies find the right tenders and avoid disqualification over paperwork errors*
 
@@ -13,7 +13,7 @@
 
 In Quảng Trị, a bidder offered VND 11.8 billion less than the winner of a VND 115 billion tender and was still disqualified, because the amount in its bid bond did not match in figures and in words [1]. In Vĩnh Long, a joint venture was removed from a VND 90.22 billion tender because two words, “hoặc không” (“or fails to”), were missing from its bid bond [2]. Both were stopped by a line of text, not by price.
 
-BidProof is an AI assistant for companies with only one or two people preparing bids. Users drop in the bidding documents and their own bid; the assistant reads, compares, drafts the papers that need to go out, and stops only where a person must decide. Every finding opens at the exact line in the source document.
+ClauseBid is an AI assistant for companies with only one or two people preparing bids. Users drop in the bidding documents and their own bid; the assistant reads, compares, drafts the papers that need to go out, and stops only where a person must decide. Every finding opens at the exact line in the source document.
 
 ![Six key features](figures/highlights-en.svg)
 
@@ -58,7 +58,7 @@ Results measured on 25/12/2026, before connecting any VNPT service; an open mode
 
 *Table 3. Comparison with current options, based on public information read up to 24/12/2026*
 
-| Feature | Manual work | General chatbot | ThauSo [12] | BidProof |
+| Feature | Manual work | General chatbot | ThauSo [12] | ClauseBid |
 | --- | --- | --- | --- | --- |
 | Finding open tenders | Filter on the national system | No | Filter by field, area, price; updated every 30 minutes | New notices collected daily, ranked by contracts already completed, with reasons |
 | Summary and Q&A | Read it yourself | Yes, may misquote | Yes, with a confidence level | Yes, quotes matched to the source page |
@@ -68,11 +68,11 @@ Results measured on 25/12/2026, before connecting any VNPT service; an open mode
 | Separating tender-specific text from forms | No | No | Not mentioned | Yes, against 38 forms |
 | Published accuracy | No | No | Not mentioned | Yes, with test code |
 
-ThauSo is stronger in tender data; DauThau.info is strong in search and legal Q&A [13]; Trí Nghĩa supports bid writing [14]. For a company with two people preparing bids, more opportunities does not mean more notices; it means knowing which few tenders are worth the work and submitting bids that are not rejected. BidProof concentrates on those two tasks.
+ThauSo is stronger in tender data; DauThau.info is strong in search and legal Q&A [13]; Trí Nghĩa supports bid writing [14]. For a company with two people preparing bids, more opportunities does not mean more notices; it means knowing which few tenders are worth the work and submitting bids that are not rejected. ClauseBid concentrates on those two tasks.
 
 *Where the world is heading.* China's national guidance on AI in bidding includes suggesting suitable tenders to bidders and letting them check their own bids before submission [15]. South Korea is spending KRW 1.78 billion on an AI platform that helps public agencies prepare requests for proposals [16]. A 2026 study of an AI assistant for bidders notes that most research still serves the buying side [17]. In Croatia and Romania, the effort of preparing a bid is the leading administrative obstacle before a public contract is signed, cited by 44% and 55% of companies surveyed [18].
 
-*The gap:* buyers are getting more and more help from AI while small bidders still check everything by eye. BidProof stands on the bidder's side.
+*The gap:* buyers are getting more and more help from AI while small bidders still check everything by eye. ClauseBid stands on the bidder's side.
 
 ## 4. Goals and success criteria
 
@@ -84,7 +84,7 @@ ThauSo is stronger in tender data; DauThau.info is strong in search and legal Q&
 | Violations in bidding documents detected | Unfamiliar wording: 0/16 with rules only, 15/16 with the stand-in model | 80% or more with the VNPT model, under 10% flagged unnecessarily | 60 new clauses, with and without the model |
 | Warnings that are correct | 17/17 sentences | 85% or more | Same 60 clauses |
 | Requirements read correctly | 70/71, on documents used in development | 90% or more | 3 documents never used before |
-| Time to review one document | Not measured | At least 30% less | 3 to 5 bid staff, with and without BidProof |
+| Time to review one document | Not measured | At least 30% less | 3 to 5 bid staff, with and without ClauseBid |
 
 *Expected impact.* For a 171-page document, at 2 minutes of careful reading per page, reading 34 pages instead of 171 cuts the time from about 5.7 hours to 1.1 hours. A company entering 20 tenders a year saves about 90 hours of reading. Two minutes and 20 tenders are assumptions, to be replaced by measured figures during the trial.
 
@@ -104,13 +104,13 @@ The assistant takes files or a one-line request, plans the work, calls the right
 
 *Four built-in limits.* The assistant never submits a bid, sends a letter, approves or deletes anything for the user. Each run is capped at 14 steps and 90 seconds. The language model may only propose the order of work and cannot create new tools. Until a model is connected, as in the current version, the assistant follows a preset order: an automated workflow that checks its own results. Text hidden in a document to steer the AI is blocked before it reaches the model.
 
-### 5.2 What users do with BidProof
+### 5.2 What users do with ClauseBid
 
 ![Feature map](figures/feature-map-en.svg)
 
 *Figure 4. Features across the three steps of a tender. The five shaded cells form the main flow to be completed in Round 2; the others are supporting features that already run*
 
-*Step 1. Find and choose.* The company enters its profile once. New tender notices are collected every day from public pages, each with its source link. BidProof ranks them on three grounds: work similar to completed contracts, locations already served, and a manageable size. Tenders far beyond its capacity are pushed down; missing information is marked unknown.
+*Step 1. Find and choose.* The company enters its profile once. New tender notices are collected every day from public pages, each with its source link. ClauseBid ranks them on three grounds: work similar to completed contracts, locations already served, and a manageable size. Tenders far beyond its capacity are pushed down; missing information is marked unknown.
 
 ![Tender finder](figures/screen-find.png)
 
@@ -124,7 +124,7 @@ The assistant takes files or a one-line request, plans the work, calls the right
 
 *Figure 6. Clause review: the document cites a bond form that has been amended (sample data)*
 
-*Step 3. Prepare and submit.* BidProof fills in the bid bond and power of attorney forms, then checks the whole bid. The bond is compared word by word with the form in force, including the names of the buyer, the tender and the bidder. Each error comes with the correct wording and a ready letter asking the bank to reissue, while there is still time.
+*Step 3. Prepare and submit.* ClauseBid fills in the bid bond and power of attorney forms, then checks the whole bid. The bond is compared word by word with the form in force, including the names of the buyer, the tender and the bidder. Each error comes with the correct wording and a ready letter asking the bank to reissue, while there is still time.
 
 ![Bid check](figures/screen-bid-check.png)
 
@@ -132,7 +132,7 @@ The assistant takes files or a one-line request, plans the work, calls the right
 
 *Figure 7. Bid bond check, recreating the error in the VND 90.22 billion tender in Vĩnh Long (sample data)*
 
-*Two versions in force at once.* Circular 168/2026 turned Forms 04A and 04B into two versions. Bidding documents based on forms 3A, 4A, 5A, 11A and 12A use the version with four undertakings; the others use five, adding refusal to negotiate the contract [11]. BidProof picks the version from the form number of the tender, and asks the user when the number cannot be read.
+*Two versions in force at once.* Circular 168/2026 turned Forms 04A and 04B into two versions. Bidding documents based on forms 3A, 4A, 5A, 11A and 12A use the version with four undertakings; the others use five, adding refusal to negotiate the contract [11]. ClauseBid picks the version from the form number of the tender, and asks the user when the number cannot be read.
 
 ### 5.3 Why AI is needed
 
@@ -146,7 +146,7 @@ Written rules only recognise wording they already know. The bidding documents fo
 | Small embedding model (multilingual-e5-small) | Ranked 58% of pairs correctly; guessing gives 50% | Finds related passages, cannot tell a ban from a permission |
 | Inference model (mDeBERTa, 339 MB) | Detected 2/32, wrong on 1/32 | Recognises almost no violations |
 | Small language models (Qwen3 0.6B and 1.7B) | Detected 19/32 and 18/32, wrong on 21/32 and 13/32 | Too many false warnings to be usable |
-| Rules plus a medium model (Qwen3.5 4B), asked rule by rule with examples | Detected 30/32, wrong on 3/32 | The approach BidProof chose; stands in for the VNPT model |
+| Rules plus a medium model (Qwen3.5 4B), asked rule by rule with examples | Detected 30/32, wrong on 3/32 | The approach ClauseBid chose; stands in for the VNPT model |
 | Rules plus the VNPT large language model | Not measured, awaiting access keys | Must beat the stand-in, above all on unnecessary flags |
 
 *What is lost if the AI is switched off?* The ability to recognise unfamiliar wording. To measure this, the author wrote 32 more sentences after the way of questioning the model had been fixed. Checking of papers does not change, because that part is deliberately not given to AI.
@@ -168,9 +168,9 @@ The AI recognises more but also flags too much, so its findings are shown at two
 
 ![Architecture](figures/architecture-en.svg)
 
-*Figure 8. Five technology layers. The bold frame marks the verification layer built by BidProof*
+*Figure 8. Five technology layers. The bold frame marks the verification layer built by ClauseBid*
 
-*Automatic updates.* Every day BidProof reads tender notices in the Bidding Newspaper and the lists of new legal texts on the Government document portal and the Official Gazette. Texts related to bidding go to a waiting list; one click downloads the full text and fills in the amended articles, and only after the user confirms does it become a basis for checking.
+*Automatic updates.* Every day ClauseBid reads tender notices in the Bidding Newspaper and the lists of new legal texts on the Government document portal and the Official Gazette. Texts related to bidding go to a waiting list; one click downloads the full text and fills in the amended articles, and only after the user confirms does it become a basis for checking.
 
 *Data flow.* A document is converted to text with page numbers, split into clauses, and compared with the law in force on the issue date. Personal data is masked before anything is sent to AI. AI output returns to the verification layer before it reaches the user.
 
@@ -276,11 +276,11 @@ Five checks rely on the general provision in Article 26(2), so they are shown on
 | Basic | VND 299,000 | Assistant; 100 bid checks; review of 10 bidding documents |
 | Business | VND 999,000 | Several users, multi-tender plan, installation on a private server |
 
-Prices sit within the range ThauSo currently charges, VND 199,000 to 1,499,000 [12]. BidProof does not charge by win rate or number of warnings, so it gains nothing from raising more of them. The AI cost per document will be measured in Round 2, with a target below 20% of the price.
+Prices sit within the range ThauSo currently charges, VND 199,000 to 1,499,000 [12]. ClauseBid does not charge by win rate or number of warnings, so it gains nothing from raising more of them. The AI cost per document will be measured in Round 2, with a target below 20% of the price.
 
-*First ten customers.* The data contains 76 bidders that entered two or more tenders, mostly in construction. BidProof will contact this group, offering a free check of one real bid bond. The 60-day target is 10 trial users and 3 paying customers.
+*First ten customers.* The data contains 76 bidders that entered two or more tenders, mostly in construction. ClauseBid will contact this group, offering a free check of one real bid bond. The 60-day target is 10 trial users and 3 paying customers.
 
-*If the features are copied.* The national system could check bond forms itself, and competitors could add word-by-word comparison. BidProof would still have three advantages: it checks before the bank issues the letter, while changes are possible; it cross-checks the whole bid, not one letter; and it works for the bidder. From the second year, the main asset is a library of real, anonymised errors, collected with customers' consent and used to warn about common errors by type of tender and document.
+*If the features are copied.* The national system could check bond forms itself, and competitors could add word-by-word comparison. ClauseBid would still have three advantages: it checks before the bank issues the letter, while changes are possible; it cross-checks the whole bid, not one letter; and it works for the bidder. From the second year, the main asset is a library of real, anonymised errors, collected with customers' consent and used to warn about common errors by type of tender and document.
 
 *Growth channels.* Bundling with digital signatures and e-invoices through VNPT's provincial offices, which serve the same business customers; contractor associations; and a weekly analysis of common bid errors to attract free users.
 
@@ -301,14 +301,14 @@ Prices sit within the range ThauSo currently charges, VND 199,000 to 1,499,000 [
 | --- | --- | --- | --- |
 | AI invents or misquotes | High | Quotes must match verbatim; numbers in an answer must appear in the quote | Drop the finding and show only the source passage |
 | Documents carry instructions to steer the AI | Medium | Sentences aimed at the AI are found and blocked before sending; the model cannot submit, send or delete | Use rules only for that file |
-| BidProof misses an error and a customer is disqualified | High | Every check records the files, form, applicable date and result of each item; unchecked parts are stated | Reproduce the case, add it to the tests, alert customers with similar bids, refund that tender |
+| ClauseBid misses an error and a customer is disqualified | High | Every check records the files, form, applicable date and result of each item; unchecked parts are stated | Reproduce the case, add it to the tests, alert customers with similar bids, refund that tender |
 | Personal data leaks (Law 91/2025, Decree 356/2025) | Medium | Names, ID numbers, phones and accounts are masked before text is sent to AI | Run fully on the local machine with external services off |
 | Regulations change or a rule misreads the law | High | Rules carry effective dates and lock when a text changes; experts are invited to review them | Pass to a person until updated |
 | Users trust the result blindly | Medium | The wording is “no error found within the checks”, never “valid”; signatures and seals go to a person | Require confirmation before export |
 | Law on Artificial Intelligence 134/2025, in force from 01/03/2026 [20] | Medium | Users know they are working with AI (Article 11(1)), can see the evidence and always decide | Turn the model off and use rules only |
 | Too little data on new tenders | High | Collect new notices daily, import tables, paste notices; state clearly that this is part of the market | Partner for official data |
 
-Scanned pages sent to SmartReader are images, so personal data in them cannot yet be masked; the interface states this. Open-source libraries are listed with their licences; PyMuPDF is under AGPL, so a commercial release must buy a licence or replace it. BidProof only recommends; the user decides and is responsible for submission.
+Scanned pages sent to SmartReader are images, so personal data in them cannot yet be masked; the interface states this. Open-source libraries are listed with their licences; PyMuPDF is under AGPL, so a commercial release must buy a licence or replace it. ClauseBid only recommends; the user decides and is responsible for submission.
 
 ## References
 

@@ -9,10 +9,10 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT), str(ROOT / "bench")]
-from bidproof.core.budget import Budget  # noqa: E402
-from bidproof.core.gate import Gate  # noqa: E402
-from bidproof.core.textvi import fold  # noqa: E402
-from bidproof.tender import checks, extract, ingest, laws, rules  # noqa: E402
+from clausebid.core.budget import Budget  # noqa: E402
+from clausebid.core.gate import Gate  # noqa: E402
+from clausebid.core.textvi import fold  # noqa: E402
+from clausebid.tender import checks, extract, ingest, laws, rules  # noqa: E402
 
 MONEY = ("bao_dam_gia_tri", "doanh_thu", "nguon_luc", "hop_dong_tt", "hsdt_ngay", "bao_dam_ngay")
 ISSUE_DAY = dt.date(2026, 12, 1)
@@ -71,8 +71,8 @@ def news(f: Path) -> dict[str, list]:
 
 def qa(name: str) -> list[tuple[bool, bool, str]]:
     """(trả lời được không, đúng không, câu hỏi). Câu không có trong hồ sơ thì đúng nghĩa là từ chối."""
-    from bidproof.tender import ask, fit
-    from bidproof.tender.pipeline import Service
+    from clausebid.tender import ask, fit
+    from clausebid.tender.pipeline import Service
     qs = yaml.safe_load((ROOT / "bench/real/questions.yaml").read_text(encoding="utf-8"))
     s = Service(tempfile.mkdtemp())
     s.llm = None

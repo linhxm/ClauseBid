@@ -5,8 +5,8 @@ import tempfile
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parents[1]))
-from bidproof.tender.fit import load_profile
-from bidproof.tender.pipeline import Service
+from clausebid.tender.fit import load_profile
+from clausebid.tender.pipeline import Service
 
 ROOT = Path(__file__).resolve().parents[1]
 for _s in (sys.stdout, sys.stderr):

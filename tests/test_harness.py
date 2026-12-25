@@ -3,12 +3,12 @@ import time
 
 import pytest
 
-from bidproof.core.budget import Budget
-from bidproof.core.llm import Gateway, LLMError
-from bidproof.core.trace import Trace, verify_chain
-from bidproof.harness.loop import parse_action, run
-from bidproof.harness.policy import Policy
-from bidproof.harness.tools import Tools
+from clausebid.core.budget import Budget
+from clausebid.core.llm import Gateway, LLMError
+from clausebid.core.trace import Trace, verify_chain
+from clausebid.harness.loop import parse_action, run
+from clausebid.harness.policy import Policy
+from clausebid.harness.tools import Tools
 
 
 @pytest.mark.parametrize("cmd", [
@@ -107,7 +107,7 @@ def test_stale_output_rejected(tmp_path):
 
 
 def test_tampering_with_verifier_is_reported(tmp_path, monkeypatch):
-    import bidproof.harness.loop as loop
+    import clausebid.harness.loop as loop
     pkg = tmp_path / "pkg"
     pkg.mkdir()
     (pkg / "gate.py").write_text("x = 1")

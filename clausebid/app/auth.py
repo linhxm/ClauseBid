@@ -24,7 +24,7 @@ ROLES = {
     "staff": ("Nhân viên hồ sơ", {"package.write", "profile.write", "rule.draft"}),
     "viewer": ("Chỉ xem", set()),
 }
-COOKIE = "bidproof_session"
+COOKIE = "clausebid_session"
 HOURS = 12
 MIN_LEN = 10
 _N = {"n": 2**14, "r": 8, "p": 1}

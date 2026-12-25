@@ -15,7 +15,7 @@ SECRET = ("KEY", "TOKEN", "SECRET", "PASSWORD")
 
 
 def find_bash() -> str:
-    if (b := os.getenv("BIDPROOF_BASH")):
+    if (b := os.getenv("CLAUSEBID_BASH")):
         return b
     if os.name == "nt":     # tránh bash.exe của WSL trong System32
         if (git := shutil.which("git")):

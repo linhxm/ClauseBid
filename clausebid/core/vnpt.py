@@ -2,7 +2,7 @@
 
 Mỗi dịch vụ có thể có bộ khóa riêng (VNPT_LLM_TOKEN, VNPT_LLM_TOKEN_ID, VNPT_LLM_TOKEN_KEY, tương tự cho EMBED, READER,
 VOICE, BOT); thiếu thì dùng bộ khóa chung VNPT_TOKEN, VNPT_TOKEN_ID, VNPT_TOKEN_KEY. Chưa có khóa thì dịch vụ coi như
-chưa nối: phần còn lại của BidProof vẫn chạy ngoại tuyến và nói rõ điều đó.
+chưa nối: phần còn lại của ClauseBid vẫn chạy ngoại tuyến và nói rõ điều đó.
 Chưa gọi thật lần nào vì chưa được cấp khóa. Phần trả về của SmartReader được đọc theo kiểu chịu được khác biệt.
 """
 from __future__ import annotations
@@ -132,9 +132,9 @@ def read_image(data: bytes, name: str = "trang.png") -> str:
     mark = (up.get("object") or {}).get("hash")
     if not mark:
         raise VnptError("SmartReader không trả mã tệp")
-    out = _call("READER", "/rpa-service/aidigdoc/v1/ocr/scan-table", 90, {"mac-address": "BIDPROOF"},
+    out = _call("READER", "/rpa-service/aidigdoc/v1/ocr/scan-table", 90, {"mac-address": "CLAUSEBID"},
                 json={"file_hash": mark, "file_type": "pdf" if name.endswith(".pdf") else "image", "token": uuid.uuid4().hex,
-                      "client_session": f"BIDPROOF_{uuid.uuid4().hex[:12]}", "details": True})
+                      "client_session": f"CLAUSEBID_{uuid.uuid4().hex[:12]}", "details": True})
     return "\n".join(_lines(out.get("object"))).strip()
 
 
@@ -203,7 +203,7 @@ def listen(audio: bytes) -> str:
 # ---------- SmartBot ----------
 def bot(system: str, user: str) -> str:
     out = _call("BOT", os.getenv("VNPT_BOT_URL", "https://assistant-stream.vnpt.vn/v1/conversation"), 60, json={
-        "bot_id": os.getenv("VNPT_BOT_ID"), "sender_id": "bidproof", "text": mask(user)[:12000], "input_channel": "livechat", "session_id": uuid.uuid4().hex,
+        "bot_id": os.getenv("VNPT_BOT_ID"), "sender_id": "clausebid", "text": mask(user)[:12000], "input_channel": "livechat", "session_id": uuid.uuid4().hex,
         "metadata": {"button_variables": []}, "settings": {"system_prompt": system, "advance_prompt": ""}})
     cards = (((out.get("object") or {}).get("sb") or {}).get("card_data")) or []
     text = "\n".join(str(c["text"]) for c in cards if isinstance(c, dict) and c.get("text"))

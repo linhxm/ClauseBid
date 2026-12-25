@@ -44,7 +44,7 @@ export async function render(keep = false) {
   try {
     const next = await make({ ...r, go, start, refresh: () => render(true) });
     if (mine !== ticket) return;                    // người dùng đã sang màn hình khác
-    view = next; main.innerHTML = next.html; main.className = next.wide ? "wide" : ""; document.title = `${next.title} - BidProof`;
+    view = next; main.innerHTML = next.html; main.className = next.wide ? "wide" : ""; document.title = `${next.title} - ClauseBid`;
     next.mount?.(main);
     scrollTo(0, keep ? y : 0);
     if (!keep) main.focus({ preventScroll: true });

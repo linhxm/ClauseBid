@@ -20,11 +20,11 @@ def load_env(path: Path = Path(".env")) -> None:
 load_env()                  # phải trước khi server tạo Service
 from .server import LOGIN, app, svc     # noqa: E402
 
-if len(sys.argv) == 3 and sys.argv[1] == "reset-password":      # quản trị quên mật khẩu: đặt lại ngay trên máy chạy BidProof
+if len(sys.argv) == 3 and sys.argv[1] == "reset-password":      # quản trị quên mật khẩu: đặt lại ngay trên máy chạy ClauseBid
     from .server import users
     try:
         users.update(sys.argv[2], password=getpass.getpass("Mật khẩu tạm, ít nhất 10 ký tự: "))
-        sys.exit("Đã đặt lại. Khởi động lại BidProof rồi đăng nhập bằng mật khẩu tạm.")
+        sys.exit("Đã đặt lại. Khởi động lại ClauseBid rồi đăng nhập bằng mật khẩu tạm.")
     except (KeyError, ValueError) as e:
         sys.exit(f"Không đặt lại được: {e}")
 
@@ -32,7 +32,7 @@ if len(sys.argv) == 3 and sys.argv[1] == "create-admin":        # tài khoản �
     from .server import users
     try:
         users.setup(sys.argv[2], sys.argv[2], getpass.getpass("Mật khẩu, ít nhất 10 ký tự: "))
-        sys.exit("Đã tạo tài khoản quản trị. Khởi động lại BidProof rồi đăng nhập.")
+        sys.exit("Đã tạo tài khoản quản trị. Khởi động lại ClauseBid rồi đăng nhập.")
     except ValueError as e:
         sys.exit(f"Không tạo được: {e}")
 
@@ -49,9 +49,9 @@ def watch() -> None:
         time.sleep(3600)
 
 
-if os.getenv("BIDPROOF_OFFLINE") != "1":
+if os.getenv("CLAUSEBID_OFFLINE") != "1":
     threading.Thread(target=watch, daemon=True).start()
-host, port = os.getenv("BIDPROOF_HOST", "127.0.0.1") if LOGIN else "127.0.0.1", int(os.getenv("PORT", "8010"))
-if os.getenv("BIDPROOF_BROWSER", "1") == "1":
+host, port = os.getenv("CLAUSEBID_HOST", "127.0.0.1") if LOGIN else "127.0.0.1", int(os.getenv("PORT", "8010"))
+if os.getenv("CLAUSEBID_BROWSER", "1") == "1":
     webbrowser.open(f"http://127.0.0.1:{port}")
 uvicorn.run(app, host=host, port=port, log_level="warning", proxy_headers=False)

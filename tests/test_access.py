@@ -36,7 +36,7 @@ def test_first_admin_only_once_and_only_here(app):
     assert c.post("/api/setup", json=d).json()["nguoi"]["vai_tro"] == "admin" and c.get("/api/status").status_code == 200
     assert TestClient(app.app).post("/api/setup", json=d | {"username": "khac"}).status_code == 422
     raw = (app.svc.var / "users.json").read_text(encoding="utf-8") + (app.svc.var / "sessions.json").read_text(encoding="utf-8")
-    assert PW not in raw and c.cookies["bidproof_session"] not in raw
+    assert PW not in raw and c.cookies["clausebid_session"] not in raw
 
 
 def test_cookie_and_cross_site(app, login):
@@ -123,7 +123,7 @@ def test_parallel_work_loses_nothing(login):
 def test_login_is_off_by_default(app, monkeypatch):
     """Không đăng nhập: vào thẳng, làm được mọi việc của gói thầu, nhưng chỉ trên máy này."""
     import importlib
-    monkeypatch.delenv("BIDPROOF_LOGIN")
+    monkeypatch.delenv("CLAUSEBID_LOGIN")
     srv = importlib.reload(app)
     c = TestClient(srv.app)
     s = c.get("/api/session").json()

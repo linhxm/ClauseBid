@@ -1,18 +1,18 @@
-# BidProof
+# ClauseBid
 
 Trợ lý kiểm chứng hồ sơ thầu cho nhà thầu (Track 1) và harness có kiểm chứng cho agent (Track 2).
 
-- **BidProof** giúp nhà thầu tìm gói hợp với công ty, tìm điều khoản cần hỏi trong hồ sơ mời thầu, soạn và kiểm giấy tờ trước khi nộp. **Trợ lý** nối các bước đó lại, tự kiểm kết quả của mình và chỉ dừng khi cần người quyết định.
+- **ClauseBid** giúp nhà thầu tìm gói hợp với công ty, tìm điều khoản cần hỏi trong hồ sơ mời thầu, soạn và kiểm giấy tờ trước khi nộp. **Trợ lý** nối các bước đó lại, tự kiểm kết quả của mình và chỉ dừng khi cần người quyết định.
 - **Harness** chỉ cho agent báo xong khi cổng kiểm lại từng điều kiện của đề và đều đạt.
 
-Bản đề xuất song ngữ để nộp: [Word](docs/BidProof-Proposal.docx), bản [PDF](docs/BidProof-Proposal.pdf) để xem. Nguồn là [tiếng Việt](docs/BidProof-Proposal.md) và [tiếng Anh](docs/BidProof-Proposal-EN.md).
+Bản đề xuất song ngữ để nộp: [Word](docs/ClauseBid-Proposal.docx), bản [PDF](docs/ClauseBid-Proposal.pdf) để xem. Nguồn là [tiếng Việt](docs/ClauseBid-Proposal.md) và [tiếng Anh](docs/ClauseBid-Proposal-EN.md).
 
 ## Cài và chạy
 
-Đã thử với Python 3.14 trên Windows; phiên bản khác chưa thử. Mở cửa sổ lệnh trong thư mục `bidproof`:
+Đã thử với Python 3.14 trên Windows; phiên bản khác chưa thử. Mở cửa sổ lệnh trong thư mục `clausebid`:
 
 ```powershell
-.venv\Scripts\python -m bidproof.app
+.venv\Scripts\python -m clausebid.app
 ```
 
 Trình duyệt mở tại http://127.0.0.1:8010. Nếu chưa có `.venv`, cài một lần:
@@ -83,7 +83,7 @@ Chữ lấy từ ảnh luôn ghi ai đọc, và phát hiện dựa trên nó kh�
 
 ## Đăng nhập (đang tắt)
 
-Mặc định không có đăng nhập và chỉ máy đang chạy mở được. Khi cần nhiều người dùng chung, đặt `BIDPROOF_LOGIN=1` trong `.env` rồi khởi động lại: lần đầu mở sẽ yêu cầu tạo tài khoản quản trị, có bốn vai trò (Quản trị, Người duyệt, Nhân viên hồ sơ, Chỉ xem), và nhật ký ghi tên người làm. Dùng qua mạng nội bộ thì xem thêm `BIDPROOF_HOST` và `BIDPROOF_HTTPS` trong `.env.example`. Quên mật khẩu quản trị: `.venv\Scripts\python -m bidproof.app reset-password <tên đăng nhập>`.
+Mặc định không có đăng nhập và chỉ máy đang chạy mở được. Khi cần nhiều người dùng chung, đặt `CLAUSEBID_LOGIN=1` trong `.env` rồi khởi động lại: lần đầu mở sẽ yêu cầu tạo tài khoản quản trị, có bốn vai trò (Quản trị, Người duyệt, Nhân viên hồ sơ, Chỉ xem), và nhật ký ghi tên người làm. Dùng qua mạng nội bộ thì xem thêm `CLAUSEBID_HOST` và `CLAUSEBID_HTTPS` trong `.env.example`. Quên mật khẩu quản trị: `.venv\Scripts\python -m clausebid.app reset-password <tên đăng nhập>`.
 
 ## Bổ sung luật
 
@@ -100,7 +100,7 @@ Mặc định không có đăng nhập và chỉ máy đang chạy mở được
 | vanban.chinhphu.vn | Luật, nghị định, thông tư mới | Đăng trong ngày; tệp thường là bản ký số, có khi chỉ là ảnh |
 | congbao.chinhphu.vn | Cùng loại văn bản | Đăng chậm hơn, có tệp Word và ngày hiệu lực |
 
-Cả ba trang cho phép đọc tự động theo `robots.txt` (kiểm ngày 25/12/2026). Mỗi lượt khoảng nửa phút, có nghỉ giữa hai lần gọi, không gửi dữ liệu của công ty đi. Tắt bằng ô **Tự cập nhật mỗi ngày** hoặc đặt `BIDPROOF_OFFLINE=1`. Mã ở `bidproof/tender/feed.py`, dữ liệu lấy về nằm trong `var/tu-dong/`.
+Cả ba trang cho phép đọc tự động theo `robots.txt` (kiểm ngày 25/12/2026). Mỗi lượt khoảng nửa phút, có nghỉ giữa hai lần gọi, không gửi dữ liệu của công ty đi. Tắt bằng ô **Tự cập nhật mỗi ngày** hoặc đặt `CLAUSEBID_OFFLINE=1`. Mã ở `clausebid/tender/feed.py`, dữ liệu lấy về nằm trong `var/tu-dong/`.
 
 Giao diện viết bằng HTML, CSS và JavaScript thuần, không cần bước build và không tải gì từ Internet. Chữ dùng phông IBM Plex Sans đóng kèm (giấy phép OFL, `static/fonts/LICENSE.txt`), chỉ bốn cỡ 22, 16, 14, 12 px khai báo ở đầu `static/app.css`. Track 2 chạy qua dòng lệnh, không có giao diện.
 
@@ -120,16 +120,16 @@ Mô hình chỉ đề cử. Kết luận do quy tắc tất định đưa ra. Kh
 
 ## Trợ lý
 
-Vòng làm việc: lập kế hoạch, gọi một trong chín công cụ, tự kiểm, làm lại khi tệp thay đổi, rồi chuyển người. Mã ở `bidproof/tender/agent.py`.
+Vòng làm việc: lập kế hoạch, gọi một trong chín công cụ, tự kiểm, làm lại khi tệp thay đổi, rồi chuyển người. Mã ở `clausebid/tender/agent.py`.
 
 - Không nộp thầu, không gửi thư, không duyệt, không xóa. Mỗi lượt tối đa 14 bước và 90 giây.
 - Chưa có khóa VNPT thì kế hoạch theo thứ tự định sẵn. Có khóa thì mô hình được đổi thứ tự và nêu lý do, không được thêm công cụ, và không thấy chữ của tài liệu khi lập kế hoạch.
-- Câu trong tài liệu nhằm điều khiển AI bị chặn ở `bidproof/core/shield.py` trước khi gửi mô hình. Thử với `data/extra/hidden-instruction.pdf`.
+- Câu trong tài liệu nhằm điều khiển AI bị chặn ở `clausebid/core/shield.py` trước khi gửi mô hình. Thử với `data/extra/hidden-instruction.pdf`.
 
 ## Track 2
 
 ```bash
-python -m bidproof.harness --task task.txt --workdir /app --out /app/output --log /tmp/bidproof-log
+python -m clausebid.harness --task task.txt --workdir /app --out /app/output --log /tmp/clausebid-log
 ```
 
 `--no-gate` chạy cấu hình không có cổng để so sánh. `--allow-host` cho phép máy chủ dịch vụ của nhiệm vụ.
@@ -175,18 +175,18 @@ Dựng lại bản đề xuất (cần Chrome hoặc Edge; có Microsoft Word th
 
 ```powershell
 .venv\Scripts\python tools\build_figures.py
-.venv\Scripts\python tools\build_docx.py docs\BidProof-Proposal.docx docs\BidProof-Proposal.md docs\BidProof-Proposal-EN.md
+.venv\Scripts\python tools\build_docx.py docs\ClauseBid-Proposal.docx docs\ClauseBid-Proposal.md docs\ClauseBid-Proposal-EN.md
 ```
 
 ## Đưa lên máy chủ
 
-`Dockerfile` đóng gói bản web và bật đăng nhập. Tạo tài khoản quản trị đầu tiên bằng `python -m bidproof.app create-admin <tên đăng nhập>`. Đặt sau HTTPS, gắn ổ đĩa bền cho `var/`, truyền khóa qua biến môi trường. **Chưa build thử** vì máy phát triển không có Docker.
+`Dockerfile` đóng gói bản web và bật đăng nhập. Tạo tài khoản quản trị đầu tiên bằng `python -m clausebid.app create-admin <tên đăng nhập>`. Đặt sau HTTPS, gắn ổ đĩa bền cho `var/`, truyền khóa qua biến môi trường. **Chưa build thử** vì máy phát triển không có Docker.
 
 ## Giả định và giới hạn
 
 | Phần | Trạng thái |
 | --- | --- |
-| API VNPT | **Chưa gọi thật dịch vụ nào.** Viết theo tài liệu công bố, thử bằng máy chủ giả. Sửa ở `bidproof/core/vnpt.py` |
+| API VNPT | **Chưa gọi thật dịch vụ nào.** Viết theo tài liệu công bố, thử bằng máy chủ giả. Sửa ở `clausebid/core/vnpt.py` |
 | Giọng nói, chữ viết tay | Chưa thử với bản ghi âm và ảnh chữ viết tay thật |
 | Docker | `Dockerfile` và `Dockerfile.harness` **chưa build thử** |
 | Gói đang mời thầu | 64 gói có sẵn, thêm gói tự lấy từ Báo Đấu thầu; nhiều gói báo không ghi giá và ngày đóng. Trang đổi cấu trúc thì phải sửa bộ đọc. Không lấy tự động từ Hệ thống mạng đấu thầu quốc gia vì ô tìm kiếm có captcha |
@@ -214,11 +214,11 @@ Công cụ hỗ trợ rà soát, không thay ý kiến pháp lý. “Không có 
 ## Cấu trúc
 
 ```text
-bidproof/core/       sổ bằng chứng, cổng ba tầng, ngân sách, nhật ký, gateway
-bidproof/tender/     đọc hồ sơ, luật kiểm, hiệu lực văn bản, năng lực, kiểm và soạn hồ sơ dự thầu,
+clausebid/core/       sổ bằng chứng, cổng ba tầng, ngân sách, nhật ký, gateway
+clausebid/tender/     đọc hồ sơ, luật kiểm, hiệu lực văn bản, năng lực, kiểm và soạn hồ sơ dự thầu,
                      kết quả thầu, kế hoạch, so bản sửa đổi, trợ lý
-bidproof/harness/    vòng chạy agent, hợp đồng, công cụ, chính sách
-bidproof/app/        máy chủ và giao diện
+clausebid/harness/    vòng chạy agent, hợp đồng, công cụ, chính sách
+clausebid/app/        máy chủ và giao diện
   auth.py                tài khoản và vai trò, chỉ dùng khi bật đăng nhập
   static/app.css         kiểu dáng
   static/js/app.js       định tuyến và sự kiện

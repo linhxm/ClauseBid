@@ -1,4 +1,4 @@
-"""python -m bidproof.harness --task de.txt --workdir /app --out /app/output --log /tmp/bidproof-log"""
+"""python -m clausebid.harness --task de.txt --workdir /app --out /app/output --log /tmp/clausebid-log"""
 import argparse
 import json
 import sys
@@ -14,7 +14,7 @@ a = argparse.ArgumentParser()
 a.add_argument("--task", required=True, help="tệp chứa đề bài")
 a.add_argument("--workdir", default="/app")
 a.add_argument("--out", default="/app/output")
-a.add_argument("--log", default="/tmp/bidproof-log")
+a.add_argument("--log", default="/tmp/clausebid-log")
 a.add_argument("--allow-host", action="append", default=[], help="máy chủ dịch vụ của nhiệm vụ")
 a.add_argument("--budget", type=float, default=570)
 a.add_argument("--no-gate", action="store_true", help="cấu hình A0 để so sánh")

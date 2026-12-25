@@ -24,10 +24,10 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT), str(Path(__file__).parent)]
 from eval_rules import wilson  # noqa: E402
 
-from bidproof.core.budget import Budget  # noqa: E402
-from bidproof.core.gate import Gate  # noqa: E402
-from bidproof.core.llm import Gateway  # noqa: E402
-from bidproof.tender import extract, ingest, laws, rules  # noqa: E402
+from clausebid.core.budget import Budget  # noqa: E402
+from clausebid.core.gate import Gate  # noqa: E402
+from clausebid.core.llm import Gateway  # noqa: E402
+from clausebid.tender import extract, ingest, laws, rules  # noqa: E402
 
 R = {r.id: r for r in rules.load_rules()}
 

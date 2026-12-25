@@ -7,8 +7,8 @@ from pathlib import Path
 import openpyxl
 import pytest
 
-from bidproof.core import embed, privacy, vnpt
-from bidproof.tender import find, market
+from clausebid.core import embed, privacy, vnpt
+from clausebid.tender import find, market
 
 ROOT = Path(__file__).resolve().parents[1]
 DAY = dt.date(2026, 12, 24)
@@ -132,7 +132,7 @@ def test_mask_hides_people_not_bid_data():
 
 
 def test_every_llm_message_is_masked_for_the_app_only(monkeypatch):
-    from bidproof.core.llm import Gateway
+    from clausebid.core.llm import Gateway
     monkeypatch.setenv("VNPT_GATEWAY_URL", "http://127.0.0.1:9")
     monkeypatch.setenv("VNPT_MODELS", "m")
     sent = []

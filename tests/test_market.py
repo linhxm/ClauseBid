@@ -6,7 +6,7 @@ from pathlib import Path
 import openpyxl
 import pytest
 
-from bidproof.tender import boq, compare, draft, extract, ingest, market, plan
+from clausebid.tender import boq, compare, draft, extract, ingest, market, plan
 
 ROOT = Path(__file__).resolve().parents[1]
 

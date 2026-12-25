@@ -15,10 +15,10 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from bidproof.core.gate import Gate  # noqa: E402
-from bidproof.core.budget import Budget  # noqa: E402
-from bidproof.tender import bid, draft, extract, ingest, market, pledge  # noqa: E402
-from bidproof.tender.draft import wording  # noqa: E402
+from clausebid.core.gate import Gate  # noqa: E402
+from clausebid.core.budget import Budget  # noqa: E402
+from clausebid.tender import bid, draft, extract, ingest, market, pledge  # noqa: E402
+from clausebid.tender.draft import wording  # noqa: E402
 
 DAYS = {"79/2025": dt.date(2026, 9, 1), "168/2026": dt.date(2026, 12, 1)}
 KEY = {"hoặc", "không", "từ", "chối", "phải"}           # chữ mà thiếu là đổi phạm vi cam kết

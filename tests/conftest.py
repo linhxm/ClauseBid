@@ -23,7 +23,7 @@ def no_keys(monkeypatch):
 @pytest.fixture(autouse=True)
 def no_model(monkeypatch, request, tmp_path_factory):
     """Mặc định coi như chưa tải mô hình, để kết quả test không tùy vào máy. Test cần mô hình thì đánh dấu real_model."""
-    from bidproof.core import embed
+    from clausebid.core import embed
     if "real_model" not in request.keywords:
         monkeypatch.setattr(embed, "HOME", tmp_path_factory.getbasetemp() / "khong-co")
     embed._local.cache_clear()
@@ -34,7 +34,7 @@ def no_model(monkeypatch, request, tmp_path_factory):
 
 @pytest.fixture
 def svc(tmp_path):
-    from bidproof.tender.pipeline import Service
+    from clausebid.tender.pipeline import Service
     s = Service(tmp_path / "var")
     s.llm = None                    # test không bao giờ gọi mạng
     return s
@@ -46,11 +46,11 @@ PW = "Mat-khau-thu-1"
 @pytest.fixture
 def app(tmp_path, monkeypatch):
     """Máy chủ mới tinh trên thư mục dữ liệu riêng, chưa có tài khoản nào."""
-    monkeypatch.setenv("BIDPROOF_VAR", str(tmp_path))
-    monkeypatch.setenv("BIDPROOF_LOGIN", "1")
-    for k in ("BIDPROOF_HTTPS",):
+    monkeypatch.setenv("CLAUSEBID_VAR", str(tmp_path))
+    monkeypatch.setenv("CLAUSEBID_LOGIN", "1")
+    for k in ("CLAUSEBID_HTTPS",):
         monkeypatch.delenv(k, raising=False)
-    import bidproof.app.server as srv
+    import clausebid.app.server as srv
     return importlib.reload(srv)
 
 

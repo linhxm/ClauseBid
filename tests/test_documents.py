@@ -6,7 +6,7 @@ from pathlib import Path
 import pymupdf
 import pytest
 
-from bidproof.tender import ingest
+from clausebid.tender import ingest
 
 ROOT = Path(__file__).resolve().parents[1]
 PDF = ROOT / "data/samples/01-road-a.pdf"

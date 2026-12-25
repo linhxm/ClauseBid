@@ -8,10 +8,10 @@ from pathlib import Path
 import yaml
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from bidproof.core.budget import Budget  # noqa: E402
-from bidproof.core.gate import Gate  # noqa: E402
-from bidproof.core.llm import Gateway  # noqa: E402
-from bidproof.tender import extract, ingest, laws, rules  # noqa: E402
+from clausebid.core.budget import Budget  # noqa: E402
+from clausebid.core.gate import Gate  # noqa: E402
+from clausebid.core.llm import Gateway  # noqa: E402
+from clausebid.tender import extract, ingest, laws, rules  # noqa: E402
 
 for _s in (sys.stdout, sys.stderr):
     _s.reconfigure(encoding="utf-8")        # cửa sổ lệnh Windows mặc định không in được tiếng Việt

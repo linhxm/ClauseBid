@@ -13,8 +13,8 @@ import yaml
 sys.path[:0] = [str(Path(__file__).resolve().parents[1]), str(Path(__file__).parent)]
 from eval_rules import wilson  # noqa: E402
 
-from bidproof.core import embed  # noqa: E402
-from bidproof.tender import find, market, rules  # noqa: E402
+from clausebid.core import embed  # noqa: E402
+from clausebid.tender import find, market, rules  # noqa: E402
 
 
 def auc(pos: list[float], neg: list[float]) -> float:

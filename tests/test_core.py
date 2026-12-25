@@ -4,12 +4,12 @@ import time
 
 import pytest
 
-from bidproof.core.gate import Gate
-from bidproof.core.ledger import Claim, Evidence, sha_file
-from bidproof.core.llm import Gateway, LLMError, ModelNotAllowed, parse_json
-from bidproof.core.textvi import MONEY, money_value, number_to_words, rx, words_to_number
-from bidproof.core.trace import Trace, verify_chain
-from bidproof.tender.ingest import read_span
+from clausebid.core.gate import Gate
+from clausebid.core.ledger import Claim, Evidence, sha_file
+from clausebid.core.llm import Gateway, LLMError, ModelNotAllowed, parse_json
+from clausebid.core.textvi import MONEY, money_value, number_to_words, rx, words_to_number
+from clausebid.core.trace import Trace, verify_chain
+from clausebid.tender.ingest import read_span
 
 
 @pytest.mark.parametrize("text,val", [

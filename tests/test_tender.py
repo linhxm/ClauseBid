@@ -3,10 +3,10 @@ from pathlib import Path
 
 import pytest
 
-from bidproof.core.textvi import workdays_before
-from bidproof.tender import extract, ingest, laws, rules
-from bidproof.tender.fit import load_profile
-from bidproof.tender.report import clarify_docx, clarify_lines, review_md
+from clausebid.core.textvi import workdays_before
+from clausebid.tender import extract, ingest, laws, rules
+from clausebid.tender.fit import load_profile
+from clausebid.tender.report import clarify_docx, clarify_lines, review_md
 
 ROOT = Path(__file__).resolve().parents[1]
 HS, BD = ROOT / "data/samples", ROOT / "data/bids"
@@ -222,7 +222,7 @@ def test_equipment_is_not_cut_mid_word():
 
 def test_data_sheet_items_are_their_own_clause():
     """Mục "E-CDNT 16.2" đứng ngay sau "15.10" phải được gọi đúng tên; câu viện dẫn ngắt dòng thì không tách."""
-    from bidproof.tender.ingest import Document, Page, clauses
+    from clausebid.tender.ingest import Document, Page, clauses
     text = "15.10 Thời hạn sử dụng: 01 năm.\nE-CDNT 16.2 Có yêu cầu Giấy ủy quyền bán hàng theo Mục\nE-CDNT 10.8 của chương này.\nĐKC 8.2 (d) Bảo hành 12 tháng."
     doc = Document(path="x.pdf", sha256="0" * 64, pages=[Page(1, text)])
     assert [c.label for c in clauses(doc)] == ["15.10", "E-CDNT 16.2", "ĐKC 8.2 (d)"]

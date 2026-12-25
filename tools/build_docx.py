@@ -1,6 +1,6 @@
 """Dựng bản đề xuất song ngữ thành một tệp Word, và xuất PDF nếu máy có Microsoft Word.
 
-    python tools/build_docx.py docs/BidProof-Proposal.docx docs/BidProof-Proposal.md docs/BidProof-Proposal-EN.md
+    python tools/build_docx.py docs/ClauseBid-Proposal.docx docs/ClauseBid-Proposal.md docs/ClauseBid-Proposal-EN.md
 
 Mẫu: Times New Roman, đen trắng, bảng kẻ mảnh, chữ đậm chỉ ở đề mục và hàng đầu bảng. Hình SVG được chuyển thành ảnh bằng Chrome hoặc Edge.
 """
@@ -86,7 +86,7 @@ class Book:
     def footer(self, s, word: str):
         s.footer.is_linked_to_previous = False
         p = s.footer.paragraphs[0]
-        for t in ("BidProof\t\t" + word + " ", "PAGE", "/", "NUMPAGES"):
+        for t in ("ClauseBid\t\t" + word + " ", "PAGE", "/", "NUMPAGES"):
             r = p.add_run() if t.isupper() else p.add_run(t)
             r.font.size, r.font.color.rgb = Pt(9), GREY
             if t.isupper():
@@ -311,7 +311,7 @@ def main() -> None:
         for i, x in enumerate(parts):
             b.add(x, i == 0)
         c = b.d.core_properties
-        c.title, c.author, c.language, c.comments = "BidProof Proposal", "Nguyễn Văn Linh", "vi-VN", ""
+        c.title, c.author, c.language, c.comments = "ClauseBid Proposal", "Nguyễn Văn Linh", "vi-VN", ""
         b.d.save(out)
     print(f"Đã ghi {out.name}")
     if os.name == "nt":

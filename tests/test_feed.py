@@ -7,8 +7,8 @@ import docx
 import httpx
 import pytest
 
-from bidproof.tender import feed
-from bidproof.tender.laws import LawTable
+from clausebid.tender import feed
+from clausebid.tender.laws import LawTable
 
 TABLE = LawTable.load()
 SOON = (dt.date.today() + dt.timedelta(days=9)).strftime("%d/%m/%Y")
@@ -147,8 +147,8 @@ def test_closing_day(text, extended, want):
 def test_web_flow_proposes_law_but_user_saves(tmp_path, monkeypatch):
     from fastapi.testclient import TestClient
 
-    from bidproof.app import server
-    from bidproof.tender.pipeline import Service
+    from clausebid.app import server
+    from clausebid.tender.pipeline import Service
     monkeypatch.setattr(server, "svc", Service(tmp_path))
     monkeypatch.setattr(server, "LOGIN", False)          # tệp kiểm khác có thể đã bật đăng nhập
     monkeypatch.setattr(feed, "client", web)

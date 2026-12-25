@@ -7,11 +7,11 @@ from pathlib import Path
 
 import pytest
 
-from bidproof.core.budget import Budget
-from bidproof.core.gate import Gate
-from bidproof.core.textvi import fold
-from bidproof.tender import bid, extract, ingest, laws, matrix, pledge, template
-from bidproof.tender.draft import wording
+from clausebid.core.budget import Budget
+from clausebid.core.gate import Gate
+from clausebid.core.textvi import fold
+from clausebid.tender import bid, extract, ingest, laws, matrix, pledge, template
+from clausebid.tender.draft import wording
 
 ROOT = Path(__file__).resolve().parents[1]
 PROF = json.loads((ROOT / "data/profiles/sample-company.json").read_text(encoding="utf-8"))

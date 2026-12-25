@@ -43,12 +43,12 @@ def ics(rs: list[dict]) -> str:
             cur += c
         return "\r\n".join([*out, cur])
 
-    now, lines = dt.datetime.now(dt.timezone.utc).strftime("%Y%m%dT%H%M%SZ"), ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//BidProof//VI", "CALSCALE:GREGORIAN"]
+    now, lines = dt.datetime.now(dt.timezone.utc).strftime("%Y%m%dT%H%M%SZ"), ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//ClauseBid//VI", "CALSCALE:GREGORIAN"]
     for r in rs:
         for i, x in enumerate(steps(r)):
             d = _day(x["ngay"])
-            lines += ["BEGIN:VEVENT", f"UID:{r['id']}-{i}@bidproof", f"DTSTAMP:{now}", f"DTSTART;VALUE=DATE:{d:%Y%m%d}", f"DTEND;VALUE=DATE:{d + dt.timedelta(1):%Y%m%d}",
-                      f"SUMMARY:{esc(x['ten'])}", f"DESCRIPTION:{esc(r['goi']['ten_goi'] or r['tep'])}", "BEGIN:VALARM", "ACTION:DISPLAY", "DESCRIPTION:BidProof", "TRIGGER:-PT15H", "END:VALARM", "END:VEVENT"]
+            lines += ["BEGIN:VEVENT", f"UID:{r['id']}-{i}@clausebid", f"DTSTAMP:{now}", f"DTSTART;VALUE=DATE:{d:%Y%m%d}", f"DTEND;VALUE=DATE:{d + dt.timedelta(1):%Y%m%d}",
+                      f"SUMMARY:{esc(x['ten'])}", f"DESCRIPTION:{esc(r['goi']['ten_goi'] or r['tep'])}", "BEGIN:VALARM", "ACTION:DISPLAY", "DESCRIPTION:ClauseBid", "TRIGGER:-PT15H", "END:VALARM", "END:VEVENT"]
     return "\r\n".join(fold_line(x) for x in [*lines, "END:VCALENDAR"]) + "\r\n"
 
 

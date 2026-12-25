@@ -29,7 +29,7 @@ ORDER = {"CONFIRMED": 0, "REVIEW": 1, "UNCERTAIN": 2}
 
 
 def var_dir() -> Path:
-    return Path(os.getenv("BIDPROOF_VAR", "var"))
+    return Path(os.getenv("CLAUSEBID_VAR", "var"))
 
 
 def _spans(v: list[int]) -> str:

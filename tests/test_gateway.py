@@ -9,8 +9,8 @@ from pathlib import Path
 
 import pytest
 
-from bidproof.core.llm import Gateway
-from bidproof.tender.pipeline import Service
+from clausebid.core.llm import Gateway
+from clausebid.tender.pipeline import Service
 
 ROOT = Path(__file__).resolve().parents[1]
 CONTRACT = [{"loai": "json_keys", "mo_ta": "có khóa tong", "path": "output/kq.json", "keys": ["tong"]}]
@@ -88,7 +88,7 @@ def test_track2_cli(gw, tmp_path):
     (app / "so.txt").write_text("1\n2\n3\n")
     (tmp_path / "de.txt").write_text("Tính tổng các số trong so.txt, ghi vào output/kq.json khóa tong.", encoding="utf-8")
     env = os.environ | {"VNPT_GATEWAY_URL": url, "VNPT_API_KEY": "khoa", "VNPT_MODELS": "m1,m2,m3", "PYTHONUTF8": "1", "PYTHONPATH": str(ROOT)}
-    p = subprocess.run([sys.executable, "-m", "bidproof.harness", "--task", str(tmp_path / "de.txt"), "--workdir", str(app),
+    p = subprocess.run([sys.executable, "-m", "clausebid.harness", "--task", str(tmp_path / "de.txt"), "--workdir", str(app),
                         "--out", str(app / "output"), "--log", str(tmp_path / "log")], env=env, capture_output=True, timeout=60)
     assert p.returncode == 0, p.stderr.decode("utf-8", "replace")
     r = json.loads(p.stdout)

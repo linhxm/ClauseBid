@@ -1,4 +1,4 @@
-# BidProof
+# ClauseBid
 
 *Trợ lý AI giúp doanh nghiệp tìm đúng gói thầu và không bị loại vì sai sót hồ sơ*
 
@@ -13,7 +13,7 @@
 
 Tại Quảng Trị, một nhà thầu chào thấp hơn giá trúng 11,8 tỷ đồng ở gói 115 tỷ đồng nhưng vẫn bị loại, vì số tiền trong thư bảo lãnh ghi bằng số và bằng chữ không khớp [1]. Tại Vĩnh Long, một liên danh bị loại khỏi gói 90,22 tỷ đồng vì thư bảo lãnh thiếu hai chữ “hoặc không” [2]. Cả hai dừng lại vì một dòng chữ, không phải vì giá.
 
-BidProof là trợ lý AI cho những công ty chỉ có một, hai người làm hồ sơ thầu. Người dùng thả hồ sơ mời thầu và hồ sơ dự thầu vào; trợ lý tự đọc, đối chiếu, soạn văn bản cần gửi và chỉ dừng lại ở việc phải có người quyết định. Mỗi kết luận đều mở được đúng dòng trong tài liệu gốc.
+ClauseBid là trợ lý AI cho những công ty chỉ có một, hai người làm hồ sơ thầu. Người dùng thả hồ sơ mời thầu và hồ sơ dự thầu vào; trợ lý tự đọc, đối chiếu, soạn văn bản cần gửi và chỉ dừng lại ở việc phải có người quyết định. Mỗi kết luận đều mở được đúng dòng trong tài liệu gốc.
 
 ![Sáu tính năng chính](figures/highlights.svg)
 
@@ -58,7 +58,7 @@ Kết quả đo ngày 25/12/2026, chưa nối dịch vụ của VNPT; mô hình 
 
 *Bảng 3. So với các cách làm hiện có, theo thông tin công khai đọc đến ngày 24/12/2026*
 
-| Tính năng | Tự làm | Chatbot chung | ThauSo [12] | BidProof |
+| Tính năng | Tự làm | Chatbot chung | ThauSo [12] | ClauseBid |
 | --- | --- | --- | --- | --- |
 | Tìm gói đang mời thầu | Lọc trên Hệ thống | Không | Lọc theo lĩnh vực, địa bàn, giá; cập nhật mỗi 30 phút | Tự lấy tin mới mỗi ngày, xếp hạng theo hợp đồng đã làm, nêu lý do từng gói |
 | Tóm tắt, hỏi đáp hồ sơ | Tự đọc | Có, có thể trích sai | Có, kèm độ tin cậy | Có, trích dẫn được đối chiếu với trang gốc |
@@ -68,11 +68,11 @@ Kết quả đo ngày 25/12/2026, chưa nối dịch vụ của VNPT; mô hình 
 | Tách phần riêng khỏi mẫu | Không | Không | Không thấy nêu | Có, so với 38 mẫu |
 | Công khai độ chính xác | Không | Không | Không thấy nêu | Có, kèm chương trình đo |
 
-ThauSo mạnh hơn về dữ liệu gói thầu; DauThau.info mạnh về tra cứu và hỏi đáp pháp luật [13]; Trí Nghĩa hỗ trợ viết hồ sơ [14]. Với một công ty hai người làm thầu, nhiều cơ hội hơn không có nghĩa là nhiều tin hơn, mà là biết vài gói nào đáng làm và nộp được hồ sơ không bị loại. BidProof tập trung vào hai việc đó.
+ThauSo mạnh hơn về dữ liệu gói thầu; DauThau.info mạnh về tra cứu và hỏi đáp pháp luật [13]; Trí Nghĩa hỗ trợ viết hồ sơ [14]. Với một công ty hai người làm thầu, nhiều cơ hội hơn không có nghĩa là nhiều tin hơn, mà là biết vài gói nào đáng làm và nộp được hồ sơ không bị loại. ClauseBid tập trung vào hai việc đó.
 
 *Thế giới đang đi về đâu.* Trung Quốc đưa việc gợi ý gói hợp với nhà thầu và tự đối chiếu hồ sơ dự thầu trước khi nộp vào định hướng ứng dụng AI toàn quốc [15]. Hàn Quốc chi 1,78 tỷ won cho nền tảng AI giúp cơ quan nhà nước lập hồ sơ mời thầu [16]. Một nghiên cứu năm 2026 về trợ lý AI cho nhà thầu nhận xét phần lớn công trình vẫn phục vụ bên mua [17]. Tại Croatia và Romania, công sức chuẩn bị hồ sơ là rào cản hành chính hàng đầu trước khi ký hợp đồng công, với 44% và 55% doanh nghiệp được hỏi [18].
 
-*Khoảng trống:* bên mời thầu đang được AI hỗ trợ ngày càng nhiều, còn nhà thầu nhỏ vẫn tự đọc bằng mắt. BidProof đứng về phía nhà thầu.
+*Khoảng trống:* bên mời thầu đang được AI hỗ trợ ngày càng nhiều, còn nhà thầu nhỏ vẫn tự đọc bằng mắt. ClauseBid đứng về phía nhà thầu.
 
 ## 4. Mục tiêu và tiêu chí thành công
 
@@ -84,7 +84,7 @@ ThauSo mạnh hơn về dữ liệu gói thầu; DauThau.info mạnh về tra c�
 | Vi phạm trong hồ sơ mời thầu được phát hiện | Câu viết theo cách mới: 0/16 chỉ với quy tắc, 15/16 với mô hình dùng tạm | Từ 80% với mô hình VNPT, nhắc thừa dưới 10% | 60 điều khoản mới, so có và không có mô hình ngôn ngữ |
 | Cảnh báo là đúng | 17/17 câu | Từ 85% | Cùng bộ 60 điều khoản |
 | Yêu cầu được đọc đúng | 70/71, bộ đã dùng khi phát triển | Từ 90% | 3 bộ hồ sơ chưa từng dùng |
-| Thời gian rà một bộ hồ sơ | Chưa đo | Giảm từ 30% | 3 đến 5 người làm thầu, có và không có BidProof |
+| Thời gian rà một bộ hồ sơ | Chưa đo | Giảm từ 30% | 3 đến 5 người làm thầu, có và không có ClauseBid |
 
 *Tác động dự kiến.* Với bộ hồ sơ 171 trang, nếu đọc kỹ mất 2 phút một trang thì đọc 34 trang thay vì 171 trang giảm từ khoảng 5,7 giờ còn 1,1 giờ. Công ty dự 20 gói mỗi năm tiết kiệm khoảng 90 giờ đọc. Hai phút và 20 gói là giả định, sẽ thay bằng số đo thật khi dùng thử.
 
@@ -104,13 +104,13 @@ Trợ lý nhận tệp hoặc một câu giao việc, lập kế hoạch, gọi 
 
 *Bốn giới hạn được đặt sẵn.* Trợ lý không nộp thầu, không gửi thư, không duyệt và không xóa thay người dùng. Mỗi lượt tối đa 14 bước và 90 giây. Mô hình ngôn ngữ chỉ được đề xuất thứ tự công việc, không được tự tạo công cụ mới. Khi chưa nối mô hình, như bản hiện tại, trợ lý chạy theo thứ tự định sẵn, tức là một quy trình tự động có bước tự kiểm. Câu chữ ẩn trong tài liệu nhằm điều khiển AI bị chặn trước khi tới mô hình.
 
-### 5.2 Người dùng làm gì với BidProof
+### 5.2 Người dùng làm gì với ClauseBid
 
 ![Bản đồ tính năng](figures/feature-map.svg)
 
 *Hình 4. Các tính năng theo ba bước của một gói thầu. Năm ô nền xám là luồng chính sẽ hoàn thiện ở vòng 2, các ô còn lại là phần hỗ trợ đã chạy được*
 
-*Bước 1. Tìm và chọn gói.* Công ty khai năng lực một lần. Tin mời thầu mới được tự lấy mỗi ngày từ trang công khai, mỗi gói giữ liên kết nguồn. BidProof xếp các gói theo ba căn cứ: việc giống hợp đồng đã làm, địa phương đã làm, quy mô vừa sức. Gói vượt quá xa năng lực bị đẩy xuống, thông tin nào chưa có thì ghi là chưa rõ.
+*Bước 1. Tìm và chọn gói.* Công ty khai năng lực một lần. Tin mời thầu mới được tự lấy mỗi ngày từ trang công khai, mỗi gói giữ liên kết nguồn. ClauseBid xếp các gói theo ba căn cứ: việc giống hợp đồng đã làm, địa phương đã làm, quy mô vừa sức. Gói vượt quá xa năng lực bị đẩy xuống, thông tin nào chưa có thì ghi là chưa rõ.
 
 ![Tìm gói](figures/screen-find.png)
 
@@ -124,7 +124,7 @@ Trợ lý nhận tệp hoặc một câu giao việc, lập kế hoạch, gọi 
 
 *Hình 6. Soát điều khoản: hồ sơ dẫn mẫu bảo lãnh đã bị sửa (dữ liệu mẫu)*
 
-*Bước 3. Lập và nộp hồ sơ.* BidProof điền sẵn thư bảo lãnh, giấy ủy quyền theo mẫu, rồi kiểm toàn bộ hồ sơ. Thư bảo lãnh được so từng chữ với mẫu đang có hiệu lực, cả tên bên mời thầu, tên gói và tên nhà thầu. Lỗi được nêu kèm câu chữ đúng và một văn bản soạn sẵn để đề nghị ngân hàng phát hành lại, khi vẫn còn thời gian sửa.
+*Bước 3. Lập và nộp hồ sơ.* ClauseBid điền sẵn thư bảo lãnh, giấy ủy quyền theo mẫu, rồi kiểm toàn bộ hồ sơ. Thư bảo lãnh được so từng chữ với mẫu đang có hiệu lực, cả tên bên mời thầu, tên gói và tên nhà thầu. Lỗi được nêu kèm câu chữ đúng và một văn bản soạn sẵn để đề nghị ngân hàng phát hành lại, khi vẫn còn thời gian sửa.
 
 ![Kiểm hồ sơ dự thầu](figures/screen-bid-check.png)
 
@@ -132,7 +132,7 @@ Trợ lý nhận tệp hoặc một câu giao việc, lập kế hoạch, gọi 
 
 *Hình 7. Kiểm thư bảo lãnh, dựng lại lỗi của gói 90,22 tỷ đồng ở Vĩnh Long (dữ liệu mẫu)*
 
-*Hai bản mẫu cùng có hiệu lực.* Thông tư 168/2026 sửa Mẫu 04A, 04B thành hai bản. Hồ sơ mời thầu theo mẫu số 3A, 4A, 5A, 11A, 12A dùng bản bốn cam kết; các mẫu còn lại dùng bản năm cam kết, thêm việc từ chối thương thảo hợp đồng [11]. BidProof chọn bản theo số hiệu mẫu của gói; không đọc được số hiệu thì hỏi lại người dùng.
+*Hai bản mẫu cùng có hiệu lực.* Thông tư 168/2026 sửa Mẫu 04A, 04B thành hai bản. Hồ sơ mời thầu theo mẫu số 3A, 4A, 5A, 11A, 12A dùng bản bốn cam kết; các mẫu còn lại dùng bản năm cam kết, thêm việc từ chối thương thảo hợp đồng [11]. ClauseBid chọn bản theo số hiệu mẫu của gói; không đọc được số hiệu thì hỏi lại người dùng.
 
 ### 5.3 Vì sao cần AI
 
@@ -146,7 +146,7 @@ Quy tắc viết sẵn chỉ nhận ra những cách viết đã biết. Hồ s�
 | Embedding nhỏ (multilingual-e5-small) | Xếp đúng thứ tự 58%, đoán ngẫu nhiên là 50% | Tìm được đoạn gần nghĩa, không phân biệt được cấm và cho phép |
 | Mô hình suy diễn (mDeBERTa, 339 MB) | Phát hiện 2/32, nhầm 1/32 | Hầu như không nhận ra vi phạm |
 | Mô hình ngôn ngữ nhỏ (Qwen3 0.6B và 1.7B) | Phát hiện 19/32 và 18/32, nhầm 21/32 và 13/32 | Báo nhầm quá nhiều để dùng được |
-| Quy tắc kết hợp mô hình vừa (Qwen3.5 4B), hỏi từng luật kèm ví dụ | Phát hiện 30/32, nhầm 3/32 | Cách BidProof chọn; dùng tạm thay mô hình VNPT |
+| Quy tắc kết hợp mô hình vừa (Qwen3.5 4B), hỏi từng luật kèm ví dụ | Phát hiện 30/32, nhầm 3/32 | Cách ClauseBid chọn; dùng tạm thay mô hình VNPT |
 | Quy tắc kết hợp mô hình lớn của VNPT | Chưa đo, chờ khóa truy cập | Phải hơn mô hình dùng tạm, nhất là về số lần nhắc thừa |
 
 *Tắt AI đi thì mất gì?* Mất khả năng nhận ra cách viết lạ. Để đo việc này, tác giả soạn thêm 32 câu sau khi đã chốt cách hỏi mô hình. Phần kiểm giấy tờ không đổi, vì phần đó cố ý không giao cho AI.
@@ -168,9 +168,9 @@ AI nhận ra nhiều hơn nhưng cũng nhắc thừa, nên phát hiện của AI
 
 ![Kiến trúc](figures/architecture.svg)
 
-*Hình 8. Năm lớp công nghệ. Lớp viền đậm là phần kiểm chứng do BidProof tự xây dựng*
+*Hình 8. Năm lớp công nghệ. Lớp viền đậm là phần kiểm chứng do ClauseBid tự xây dựng*
 
-*Tự cập nhật.* Mỗi ngày BidProof đọc tin mời thầu trên Báo Đấu thầu và danh sách văn bản mới trên Cổng văn bản Chính phủ, Công báo. Văn bản liên quan đến đấu thầu được đưa vào danh sách chờ xem; bấm một lần để tải toàn văn và điền sẵn các điều bị sửa, người dùng xác nhận rồi mới dùng làm căn cứ soát.
+*Tự cập nhật.* Mỗi ngày ClauseBid đọc tin mời thầu trên Báo Đấu thầu và danh sách văn bản mới trên Cổng văn bản Chính phủ, Công báo. Văn bản liên quan đến đấu thầu được đưa vào danh sách chờ xem; bấm một lần để tải toàn văn và điền sẵn các điều bị sửa, người dùng xác nhận rồi mới dùng làm căn cứ soát.
 
 *Luồng dữ liệu.* Tệp hồ sơ được chuyển thành văn bản kèm số trang, tách thành điều khoản, so với luật còn hiệu lực vào ngày phát hành. Dữ liệu cá nhân được che trước khi gửi cho AI. Kết quả của AI quay lại lớp kiểm chứng rồi mới tới người dùng.
 
@@ -276,11 +276,11 @@ Năm luật dựa vào quy định chung ở khoản 2 nên chỉ nêu là đi�
 | Cơ bản | 299.000 đồng | Trợ lý; 100 lượt kiểm hồ sơ dự thầu; soát 10 bộ hồ sơ mời thầu |
 | Doanh nghiệp | 999.000 đồng | Nhiều người dùng, kế hoạch nhiều gói, cài trên máy chủ riêng |
 
-Mức giá đặt trong khoảng ThauSo đang bán, từ 199.000 đến 1.499.000 đồng [12]. BidProof không thu phí theo tỷ lệ trúng thầu hay số cảnh báo, để không có lợi ích trong việc báo nhiều. Chi phí gọi AI trên mỗi bộ hồ sơ sẽ đo ở vòng 2, mục tiêu dưới 20% giá bán.
+Mức giá đặt trong khoảng ThauSo đang bán, từ 199.000 đến 1.499.000 đồng [12]. ClauseBid không thu phí theo tỷ lệ trúng thầu hay số cảnh báo, để không có lợi ích trong việc báo nhiều. Chi phí gọi AI trên mỗi bộ hồ sơ sẽ đo ở vòng 2, mục tiêu dưới 20% giá bán.
 
-*Mười khách hàng đầu tiên.* Trong dữ liệu có 76 nhà thầu dự từ hai gói trở lên, phần lớn làm xây lắp. BidProof liên hệ nhóm này, đề nghị kiểm miễn phí một thư bảo lãnh thật. Mục tiêu trong 60 ngày là 10 đơn vị dùng thử, 3 đơn vị trả phí.
+*Mười khách hàng đầu tiên.* Trong dữ liệu có 76 nhà thầu dự từ hai gói trở lên, phần lớn làm xây lắp. ClauseBid liên hệ nhóm này, đề nghị kiểm miễn phí một thư bảo lãnh thật. Mục tiêu trong 60 ngày là 10 đơn vị dùng thử, 3 đơn vị trả phí.
 
-*Nếu tính năng bị làm theo.* Hệ thống quốc gia có thể tự kiểm mẫu bảo lãnh, đối thủ có thể thêm so từng chữ. BidProof vẫn còn ba điểm: kiểm trước khi ngân hàng phát hành, lúc còn sửa được; đối chiếu chéo cả bộ hồ sơ, không riêng một lá thư; và đứng về phía nhà thầu. Từ năm thứ hai, tài sản chính là kho lỗi thật đã ẩn danh, thu khi khách đồng ý, dùng để cảnh báo dạng lỗi hay gặp theo loại gói và loại giấy tờ.
+*Nếu tính năng bị làm theo.* Hệ thống quốc gia có thể tự kiểm mẫu bảo lãnh, đối thủ có thể thêm so từng chữ. ClauseBid vẫn còn ba điểm: kiểm trước khi ngân hàng phát hành, lúc còn sửa được; đối chiếu chéo cả bộ hồ sơ, không riêng một lá thư; và đứng về phía nhà thầu. Từ năm thứ hai, tài sản chính là kho lỗi thật đã ẩn danh, thu khi khách đồng ý, dùng để cảnh báo dạng lỗi hay gặp theo loại gói và loại giấy tờ.
 
 *Kênh mở rộng.* Bán kèm chữ ký số, hóa đơn điện tử qua VNPT tỉnh, thành phố vì cùng tệp khách hàng; hiệp hội nhà thầu; bài phân tích lỗi hồ sơ hằng tuần để thu hút người dùng miễn phí.
 
@@ -301,14 +301,14 @@ Mức giá đặt trong khoảng ThauSo đang bán, từ 199.000 đến 1.499.00
 | --- | --- | --- | --- |
 | AI bịa hoặc trích sai | Cao | Trích dẫn phải khớp nguyên văn; con số trong câu trả lời phải có trong đoạn trích | Loại kết luận đó, chỉ hiện đoạn gốc |
 | Tài liệu cài chỉ dẫn để điều khiển AI | Vừa | Tìm và chặn câu nhắm vào AI trước khi gửi; mô hình không có quyền nộp, gửi, xóa | Chỉ dùng quy tắc với tệp đó |
-| BidProof bỏ sót lỗi, khách bị loại | Cao | Mỗi lượt kiểm ghi lại tệp, mẫu, ngày áp dụng và kết quả từng mục; ghi rõ phần chưa kiểm | Dựng lại ca lỗi, thêm vào bộ kiểm thử, báo cho khách có hồ sơ cùng dạng, hoàn phí gói đó |
+| ClauseBid bỏ sót lỗi, khách bị loại | Cao | Mỗi lượt kiểm ghi lại tệp, mẫu, ngày áp dụng và kết quả từng mục; ghi rõ phần chưa kiểm | Dựng lại ca lỗi, thêm vào bộ kiểm thử, báo cho khách có hồ sơ cùng dạng, hoàn phí gói đó |
 | Lộ dữ liệu cá nhân (Luật 91/2025, Nghị định 356/2025) | Vừa | Che họ tên, số định danh, điện thoại, tài khoản trước khi gửi AI | Chạy hoàn toàn tại máy, tắt dịch vụ ngoài |
 | Quy định thay đổi, luật kiểm hiểu sai | Cao | Luật kiểm gắn ngày hiệu lực, tự khóa khi văn bản đổi; mời người có chuyên môn duyệt | Chuyển người xem đến khi cập nhật |
 | Người dùng tin tuyệt đối | Vừa | Ghi “không thấy lỗi trong phạm vi kiểm”, không ghi “hợp lệ”; chữ ký, con dấu chuyển người xem | Bắt buộc xác nhận trước khi xuất |
 | Luật Trí tuệ nhân tạo 134/2025, hiệu lực từ 01/03/2026 [20] | Vừa | Người dùng biết mình đang dùng AI (khoản 1 Điều 11), xem được bằng chứng và luôn là người quyết định | Tắt mô hình, chỉ dùng quy tắc |
 | Thiếu dữ liệu gói mới | Cao | Tự lấy tin mới mỗi ngày, nhập bảng, dán thông báo; ghi rõ đây là một phần thị trường | Hợp tác lấy dữ liệu chính thức |
 
-Trang quét gửi SmartReader là ảnh nên chưa che được dữ liệu cá nhân; giao diện ghi rõ điều này. Thư viện mã nguồn mở được ghi kèm giấy phép; PyMuPDF dùng giấy phép AGPL nên bản thương mại phải mua giấy phép hoặc thay thư viện khác. BidProof chỉ đưa khuyến nghị, người dùng quyết định và chịu trách nhiệm nộp.
+Trang quét gửi SmartReader là ảnh nên chưa che được dữ liệu cá nhân; giao diện ghi rõ điều này. Thư viện mã nguồn mở được ghi kèm giấy phép; PyMuPDF dùng giấy phép AGPL nên bản thương mại phải mua giấy phép hoặc thay thư viện khác. ClauseBid chỉ đưa khuyến nghị, người dùng quyết định và chịu trách nhiệm nộp.
 
 ## Tài liệu tham khảo
 

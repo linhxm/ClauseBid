@@ -1,7 +1,7 @@
 """Tải mô hình so nghĩa chạy tại máy: python tools/get_model.py
 
 multilingual-e5-small, giấy phép MIT (https://huggingface.co/intfloat/multilingual-e5-small), bản ONNX nén 8 bit do Xenova chuyển đổi.
-Khoảng 135 MB, đặt ở var/models. Kiểm mã băm trước khi dùng. Không có mô hình này BidProof vẫn chạy, chỉ so theo từ.
+Khoảng 135 MB, đặt ở var/models. Kiểm mã băm trước khi dùng. Không có mô hình này ClauseBid vẫn chạy, chỉ so theo từ.
 """
 import hashlib
 import sys
@@ -9,7 +9,7 @@ import urllib.request
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from bidproof.core.embed import HOME  # noqa: E402
+from clausebid.core.embed import HOME  # noqa: E402
 
 sys.stdout.reconfigure(encoding="utf-8")
 BASE = "https://huggingface.co/Xenova/multilingual-e5-small/resolve/main/"

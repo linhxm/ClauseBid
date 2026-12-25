@@ -11,8 +11,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from bidproof.tender import ingest  # noqa: E402
-from bidproof.tender.template import words  # noqa: E402
+from clausebid.tender import ingest  # noqa: E402
+from clausebid.tender.template import words  # noqa: E402
 
 TITLE = re.compile(r"MẪU SỐ (\d{1,2}[A-Z])\b")
 

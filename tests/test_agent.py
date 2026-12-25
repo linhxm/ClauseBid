@@ -6,9 +6,9 @@ from pathlib import Path
 
 import pytest
 
-from bidproof.core import shield
-from bidproof.core.llm import Gateway
-from bidproof.tender import agent, ask, ingest, rules
+from clausebid.core import shield
+from clausebid.core.llm import Gateway
+from clausebid.tender import agent, ask, ingest, rules
 
 ROOT = Path(__file__).resolve().parents[1]
 PROF = json.loads((ROOT / "data/profiles/sample-company.json").read_text(encoding="utf-8"))
@@ -54,9 +54,9 @@ def test_faulty_letter_becomes_one_message_to_the_bank(svc, road):
     top = o["viec"][0]
     assert top["muc"] == agent.BLOCK and "phát hành lại" in top["ten"] and top["tai"].endswith("bank.docx")
     import docx
-    from bidproof.tender import report
+    from clausebid.tender import report
     text = "\n".join(p.text for p in docx.Document(io.BytesIO(report.bank_docx(svc.get(road), svc.desk(road).p, PROF["ten"]))).paragraphs)
-    assert "từ chối [hoặc không] ký" in text and "hai tỷ năm trăm triệu đồng" in text and "Thông tư 168/2026/TT-BTC" in text and "BidProof" not in text
+    assert "từ chối [hoặc không] ký" in text and "hai tỷ năm trăm triệu đồng" in text and "Thông tư 168/2026/TT-BTC" in text and "ClauseBid" not in text
 
 
 def test_changed_file_is_read_again_before_answering(svc, tmp_path):

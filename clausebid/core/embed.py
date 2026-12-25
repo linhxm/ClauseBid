@@ -13,7 +13,7 @@ from pathlib import Path
 from . import vnpt
 from .textvi import nfc
 
-HOME = Path(os.getenv("BIDPROOF_MODEL_DIR") or Path(__file__).resolve().parents[2] / "var/models/multilingual-e5-small")
+HOME = Path(os.getenv("CLAUSEBID_MODEL_DIR") or Path(__file__).resolve().parents[2] / "var/models/multilingual-e5-small")
 FILES = ("model_quantized.onnx", "tokenizer.json")
 _lock = threading.Lock()
 

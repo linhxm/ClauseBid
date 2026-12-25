@@ -6,8 +6,8 @@ from pathlib import Path
 
 import pytest
 
-from bidproof.core import vnpt
-from bidproof.tender import ask, ingest
+from clausebid.core import vnpt
+from clausebid.tender import ask, ingest
 
 ROOT = Path(__file__).resolve().parents[1]
 PUB = ROOT / "data/public"

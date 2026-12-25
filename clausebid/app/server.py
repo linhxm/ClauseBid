@@ -1,4 +1,4 @@
-"""Máy chủ cục bộ cho BidProof. Chạy: python -m bidproof.app"""
+"""Máy chủ cục bộ cho ClauseBid. Chạy: python -m clausebid.app"""
 from __future__ import annotations
 
 import asyncio
@@ -29,10 +29,10 @@ ROOT = Path(__file__).resolve().parents[2]
 HERE = Path(__file__).parent
 MAX = 30 * 1024 * 1024
 LOCAL = {"127.0.0.1", "::1", "testclient"}
-LOGIN = os.getenv("BIDPROOF_LOGIN") == "1"          # mặc định tắt: một người dùng, trên chính máy này
+LOGIN = os.getenv("CLAUSEBID_LOGIN") == "1"          # mặc định tắt: một người dùng, trên chính máy này
 SOLO = {"username": "", "ten": "người dùng", "vai_tro": "approver", "phai_doi": False}
 
-app = FastAPI(title="BidProof", docs_url=None, redoc_url=None, openapi_url=None)
+app = FastAPI(title="ClauseBid", docs_url=None, redoc_url=None, openapi_url=None)
 svc = Service()
 users = Users(svc.var)
 
@@ -101,13 +101,13 @@ async def guard(request: Request, call_next):
     if not LOGIN:       # không có mật khẩu thì chỉ máy này được vào, kể cả khi trang lạ trỏ tên miền của nó về đây
         host = urlsplit(f"//{request.headers.get('host', '')}").hostname
         if not request.client or request.client.host not in LOCAL or host not in {"127.0.0.1", "localhost", "::1", "testserver"}:
-            return JSONResponse({"detail": "Đăng nhập đang tắt nên chỉ mở được trên máy đang chạy BidProof"}, 403)
+            return JSONResponse({"detail": "Đăng nhập đang tắt nên chỉ mở được trên máy đang chạy ClauseBid"}, 403)
         if path in ACCOUNT:
             return JSONResponse({"detail": "Đăng nhập đang tắt"}, 404)
     if path.startswith("/api/"):
         origin = request.headers.get("origin")
         if request.method != "GET" and origin and urlsplit(origin).netloc != request.headers.get("host"):
-            return JSONResponse({"detail": "Yêu cầu không tới từ trang BidProof"}, 403)
+            return JSONResponse({"detail": "Yêu cầu không tới từ trang ClauseBid"}, 403)
         if (request.method, path) not in OPEN:
             if not user:
                 return JSONResponse({"detail": "Phiên đăng nhập đã hết. Đăng nhập lại để tiếp tục."}, 401)
@@ -133,7 +133,7 @@ def index():
 def signed_in(token: str) -> JSONResponse:
     u = users.public(users.who(token))
     r = JSONResponse({"nguoi": u})
-    r.set_cookie(COOKIE, token, max_age=HOURS * 3600, httponly=True, samesite="strict", secure=os.getenv("BIDPROOF_HTTPS") == "1")
+    r.set_cookie(COOKIE, token, max_age=HOURS * 3600, httponly=True, samesite="strict", secure=os.getenv("CLAUSEBID_HTTPS") == "1")
     return r
 
 
@@ -167,7 +167,7 @@ def session(request: Request):
 @app.post("/api/setup")
 def setup(request: Request, d: NewUser):
     if not request.client or request.client.host not in LOCAL:
-        raise HTTPException(403, "Tài khoản quản trị đầu tiên phải tạo trên chính máy đang chạy BidProof")
+        raise HTTPException(403, "Tài khoản quản trị đầu tiên phải tạo trên chính máy đang chạy ClauseBid")
     u = tried(users.setup, d.username, d.ten, d.password)
     svc.audit("tao_quan_tri", tai_khoan=u["username"])
     return signed_in(users.start(u["username"]))
@@ -523,7 +523,7 @@ async def revise(rid: str, file: UploadFile):
 def calendar(rs: list[dict]) -> Response:
     if not any(plan.steps(r) for r in rs):
         raise HTTPException(422, "Chưa có ngày đóng thầu nên chưa lập được lịch")
-    return Response(plan.ics(rs), media_type="text/calendar; charset=utf-8", headers={"Content-Disposition": "attachment; filename=bidproof.ics"})
+    return Response(plan.ics(rs), media_type="text/calendar; charset=utf-8", headers={"Content-Disposition": "attachment; filename=clausebid.ics"})
 
 
 @app.get("/api/reports/{rid}/plan.ics")

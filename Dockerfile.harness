@@ -1,9 +1,9 @@
 # CHƯA BUILD THỬ: máy phát triển không có Docker. Ảnh nền là [GIẢ ĐỊNH] tới khi BTC công bố hướng dẫn nộp.
 FROM python:3.12-slim
 RUN apt-get update && apt-get install -y --no-install-recommends bash && rm -rf /var/lib/apt/lists/*
-COPY bidproof/__init__.py /opt/bidproof/bidproof/__init__.py
-COPY bidproof/core /opt/bidproof/bidproof/core
-COPY bidproof/harness /opt/bidproof/bidproof/harness
-ENV PYTHONPATH=/opt/bidproof PYTHONUTF8=1
+COPY clausebid/__init__.py /opt/clausebid/clausebid/__init__.py
+COPY clausebid/core /opt/clausebid/clausebid/core
+COPY clausebid/harness /opt/clausebid/clausebid/harness
+ENV PYTHONPATH=/opt/clausebid PYTHONUTF8=1
 WORKDIR /app
-ENTRYPOINT ["python", "-m", "bidproof.harness"]
+ENTRYPOINT ["python", "-m", "clausebid.harness"]

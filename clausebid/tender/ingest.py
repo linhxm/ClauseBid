@@ -17,7 +17,7 @@ from ..core import vnpt
 from ..core.ledger import Evidence, sha_file, sha_text
 from ..core.textvi import nfc
 
-CACHE = Path(os.getenv("BIDPROOF_VAR", "var")) / "ocr"
+CACHE = Path(os.getenv("CLAUSEBID_VAR", "var")) / "ocr"
 IMAGES = {".png", ".jpg", ".jpeg", ".webp", ".bmp", ".tif", ".tiff"}
 SUFFIXES = {".pdf", ".docx", ".xlsx", ".xlsm", ".csv", ".txt", ".md"} | IMAGES
 SAVE_AS = {".doc": "Mở bằng Word rồi lưu thành .docx", ".xls": "Mở bằng Excel rồi lưu thành .xlsx",
