@@ -28,8 +28,7 @@ from markdown_it import MarkdownIt
 BROWSERS = [os.getenv("CHROME", ""), r"C:\Program Files\Google\Chrome\Application\chrome.exe",
             r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe", "/usr/bin/google-chrome", "/usr/bin/chromium"]
 FONT, WIDE, GREY = "Times New Roman", 165, RGBColor(0x55, 0x55, 0x55)
-SHARE = {3: (26, 36, 38), 4: (24, 24, 26, 26), 2: (30, 70), 5: (21, 16, 16, 23, 24)}
-SIZE = {"feature-map": 130, "screen-find": 108, "screen-bid-check": 124, "screen-review": 138}  # thu nhỏ để các hình của cùng một bước nằm chung trang
+SIZE = {"screen-find": 100, "screen-bid-check": 100, "screen-review": 112, "screen-price": 84, "agent-loop": 146, "gate": 146, "architecture": 146, "plan": 150}  # thu nhỏ để các hình của cùng một bước nằm chung trang
 WHITE, SOFT = RGBColor(0xFF, 0xFF, 0xFF), RGBColor(0xCB, 0xD3, 0xDD)  # chữ trên nền bìa
 TOC, PART2 = {"vi": "Mục lục", "en": "Contents"}, "Part 2: English version"
 
@@ -213,7 +212,7 @@ class Book:
         h.append(r._r)
         p._p.append(h)
 
-    def inline(self, p, tok, size=None, bold=False, lang="vi", plain=False):
+    def inline(self, p, tok, size=None, bold=False, lang="vi"):
         it, href, held = False, "", ""
         for t in tok.children or []:
             if t.type in ("em_open", "em_close"):
@@ -221,10 +220,7 @@ class Book:
             elif t.type == "link_open":
                 href, held = t.attrGet("href"), ""
             elif t.type == "link_close":
-                if plain:  # danh mục tham khảo: tên để chữ thường, địa chỉ in ở cuối dòng
-                    p.add_run(held).font.size = size
-                else:
-                    self.link(p, href, held, size)
+                self.link(p, href, held, size)
                 href = ""
             elif t.type in ("text", "softbreak", "code_inline"):
                 s = " " if t.type == "softbreak" else t.content
@@ -285,8 +281,8 @@ class Book:
     def share(rows) -> list[float]:
         """Cột nhiều chữ thì rộng hơn, nhưng không cột nào quá hẹp."""
         n = len(rows[0])
-        w = [max(9, sum(len(r[k].content) for r in rows) / len(rows)) ** .62 for k in range(n)]
-        w = [max(x / sum(w), .6 / n) for x in w]
+        w = [max(5, sum(len(r[k].content) for r in rows) / len(rows)) ** .62 for k in range(n)]
+        w = [max(x / sum(w), .44 / n) for x in w]
         return [100 * x / sum(w) for x in w]
 
     def gap(self, pt: float):
@@ -368,10 +364,7 @@ class Book:
                     p._p.append(el("w:bookmarkStart", id=self.mark, name=f"ref_{lang}_{n}"))
                     p.add_run(f"{n}.\t").font.size = Pt(9.5)
                     p._p.append(el("w:bookmarkEnd", id=self.mark))
-                    self.inline(p, t, Pt(9.5), lang=lang, plain=True)
-                    url = next(c.attrGet("href") for c in t.children if c.type == "link_open")
-                    r = p.add_run(" " + url)
-                    r.font.size, r.font.color.rgb = Pt(8), GREY
+                    self.inline(p, t, Pt(9.5), lang=lang)       # tên nguồn là liên kết bấm được, không in địa chỉ cho gọn
                 else:
                     p = self.d.add_paragraph()
                     cap = re.match(r"\*(Hình|Bảng|Figure|Table) \d+\.", t.content)

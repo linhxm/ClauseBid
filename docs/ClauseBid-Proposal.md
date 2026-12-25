@@ -12,300 +12,276 @@
 
 Tại Quảng Trị, một nhà thầu chào thấp hơn giá trúng 11,8 tỷ đồng ở gói 115 tỷ đồng nhưng vẫn bị loại, vì số tiền trong thư bảo lãnh ghi bằng số và bằng chữ không khớp [1]. Tại Vĩnh Long, một liên danh bị loại khỏi gói 90,22 tỷ đồng vì thư bảo lãnh thiếu hai chữ “hoặc không” [2]. Cả hai dừng lại vì một dòng chữ, không phải vì giá.
 
-ClauseBid là trợ lý AI cho doanh nghiệp tham gia đấu thầu. Người dùng thả hồ sơ mời thầu và hồ sơ dự thầu vào; trợ lý tự đọc, đối chiếu, soạn văn bản cần gửi và chỉ dừng lại ở việc phải có người quyết định. Mỗi kết luận đều mở được đúng dòng trong tài liệu gốc.
+ClauseBid là trợ lý AI cho doanh nghiệp tham gia đấu thầu. Người dùng đưa hồ sơ mời thầu và hồ sơ dự thầu vào; trợ lý đọc, đối chiếu, soạn văn bản cần gửi, tính phương án giá chào và chỉ dừng lại ở việc cần người quyết định. Mỗi kết luận đều dẫn đến đúng dòng trong tài liệu gốc.
 
 ![Sáu tính năng chính](figures/highlights.svg)
 
 *Hình 1. Sáu tính năng chính. Thanh ở ô đầu chỉ minh họa thứ tự xếp hạng; các số khác lấy từ sản phẩm*
 
-Kết quả đo ngày 25/12/2026, chưa nối dịch vụ của VNPT; mô hình ngôn ngữ dùng tạm là mô hình mở chạy tại máy (cách đo ở mục 5.3 và 6):
+Kết quả đo ngày 25/12/2026, trước khi tích hợp dịch vụ VNPT; mô hình ngôn ngữ tạm thời là mô hình mở vận hành cục bộ:
 
 <!-- kpi -->
 | Số | Ý nghĩa | Số | Ý nghĩa |
 | --- | --- | --- | --- |
-| 15/16 | câu vi phạm viết theo cách mới được AI nhận ra; không có AI là 0/16. AI cũng nhắc thừa 4/16 câu hợp lệ | 70/71 | yêu cầu đọc đúng trong 7 bộ hồ sơ mời thầu thật, 845 trang, không có cảnh báo nhầm |
-| 64/74 | lỗi thật trong hồ sơ mời thầu được phát hiện, do Báo Đấu thầu nêu | 264/272 | thư bảo lãnh thử bị bỏ một chữ như “hoặc”, “không” được báo lỗi; 8 thư còn lại chuyển người xem |
+| 15/16 | vi phạm có cách diễn đạt mới được AI phát hiện; chỉ dùng quy tắc là 0/16. AI cũng phát hiện sai 4/16 câu hợp lệ | 70/71 | yêu cầu được trích xuất đúng trong 7 bộ hồ sơ mời thầu thật, 845 trang, không có cảnh báo sai |
+| 64/74 | sai sót thật trong hồ sơ mời thầu được phát hiện, do Báo Đấu thầu nêu | 264/272 | thư bảo lãnh thử nghiệm thiếu một từ trọng yếu được cảnh báo; 8 thư còn lại chuyển người xem |
 
 ## 2. Vấn đề và bối cảnh
 
-*Ai gặp vấn đề.* Doanh nghiệp dự thầu xây lắp, hàng hóa và dịch vụ, nhất là nơi người làm hồ sơ phải kiêm nhiều việc. Đề 06 hỏi cách giúp họ tiếp cận nhiều cơ hội hơn mà không phải tăng tương ứng nguồn lực. Có ba điểm nghẽn, mỗi điểm đều có số liệu công khai.
+Đề 06 hỏi cách giúp doanh nghiệp tiếp cận nhiều cơ hội đấu thầu hơn mà không tăng tương ứng nguồn lực. Ba điểm nghẽn dưới đây đều có số liệu công khai.
 
 *Bảng 1. Ba điểm nghẽn và bằng chứng*
 
 | Điểm nghẽn | Bằng chứng |
 | --- | --- |
-| Bỏ lỡ gói phù hợp | Năm 2025 có 548.789 gói được đăng tải [3], một công ty không thể đọc hết. Khảo sát của VCCI và UNDP nêu thư mời thầu không được công bố rộng rãi là một khó khăn thường gặp [4]. Trong các gói đã có kết quả, 51,56% chỉ có một nhà thầu dự [3]: cạnh tranh còn thấp, dù số này chưa chứng minh nhà thầu bỏ lỡ gói |
-| Hồ sơ dài, thời gian ngắn | Thời gian chuẩn bị quá ngắn cũng nằm trong nhóm khó khăn doanh nghiệp gặp nhiều nhất [4]. Một bộ hồ sơ mời thầu thật dài 171 trang, chỉ 34 trang là phần riêng của gói [5] |
-| Bị loại vì giấy tờ | Báo Đấu thầu xem bảo đảm dự thầu sai là nhóm lỗi phổ biến nhất [6]; thư bảo lãnh sai không được bổ sung sau khi đóng thầu |
+| Khó tìm gói phù hợp | 548.789 gói được đăng tải năm 2025, vượt khả năng sàng lọc thủ công; 51,56% số gói có kết quả chỉ có một nhà thầu dự [3]. Thư mời thầu không được công bố rộng rãi là khó khăn thường gặp [4] |
+| Hồ sơ dài, thời gian ngắn | Thời gian chuẩn bị quá ngắn thuộc nhóm khó khăn doanh nghiệp gặp nhiều nhất [4]. Một bộ hồ sơ thật dài 171 trang, chỉ 34 trang là nội dung riêng của gói [5] |
+| Bị loại vì giấy tờ | Bảo đảm dự thầu sai là nhóm lỗi phổ biến nhất theo Báo Đấu thầu [6]; thư bảo lãnh sai không được bổ sung sau khi đóng thầu |
 
 *Bảng 2. Bốn nhà thầu bị loại vì thư bảo lãnh*
 
-| Gói thầu | Sai sót | Điều đáng tiếc |
+| Gói thầu | Sai sót | Hậu quả |
 | --- | --- | --- |
-| 115 tỷ đồng, Quảng Trị [1] | Số tiền bằng số và bằng chữ lệch nhau | Chào thấp hơn giá trúng 11,8 tỷ đồng |
-| 90,22 tỷ đồng, Vĩnh Long [2] | Cam kết thứ 4 không đúng mẫu; so hai đoạn báo trích thì thiếu “hoặc không” | Bị loại ngay ở bước xét tính hợp lệ |
-| 12,68 tỷ đồng, Phú Thọ [7] | Thiếu câu cuối “cam kết thanh toán vô điều kiện” | Chào 11,863 tỷ đồng, thấp hơn giá trúng 11,995 tỷ đồng |
-| 108,256 tỷ đồng, Quảng Ninh [8] | Thiếu nội dung về nghĩa vụ thanh toán | Nhà thầu nhận là không kiểm tra lại thư của ngân hàng; gói bị hủy thầu |
+| 115 tỷ đồng, Quảng Trị [1] | Số tiền bằng số và bằng chữ không khớp | Bị loại dù chào thấp hơn giá trúng 11,8 tỷ đồng |
+| 90,22 tỷ đồng, Vĩnh Long [2] | Cam kết thứ 4 thiếu “hoặc không” so với mẫu | Bị loại ở bước xét tính hợp lệ |
+| 12,68 tỷ đồng, Phú Thọ [7] | Thiếu câu cuối “cam kết thanh toán vô điều kiện” | Bị loại dù chào 11,863 tỷ đồng, giá trúng là 11,995 tỷ đồng |
+| 108,256 tỷ đồng, Quảng Ninh [8] | Thiếu nội dung về nghĩa vụ thanh toán | Bị loại, gói thầu bị hủy |
 
-*Người trong nghề nói gì.* Ở vụ Phú Thọ, ông L.V.T., giám đốc nhà thầu đứng đầu liên danh bị loại, cho biết ngân hàng đã đánh máy thiếu dòng cuối của mẫu [7]. Nhiều nhà thầu thừa nhận nội dung thư phụ thuộc vào ngân hàng, nơi đôi khi vẫn dùng mẫu chung hoặc mẫu cũ [2]. TS. N.V.H., nguyên Vụ trưởng Vụ Quản lý đấu thầu, nói về các sai sót khi nộp hồ sơ: “Đây đều là những sai sót hoàn toàn có thể loại trừ nếu doanh nghiệp xây dựng quy trình kiểm soát hồ sơ chặt chẽ trước khi nộp” [9]. ClauseBid bổ sung đúng khâu đó: một lượt đọc lại trước khi nộp.
+*Ghi nhận từ thực tiễn.* Ở vụ Phú Thọ, ông L.V.T., giám đốc nhà thầu đứng đầu liên danh, cho biết ngân hàng đánh máy thiếu dòng cuối của mẫu [7]. Ngân hàng đôi khi vẫn dùng mẫu chung hoặc mẫu cũ [2]. TS. N.V.H., nguyên Vụ trưởng Vụ Quản lý đấu thầu, nhận định đây là “những sai sót hoàn toàn có thể loại trừ nếu doanh nghiệp xây dựng quy trình kiểm soát hồ sơ chặt chẽ trước khi nộp” [9]. ClauseBid bổ sung đúng khâu đó.
 
-*Vì sao là lúc này.* Chỉ trong hơn hai tháng, mẫu thư bảo lãnh đã được sửa hai lần, bởi Thông tư 134/2026 từ 09/09 và Thông tư 168/2026 từ 14/11 [10] [11]. Luật Đấu thầu mới có hiệu lực từ 01/03/2027. Mẫu dùng đúng tháng trước có thể đã lỗi thời ở gói phát hành tháng này.
+*Tính cấp thiết.* Trong hơn hai tháng, mẫu thư bảo lãnh đã được sửa hai lần, bởi Thông tư 134/2026 từ 09/09 và Thông tư 168/2026 từ 14/11 [10] [11]. Luật Đấu thầu mới có hiệu lực từ 01/03/2027. Mẫu đúng ở tháng trước có thể đã lỗi thời với gói phát hành tháng này.
 
-*Phần chưa xác thực.* Các bằng chứng trên lấy từ báo chí, khảo sát và số liệu đã công bố, chưa phải khảo sát riêng của tác giả.
+Các bằng chứng trên lấy từ báo chí, khảo sát và số liệu công bố, chưa phải khảo sát độc lập của tác giả.
 
-## 3. Hiện trạng và khoảng trống
+## 3. Giải pháp hiện có và khoảng trống
 
-*Bảng 3. So với các cách làm hiện có, theo thông tin công khai đọc đến ngày 24/12/2026*
+*Bảng 3. So sánh theo thông tin công khai đến ngày 24/12/2026*
 
-| Tính năng | Tự làm | Chatbot chung | ThauSo [12] | ClauseBid |
+| Năng lực | Thủ công | Chatbot phổ thông | ThauSo [12] | ClauseBid |
 | --- | --- | --- | --- | --- |
-| Tìm gói đang mời thầu | Lọc trên Hệ thống | Không | Lọc theo lĩnh vực, địa bàn, giá; cập nhật mỗi 30 phút | Tự lấy tin mới mỗi ngày, xếp hạng theo hợp đồng đã làm, nêu lý do từng gói |
-| Tóm tắt, hỏi đáp hồ sơ | Tự đọc | Có, có thể trích sai | Có, kèm độ tin cậy | Có, trích dẫn được đối chiếu với trang gốc |
-| Rà soát hồ sơ dự thầu | Bằng mắt | Không ổn định | Có, đối chiếu yêu cầu của gói | Có, gồm so từng chữ thư bảo lãnh với mẫu |
-| Thực hiện cả chuỗi việc | Tự làm | Người dùng hỏi từng câu | Người dùng chọn từng việc | Trợ lý tự nối các bước, kiểm lại, chuyển người |
-| Mẫu và luật theo ngày phát hành | Tùy kinh nghiệm | Không | Tìm căn cứ hết hiệu lực; không nêu chọn theo ngày | Có, tự tìm văn bản mới trên trang của Chính phủ |
-| Tách phần riêng khỏi mẫu | Không | Không | Không thấy nêu | Có, so với 38 mẫu |
-| Công khai độ chính xác | Không | Không | Không thấy nêu | Có, kèm chương trình đo |
+| Tìm gói đang mời thầu | Lọc trên Hệ thống | Không | Bộ lọc, cập nhật mỗi 30 phút | Cập nhật hằng ngày, xếp hạng kèm lý do |
+| Hỏi đáp hồ sơ | Đọc trực tiếp | Có thể trích dẫn sai | Có, kèm độ tin cậy | Có, trích dẫn khớp bản gốc |
+| Rà soát hồ sơ dự thầu | Bằng mắt | Không ổn định | Đối chiếu yêu cầu của gói | Có, gồm đối chiếu từng từ thư bảo lãnh |
+| Thực hiện cả quy trình | Tự làm | Theo từng câu hỏi | Theo từng tác vụ | Trợ lý nối các bước và tự kiểm tra |
+| Mẫu và luật theo ngày phát hành | Theo kinh nghiệm | Không | Phát hiện căn cứ hết hiệu lực | Có, tự tìm văn bản mới |
+| Tách nội dung riêng khỏi mẫu | Không | Không | Chưa công bố | Có, đối chiếu 38 biểu mẫu |
+| Công bố độ chính xác | Không | Không | Chưa công bố | Có, kèm chương trình đo |
 
-ThauSo mạnh hơn về dữ liệu gói thầu; DauThau.info mạnh về tra cứu và hỏi đáp pháp luật [13]; Trí Nghĩa hỗ trợ viết hồ sơ [14]. Với doanh nghiệp dự thầu, nhiều cơ hội hơn không có nghĩa là nhiều tin hơn, mà là biết vài gói nào đáng làm và nộp được hồ sơ không bị loại. ClauseBid tập trung vào hai việc đó.
+ThauSo mạnh hơn về dữ liệu gói thầu; DauThau.info mạnh về tra cứu và hỏi đáp pháp luật [13]; Trí Nghĩa hỗ trợ viết hồ sơ [14]. ClauseBid tập trung vào hai việc: chọn đúng gói nên dự và nộp được hồ sơ không bị loại.
 
-*Thế giới đang đi về đâu.* Trung Quốc đưa việc gợi ý gói hợp với nhà thầu và tự đối chiếu hồ sơ dự thầu trước khi nộp vào định hướng ứng dụng AI toàn quốc [15]. Hàn Quốc chi 1,78 tỷ won cho nền tảng AI giúp cơ quan nhà nước lập hồ sơ mời thầu [16]. Một nghiên cứu năm 2026 về trợ lý AI cho nhà thầu nhận xét phần lớn công trình vẫn phục vụ bên mua [17]. Tại Croatia và Romania, công sức chuẩn bị hồ sơ là rào cản hành chính hàng đầu trước khi ký hợp đồng công, với 44% và 55% doanh nghiệp được hỏi [18].
+*Xu hướng quốc tế.* Trung Quốc đưa gợi ý gói phù hợp và tự đối chiếu hồ sơ trước khi nộp vào định hướng AI toàn quốc [15]. Hàn Quốc chi 1,78 tỷ won cho nền tảng AI giúp cơ quan nhà nước lập hồ sơ mời thầu [16]. Nghiên cứu năm 2026 nhận xét phần lớn công trình vẫn phục vụ bên mua [17]. Tại Croatia và Romania, 44% và 55% doanh nghiệp xem việc chuẩn bị hồ sơ là rào cản hành chính hàng đầu [18]. *Khoảng trống:* bên mời thầu ngày càng được AI hỗ trợ, còn nhà thầu thì chưa. ClauseBid phục vụ nhà thầu.
 
-*Khoảng trống:* bên mời thầu đang được AI hỗ trợ ngày càng nhiều, còn nhiều nhà thầu vẫn tự đọc bằng mắt. ClauseBid đứng về phía nhà thầu.
+*Lợi thế khó sao chép.* Nếu bên khác bổ sung tính năng đối chiếu mẫu, ClauseBid vẫn giữ ba điểm: rà soát trước khi ngân hàng phát hành thư, khi còn sửa được; đối chiếu chéo toàn bộ hồ sơ; chuyên biệt cho nhà thầu. Từ năm thứ hai, tài sản chính là cơ sở dữ liệu sai sót thực tế đã ẩn danh, thu thập khi khách hàng đồng ý.
 
-## 4. Mục tiêu và tiêu chí thành công
+## 4. Giải pháp
 
-*Bảng 4. Mục tiêu cần đạt khi nộp MVP ngày 02/01/2027*
+### 4.1 Trợ lý thực thi, con người quyết định
 
-| Chỉ số | Hiện tại | Cần đạt | Cách đo |
-| --- | --- | --- | --- |
-| Gói đúng nằm trong 10 gói đầu | 66/100, khoảng tin cậy 95% từ 56 đến 75; bằng cách chỉ dùng địa phương và quy mô | Hơn cách chỉ dùng địa phương và quy mô, khoảng tin cậy của mức chênh nằm trên 0 | Từ 300 lần thử, cùng một bộ cho cả hai cách |
-| Vi phạm trong hồ sơ mời thầu được phát hiện | Câu viết theo cách mới: 0/16 chỉ với quy tắc, 15/16 với mô hình dùng tạm | Từ 80% với mô hình VNPT, nhắc thừa dưới 10% | 60 điều khoản mới, so có và không có mô hình ngôn ngữ |
-| Cảnh báo là đúng, không tính gợi ý “Chưa chắc” | 17/17 câu với quy tắc | Từ 85%, tính cả quy tắc và AI | Cùng bộ 60 điều khoản |
-| Yêu cầu được đọc đúng | 70/71, bộ đã dùng khi phát triển | Từ 90% | 3 bộ hồ sơ chưa từng dùng |
-| Thời gian rà một bộ hồ sơ | Chưa đo | Giảm từ 30% | 3 đến 5 người làm thầu, có và không có ClauseBid |
+![Quy trình vận hành của trợ lý](figures/agent-loop.svg)
 
-*Tác động dự kiến.* Với bộ hồ sơ 171 trang, nếu đọc kỹ mất 2 phút một trang thì đọc 34 trang thay vì 171 trang giảm từ khoảng 5,7 giờ còn 1,1 giờ. Công ty dự 20 gói mỗi năm tiết kiệm khoảng 90 giờ đọc. Hai phút và 20 gói là giả định, sẽ thay bằng số đo thật khi dùng thử.
+*Hình 2. Quy trình vận hành của trợ lý*
 
-## 5. Giải pháp
-
-### 5.1 Trợ lý làm phần việc tay, con người giữ quyền quyết định
-
-![Vòng làm việc của Trợ lý](figures/agent-loop.svg)
-
-*Hình 2. Vòng làm việc của Trợ lý*
-
-Trợ lý nhận tệp hoặc một câu giao việc, lập kế hoạch, gọi công cụ phù hợp rồi kiểm lại kết quả của chính mình: trích dẫn được đọc lại trong tệp gốc, thư bảo lãnh tự soạn phải qua đúng bộ kiểm dùng cho thư của ngân hàng. Nếu hồ sơ thay đổi giữa chừng, trợ lý đọc lại và làm lại các bước liên quan. Kết quả cuối cùng không phải một bản báo cáo dài mà là danh sách ngắn những việc cần người quyết định, xếp theo mức gấp.
+Trợ lý nhận tệp hoặc một yêu cầu, lập kế hoạch, gọi công cụ rồi tự kiểm tra: trích dẫn được đọc lại trong tệp gốc, thư bảo lãnh tự soạn phải qua đúng bộ kiểm tra dùng cho thư của ngân hàng. Hồ sơ thay đổi thì các bước liên quan được làm lại. Kết quả là danh sách ngắn những việc cần người quyết định, xếp theo mức gấp.
 
 ![Việc cần quyết định](figures/screen-agent-tasks.png) ![Các bước đã làm](figures/screen-agent-steps.png)
 
-*Hình 3. Sau một lần thả ba tệp. Trái: việc cần người quyết định. Phải: các bước trợ lý đã làm (dữ liệu mẫu)*
+*Hình 3. Sau một lần đưa vào ba tệp. Trái: việc cần quyết định. Phải: các bước đã thực hiện (dữ liệu mẫu)*
 
-*Bốn giới hạn được đặt sẵn.* Trợ lý không nộp thầu, không gửi thư, không duyệt và không xóa thay người dùng. Mỗi lượt tối đa 14 bước và 90 giây. Mô hình ngôn ngữ chỉ được đề xuất thứ tự công việc, không được tự tạo công cụ mới. Khi chưa nối mô hình, như bản hiện tại, trợ lý chạy theo thứ tự định sẵn, tức là một quy trình tự động có bước tự kiểm. Câu chữ ẩn trong tài liệu nhằm điều khiển AI bị chặn trước khi tới mô hình.
+*Bốn nguyên tắc kiểm soát.* Trợ lý không tự nộp thầu, gửi thư, phê duyệt hay xóa. Mỗi lượt tối đa 14 bước và 90 giây. Mô hình ngôn ngữ chỉ đề xuất trình tự, không tạo thêm công cụ. Chỉ dẫn ẩn trong tài liệu nhằm điều khiển AI bị chặn trước khi đến mô hình. Phiên bản hiện tại chưa nối mô hình điều phối nên trợ lý chạy theo trình tự định sẵn và tự kiểm tra.
 
-### 5.2 Người dùng làm gì với ClauseBid
+### 4.2 Ba bước của một gói thầu
 
-![Bản đồ tính năng](figures/feature-map.svg)
-
-*Hình 4. Các tính năng theo ba bước của một gói thầu. Năm ô nền xám là luồng chính sẽ hoàn thiện ở vòng 2, các ô còn lại là phần hỗ trợ đã chạy được*
-
-*Bước 1. Tìm và chọn gói.* Công ty khai năng lực một lần. Tin mời thầu mới được tự lấy mỗi ngày từ trang công khai, mỗi gói giữ liên kết nguồn. ClauseBid xếp các gói theo ba căn cứ: việc giống hợp đồng đã làm, địa phương đã làm, quy mô vừa sức. Phần giúp nhiều nhất hiện nay là địa phương và quy mô; AI so nghĩa mới đưa gói đúng lên cao hơn một chút, chưa thêm gói nào vào 10 gói đầu (mục 6). Gói vượt quá xa năng lực bị đẩy xuống, thông tin nào chưa có thì ghi là chưa rõ.
+*Bước 1. Lựa chọn gói thầu.* Doanh nghiệp khai năng lực một lần. Tin mời thầu được thu thập hằng ngày từ trang công khai, giữ liên kết nguồn, rồi xếp hạng theo ba căn cứ: hợp đồng tương tự, địa bàn và quy mô. Gói vượt xa năng lực bị hạ thứ hạng; thông tin chưa có được ghi là chưa rõ.
 
 ![Tìm gói](figures/screen-find.png)
 
-*Hình 5. Hai gói thật vừa lấy tự động, xếp cho một công ty giả định đã xong hợp đồng 180 tỷ đồng ở Đắk Lắk: một gói nên xem, một gói vượt sức*
+*Hình 4. Hai gói thật, xếp hạng cho một doanh nghiệp giả định đã hoàn thành hợp đồng 180 tỷ đồng ở Đắk Lắk*
 
-*Bước 2. Đọc và hỏi lại.* Người dùng thấy phần viết riêng của gói, từng yêu cầu đã đạt hay còn thiếu, chủ đầu tư vừa sửa những gì, và những điều nên hỏi trước hạn làm rõ.
+*Bước 2. Phân tích và làm rõ.* Người dùng thấy nội dung riêng của gói, yêu cầu đã đạt hoặc còn thiếu, thay đổi của chủ đầu tư và nội dung nên đề nghị làm rõ trước hạn. Với bộ hồ sơ 171 trang, đọc 34 trang thay vì toàn bộ giảm thời gian từ khoảng 5,7 giờ còn 1,1 giờ; doanh nghiệp dự 20 gói mỗi năm tiết kiệm khoảng 90 giờ (giả định 2 phút mỗi trang, sẽ kiểm chứng khi thử nghiệm).
 
-![Soát hồ sơ mời thầu](figures/screen-review.png)
+![Rà soát hồ sơ mời thầu](figures/screen-review.png)
 
-> (1) Vấn đề tìm thấy. (2) Đoạn trích nguyên văn, kèm số trang. (3) Căn cứ còn hiệu lực vào ngày phát hành hồ sơ. (4) Câu hỏi soạn sẵn. (5) Người dùng chọn có hỏi hay không. (6) Đúng dòng đó được tô trên trang gốc.
+> (1) Vấn đề phát hiện. (2) Trích dẫn kèm số trang. (3) Căn cứ còn hiệu lực vào ngày phát hành. (4) Câu hỏi soạn sẵn. (5) Người dùng quyết định có hỏi hay không. (6) Vị trí trong tài liệu gốc.
 
-*Hình 6. Soát điều khoản: hồ sơ dẫn mẫu bảo lãnh đã bị sửa (dữ liệu mẫu)*
+*Hình 5. Rà soát điều khoản: hồ sơ viện dẫn mẫu bảo lãnh đã bị sửa (dữ liệu mẫu)*
 
-*Bước 3. Lập và nộp hồ sơ.* ClauseBid điền sẵn thư bảo lãnh, giấy ủy quyền theo mẫu, rồi kiểm toàn bộ hồ sơ. Thư bảo lãnh được so từng chữ với mẫu đang có hiệu lực, cả tên bên mời thầu, tên gói và tên nhà thầu. Lỗi được nêu kèm câu chữ đúng và một văn bản soạn sẵn để đề nghị ngân hàng phát hành lại, khi vẫn còn thời gian sửa.
+*Bước 3. Lập giá chào và hồ sơ.* Người dùng nhập giá vốn và tỷ lệ lãi tối thiểu. ClauseBid tính giá sàn, số lãi còn lại ở từng mức giảm và cho biết mức đó thấp hơn giá trúng của bao nhiêu gói tương tự đã công bố. Đây là phép tính kiểm lại được, không phải xác suất trúng thầu; giá vốn không được lưu và không gửi ra ngoài.
 
-![Kiểm hồ sơ dự thầu](figures/screen-bid-check.png)
+![Phương án giá chào](figures/screen-price.png)
 
-> (1) Kết luận chung. (2) Hai chữ bị thiếu, đặt trong câu của mẫu. (3) Việc cần làm với ngân hàng. (4) Đúng chỗ thiếu trên thư.
+*Hình 6. Phương án giá chào cho gói 115,4 tỷ đồng, giá vốn 110 tỷ đồng, lãi tối thiểu 3% (dữ liệu mẫu)*
 
-*Hình 7. Kiểm thư bảo lãnh, dựng lại lỗi của gói 90,22 tỷ đồng ở Vĩnh Long (dữ liệu mẫu)*
+Hồ sơ dự thầu được rà soát toàn bộ; riêng thư bảo lãnh được đối chiếu từng từ với mẫu còn hiệu lực, gồm cả tên bên mời thầu, tên gói và tên nhà thầu. Mỗi sai sót đi kèm câu chữ đúng và văn bản đề nghị ngân hàng phát hành lại khi còn thời gian. Thông tư 168/2026 chia Mẫu 04A, 04B thành hai phiên bản: hồ sơ theo mẫu 3A, 4A, 5A, 11A, 12A dùng bản bốn cam kết, các mẫu còn lại dùng bản năm cam kết [11]; ClauseBid chọn theo số hiệu mẫu của gói.
 
-*Hai bản mẫu cùng có hiệu lực.* Thông tư 168/2026 sửa Mẫu 04A, 04B thành hai bản. Hồ sơ mời thầu theo mẫu số 3A, 4A, 5A, 11A, 12A dùng bản bốn cam kết; các mẫu còn lại dùng bản năm cam kết, thêm việc từ chối thương thảo hợp đồng [11]. ClauseBid chọn bản theo số hiệu mẫu của gói; không đọc được số hiệu thì hỏi lại người dùng.
+![Rà soát hồ sơ dự thầu](figures/screen-bid-check.png)
 
-### 5.3 Vì sao cần AI
+> (1) Kết luận chung. (2) Hai chữ bị thiếu, đặt trong câu của mẫu. (3) Việc cần làm với ngân hàng. (4) Vị trí trên thư.
 
-Quy tắc viết sẵn chỉ nhận ra những cách viết đã biết. Hồ sơ mời thầu một gói đường ở Bình Định yêu cầu “đối với mỗi loại thiết bị dự kiến huy động, có tối thiểu 50% số lượng thuộc sở hữu của nhà thầu” [21]. Quy tắc bỏ sót câu này, mô hình ngôn ngữ nhận ra. Tác giả đã đo các phương án chạy tại máy trên 32 câu vi phạm và 32 câu hợp lệ tự soạn để chọn cách làm.
+*Hình 7. Rà soát thư bảo lãnh, mô phỏng sai sót của gói 90,22 tỷ đồng ở Vĩnh Long (dữ liệu mẫu)*
 
-*Bảng 5. Các phương án soát điều khoản*
+### 4.3 Vai trò của AI
 
-| Phương án | Kết quả | Nhận xét |
+Quy tắc chỉ nhận ra cách diễn đạt đã biết. Một gói đường ở Bình Định yêu cầu “đối với mỗi loại thiết bị dự kiến huy động, có tối thiểu 50% số lượng thuộc sở hữu của nhà thầu” [21]: quy tắc bỏ sót, mô hình ngôn ngữ phát hiện được. Để chọn phương pháp, tác giả đo các phương án vận hành cục bộ trên 32 câu vi phạm và 32 câu hợp lệ tự biên soạn.
+
+*Bảng 4. Các phương án rà soát điều khoản*
+
+| Phương án | Phát hiện đúng | Phát hiện sai | Nhận xét |
+| --- | --- | --- | --- |
+| Quy tắc | 17/32 | 0/32 | Nhanh, bỏ sót cách diễn đạt khác |
+| Embedding (e5-small) | Xếp đúng 58% | Ngẫu nhiên: 50% | Không phân biệt được cấm và cho phép |
+| Mô hình suy diễn (mDeBERTa) | 2/32 | 1/32 | Hầu như không phát hiện |
+| Mô hình nhỏ (Qwen3 0.6B, 1.7B) | 19/32, 18/32 | 21/32, 13/32 | Tỷ lệ phát hiện sai quá cao |
+| Quy tắc và Qwen3.5 4B | 30/32 | 3/32 | Phương án chọn, tạm thay mô hình VNPT |
+| Quy tắc và mô hình VNPT | Chưa đo | Chưa đo | Chờ khóa truy cập, phải vượt Qwen3.5 |
+
+Phương án chọn hỏi mô hình theo từng quy tắc, kèm ví dụ. Sau khi cố định câu lệnh, tác giả biên soạn thêm 32 câu mới để đo phần đóng góp của AI.
+
+*Bảng 5. Kết quả khi có và không có AI*
+
+| Phép thử | Không có AI | Có AI |
 | --- | --- | --- |
-| Quy tắc viết sẵn | Phát hiện 17/32, nhầm 0/32 | Nhanh, giải thích được, bỏ sót cách viết khác |
-| Embedding nhỏ (multilingual-e5-small) | Xếp đúng thứ tự 58%, đoán ngẫu nhiên là 50% | Tìm được đoạn gần nghĩa, không phân biệt được cấm và cho phép |
-| Mô hình suy diễn (mDeBERTa, 339 MB) | Phát hiện 2/32, nhầm 1/32 | Hầu như không nhận ra vi phạm |
-| Mô hình ngôn ngữ nhỏ (Qwen3 0.6B và 1.7B) | Phát hiện 19/32 và 18/32, nhầm 21/32 và 13/32 | Báo nhầm quá nhiều để dùng được |
-| Quy tắc kết hợp mô hình vừa (Qwen3.5 4B), hỏi từng luật kèm ví dụ | Phát hiện 30/32, nhầm 3/32 | Cách ClauseBid chọn; dùng tạm thay mô hình VNPT |
-| Quy tắc kết hợp mô hình lớn của VNPT | Chưa đo, chờ khóa truy cập | Phải hơn mô hình dùng tạm, nhất là về số lần nhắc thừa |
+| 16 câu vi phạm có cách diễn đạt mới | Phát hiện 0 | Phát hiện 15 |
+| 7 điều khoản thật đã được báo chí phản ánh | Phát hiện 4 | Phát hiện 7 |
+| 16 câu hợp lệ mới | Không phát hiện sai | Phát hiện sai 4 |
+| 62 điều khoản thật, chưa ghi nhận vi phạm | Không phát hiện sai | Phát hiện sai 10 |
+| Tìm gói, 100 lần thử: gói đúng trong 10 gói đầu | 66 | 66, thứ hạng cải thiện nhẹ |
+| Kiểm tra thư bảo lãnh, bảng giá, thời hạn | Đầy đủ | Không sử dụng AI |
 
-*Tắt AI đi thì mất gì?* Mất khả năng nhận ra cách viết lạ. Để đo việc này, tác giả soạn thêm 32 câu sau khi đã chốt cách hỏi mô hình. Phần kiểm giấy tờ không đổi, vì phần đó cố ý không giao cho AI.
+AI phát hiện nhiều hơn nhưng cũng sai nhiều hơn, nên kết quả được chia hai mức. Nội dung qua được cổng kiểm chứng mới thành cảnh báo: với mô hình tạm thời còn 3/16 câu và không sai câu nào. Phần còn lại ghi “Chưa chắc” để người dùng đọc lại, vì AI mới đúng 15 trên 19 lần (79%), dưới mục tiêu 85%. AI không được xóa phát hiện của quy tắc.
 
-*Bảng 6. Có và không có AI*
-
-| Việc | Không có AI | Có AI |
-| --- | --- | --- |
-| 16 câu vi phạm viết theo cách mới | Phát hiện 0 | Phát hiện 15 |
-| 7 câu trong hồ sơ thật mà báo đã nêu | Phát hiện 4 | Phát hiện 7 |
-| 16 câu hợp lệ mới | Không nhắc thừa | Nhắc thừa 4 |
-| 62 điều khoản từ 7 hồ sơ thật, không có vi phạm đã biết | Không nhắc thừa | Nhắc thừa 10 |
-| Tìm gói, 100 lần thử: gói đúng trong 10 gói đầu | 66 | 66, thứ hạng cao hơn một chút |
-| Kiểm thư bảo lãnh, bảng giá, ngày tháng | Đủ | Không dùng AI |
-
-AI nhận ra nhiều hơn nhưng cũng nhắc thừa, nên phát hiện của AI chia hai mức. Đoạn vượt qua cả cổng kiểm chứng mới thành cảnh báo: với mô hình nhỏ này chỉ còn 3/16 câu, không nhắc thừa câu nào trong 16 câu hợp lệ. Phần còn lại hiện là “Chưa chắc”, gợi ý người dùng đọc lại, vì tính chung AI mới đúng 15 trên 19 lần nhắc (79%), dưới mức 85% đặt ra cho cảnh báo. AI không được xóa phát hiện của quy tắc: hai bên khác ý thì người dùng quyết định.
-
-### 5.4 Kiến trúc và công nghệ
+### 4.4 Kiến trúc và cổng kiểm chứng
 
 ![Kiến trúc](figures/architecture.svg)
 
-*Hình 8. Năm lớp công nghệ. Lớp viền đậm là phần kiểm chứng do ClauseBid tự xây dựng*
+*Hình 8. Kiến trúc năm lớp. Lớp viền đậm là phần kiểm chứng do ClauseBid phát triển*
 
-*Tự cập nhật.* Mỗi ngày ClauseBid đọc tin mời thầu trên Báo Đấu thầu và danh sách văn bản mới trên Cổng văn bản Chính phủ, Công báo. Văn bản liên quan đến đấu thầu được đưa vào danh sách chờ xem; bấm một lần để tải toàn văn và điền sẵn các điều bị sửa, người dùng xác nhận rồi mới dùng làm căn cứ soát.
+Tệp hồ sơ được chuyển thành văn bản kèm số trang, tách thành điều khoản và đối chiếu với luật còn hiệu lực vào ngày phát hành. Dữ liệu cá nhân được che trước khi gửi đến AI; kết quả của AI phải qua lớp kiểm chứng mới đến người dùng. Hằng ngày ClauseBid tìm tin mời thầu và văn bản mới trên Báo Đấu thầu, Cổng văn bản Chính phủ và Công báo; văn bản chỉ được áp dụng sau khi người dùng xác nhận. Hệ thống dùng Python (FastAPI), giao diện web, đóng gói Docker cho VNPT Cloud.
 
-*Luồng dữ liệu.* Tệp hồ sơ được chuyển thành văn bản kèm số trang, tách thành điều khoản, so với luật còn hiệu lực vào ngày phát hành. Dữ liệu cá nhân được che trước khi gửi cho AI. Kết quả của AI quay lại lớp kiểm chứng rồi mới tới người dùng.
+*Bảng 6. Kỹ thuật theo tác vụ*
 
-*Bảng 7. Kỹ thuật dùng trong từng việc*
-
-| Việc | Kỹ thuật | Khi dịch vụ VNPT gián đoạn |
+| Tác vụ | Kỹ thuật | Khi VNPT gián đoạn |
 | --- | --- | --- |
-| Điều phối công việc | Vòng lập kế hoạch, gọi công cụ, tự kiểm; mô hình ngôn ngữ đề xuất thứ tự | Dùng thứ tự định sẵn |
-| Tìm gói | VNPT Embedding so nghĩa, BM25 so từ, cộng địa phương và quy mô | multilingual-e5-small chạy tại máy (giấy phép MIT) |
-| Đọc tài liệu | PyMuPDF, python-docx, openpyxl; SmartReader cho trang quét và ảnh | Ghi là chưa kiểm, người dùng chép chữ cạnh ảnh |
-| Đọc nhanh | So từng cụm 6 âm tiết với 38 mẫu của Thông tư 79/2025 và 134/2026 | Không ảnh hưởng |
-| Hỏi hồ sơ | RAG (tìm đoạn liên quan rồi mới trả lời): BM25 và Embedding tìm đoạn, mô hình ngôn ngữ hoặc SmartBot viết câu trả lời; SmartVoice nghe và đọc | Trích nguyên văn đoạn tìm được |
-| Soát điều khoản | 8 luật kiểm viết thành quy tắc, mô hình ngôn ngữ đề cử thêm | Chỉ dùng quy tắc |
-| Kiểm giấy tờ, bảng giá | So từng chữ cam kết với Mẫu 04A, 04B, chọn theo số hiệu hồ sơ và ngày phát hành; đối chiếu tiền, ngày, tỷ lệ; quy tắc sửa lỗi số học của Nghị định 214/2025 | Không ảnh hưởng |
+| Điều phối | Lập kế hoạch, gọi công cụ, tự kiểm tra; mô hình ngôn ngữ đề xuất trình tự | Theo trình tự định sẵn |
+| Tìm gói thầu | VNPT Embedding, BM25, địa bàn và quy mô | multilingual-e5-small cục bộ |
+| Đọc tài liệu | PyMuPDF, python-docx, openpyxl; SmartReader cho bản quét và ảnh | Người dùng nhập chữ |
+| Tách nội dung riêng | Đối chiếu cụm 6 âm tiết với 38 biểu mẫu | Không ảnh hưởng |
+| Hỏi đáp hồ sơ | RAG: BM25 và Embedding tìm đoạn, mô hình ngôn ngữ hoặc SmartBot trả lời; SmartVoice nghe và đọc | Trích nguyên văn |
+| Rà soát điều khoản | 8 quy tắc, mô hình ngôn ngữ đề xuất bổ sung | Chỉ áp dụng quy tắc |
+| Giấy tờ, bảng giá, giá chào | Đối chiếu từng từ với mẫu; kiểm tra số tiền, thời hạn, tỷ lệ; sửa lỗi số học theo Nghị định 214/2025 | Không ảnh hưởng |
 
 ![Cổng kiểm chứng](figures/gate.svg)
 
-*Hình 9. Cổng kiểm chứng: một nghi vấn phải qua các tầng này trước khi thành cảnh báo*
+*Hình 9. Cổng kiểm chứng. Tầng 1 không dùng AI; tầng 3 cần ba mô hình nên chưa kích hoạt*
 
-Tầng 1 không dùng AI, và kết luận “Đã xác định” của quy tắc chỉ cần qua tầng này. Tầng 2 và 3 cần mô hình ngôn ngữ; tầng 3 cần đủ ba mô hình, hiện mới cấu hình hai nên chưa bật.
-
-*Bảng 8. Tám luật kiểm và căn cứ trong Nghị định 214/2025*
+*Bảng 7. Tám quy tắc kiểm tra và căn cứ trong Nghị định 214/2025*
 
 | Dấu hiệu trong hồ sơ mời thầu | Căn cứ |
 | --- | --- |
-| Hợp đồng tương tự bị giới hạn địa bàn | Khoản 2 Điều 26: không nêu điều kiện làm hạn chế sự tham gia của nhà thầu |
-| Thiết bị bắt buộc thuộc sở hữu của nhà thầu | Khoản 2 Điều 26 |
-| Chứng nhận gắn với địa điểm hoặc hợp đồng đang thực hiện | Khoản 2 Điều 26 |
-| Loại nhà thầu vì mọi hợp đồng từng bị chấm dứt | Khoản 2 Điều 26 |
-| Đòi giấy ủy quyền, xác nhận riêng của hãng hoặc chủ đầu tư | Khoản 2 Điều 26 |
+| Giới hạn địa bàn của hợp đồng tương tự; thiết bị phải thuộc sở hữu nhà thầu; chứng nhận gắn với địa điểm hoặc hợp đồng đang thực hiện; loại nhà thầu vì từng có hợp đồng bị chấm dứt; yêu cầu xác nhận riêng của hãng hoặc chủ đầu tư | Khoản 2 Điều 26 |
 | Nêu nhãn hiệu nhưng thiếu “hoặc tương đương” | Khoản 9 Điều 26 |
-| Đòi giấy phép, giấy ủy quyền bán hàng của nhà sản xuất | Khoản 12 Điều 26, trừ hàng hóa đặc thù, phức tạp cần gắn với trách nhiệm của nhà sản xuất |
-| Chấm uy tín tham dự thầu trong phần kỹ thuật | Khoản 2 Điều 20 |
+| Yêu cầu giấy phép, ủy quyền bán hàng của nhà sản xuất | Khoản 12 Điều 26, trừ hàng hóa đặc thù |
+| Tính uy tín tham dự thầu vào điểm kỹ thuật | Khoản 2 Điều 20 |
 
-Năm luật dựa vào quy định chung ở khoản 2 nên chỉ nêu là điều đáng hỏi, không kết luận chủ đầu tư vi phạm. Hai điều này không bị Nghị định 349/2026 sửa. Tám luật chưa có chuyên gia đấu thầu duyệt.
+Năm quy tắc theo khoản 2 chỉ nêu nội dung cần làm rõ, không kết luận chủ đầu tư vi phạm. Tám quy tắc chưa được chuyên gia đấu thầu thẩm định.
 
-*Điểm mới* nằm ở cách kết hợp, không phải ở một thuật toán mới: trợ lý tự làm nhưng phải tự chứng minh, và mỗi gói được xét theo đúng mẫu, đúng luật của ngày phát hành. Máy chủ viết bằng Python (FastAPI), giao diện web, có tệp đóng gói Docker để đưa lên VNPT Cloud.
+*Điểm mới* nằm ở cách kết hợp: trợ lý tự thực thi nhưng phải tự chứng minh, và mỗi gói được xét theo đúng mẫu, đúng luật của ngày phát hành.
 
-## 6. Bằng chứng khả thi
+## 5. Bằng chứng khả thi
 
-*Bảng 9. Kết quả ngày 25/12/2026, chưa nối dịch vụ của VNPT*
+*Bảng 8. Kết quả ngày 25/12/2026, trước khi tích hợp dịch vụ VNPT*
 
-| Nội dung thử | Kết quả |
+| Nội dung kiểm thử | Kết quả |
 | --- | --- |
-| Tìm gói, 100 lần nhà thầu quay lại dự thầu | Gói đúng nằm trong 10 gói đầu: 66 lần. Chỉ địa phương và quy mô: 66. Chỉ so từ: 41. Chỉ so nghĩa bằng AI: 39. Ngẫu nhiên: 17 |
-| 7 bộ hồ sơ mời thầu thật, 845 trang | Đọc đúng 70/71 yêu cầu, tìm ra 1 điều khoản đáng hỏi, không có cảnh báo nhầm |
-| Lỗi thật trong hồ sơ mời thầu do Báo Đấu thầu nêu, tập giữ riêng | Phát hiện 64/74 |
-| Hỏi hồ sơ thật | Trả lời đúng 22/22; từ chối đúng 28/28 câu hồ sơ không có |
-| 272 thư bảo lãnh bị bỏ một trong các chữ “hoặc, không, từ, chối, phải” | 264 thư báo lỗi, 8 thư chuyển người xem, không lọt thư nào |
-| 2.284 thư bị bỏ một chữ bất kỳ trong phần cam kết | 1.740 thư báo lỗi, 376 chuyển người xem, 156 ghi chú thiếu chữ phụ, 12 không báo. Cả 12 thư chỉ thiếu “của” hoặc “số” trong cụm “của Nghị định số 214/2025”, số hiệu vẫn đủ |
-| 2.419 thư ghi thiếu một chữ hoặc sai dấu một chữ trong tên, theo 16 gói thật | Báo lỗi cả 2.419 thư |
-| 112 thư viết khác cách nhưng đủ ý, hoặc ghi đúng tên | Không báo nhầm thư nào |
-| Trợ lý trên 7 bộ hồ sơ thật | 6 đến 7 bước, soạn 3 đến 5 tệp, còn 2 đến 7 việc cần người quyết định; khoảng 1 giây sau khi đọc xong |
-| Tự lấy tin và văn bản | Một lượt lấy được 38 gói đang mời. Giấu 5 văn bản đấu thầu đã biết rồi cho tự tìm trong 266 văn bản: thấy lại 4, không đề xuất thừa |
-| Tốc độ đọc | 845 trang trong 12 giây trên máy tính xách tay |
+| Tìm gói, 100 lần thử: gói đúng trong 10 gói đầu | 66; chỉ địa bàn và quy mô: 66; chỉ từ khóa: 41; chỉ AI ngữ nghĩa: 39; ngẫu nhiên: 17 |
+| Trích xuất yêu cầu, 7 hồ sơ thật, 845 trang | Đúng 70/71 (bản đầu 24/71), không cảnh báo sai; đọc trong 12 giây trên máy tính xách tay |
+| Sai sót thật báo đã nêu, tập độc lập | Phát hiện 64/74 (bản đầu 0/74) |
+| Hỏi đáp trên hồ sơ thật | Đúng 22/22; từ chối đúng 28/28 câu ngoài hồ sơ |
+| 272 thư bảo lãnh thiếu một từ trọng yếu | 264 cảnh báo, 8 chuyển người xem, không bỏ sót |
+| 2.284 thư thiếu một từ bất kỳ | 1.740 cảnh báo, 376 chuyển người xem, 156 ghi chú, 12 không báo (chỉ thiếu “của” hoặc “số”, số hiệu nghị định vẫn đủ) |
+| 2.419 thư sai một chữ hoặc dấu trong tên | Cảnh báo cả 2.419 thư |
+| 112 thư hợp lệ, diễn đạt khác hoặc đúng tên | Không có cảnh báo sai |
+| Khoảng giảm giá, thử lại trên 177 gói | Giá trúng nằm trong khoảng dự báo ở 135 gói |
+| Trợ lý trên 7 bộ hồ sơ thật | 6 đến 7 bước, soạn 3 đến 5 tệp, còn 2 đến 7 việc cần quyết định; khoảng 1 giây sau khi đọc xong |
+| Tự tìm văn bản mới, giấu 5 văn bản trong 266 | Nhận diện 4, không đề xuất sai |
 
-![Kết quả trước và sau](figures/results.svg)
+*Cách đo.* Mỗi lần thử tìm gói chỉ cho hệ thống biết những gói nhà thầu đã dự trước đó, rồi xếp 60 gói công bố gần thời điểm ấy; thử khoảng giảm giá cũng chỉ dùng kết quả công bố trước đó; AI nâng hạng nghịch đảo trung bình từ 0,37 lên 0,41. Quy tắc được xây dựng từ 91 sai sót trong 14 bài báo, rồi mới đo trên 74 sai sót từ 12 bài khác.
 
-*Hình 10. Bản đầu và bản hiện tại trên dữ liệu thật*
+*Đã có:* quy trình hoàn chỉnh từ tìm gói đến rà soát hồ sơ trên giao diện web, 377 bài kiểm thử tự động đều đạt. *Chưa có:* kết quả với dịch vụ VNPT thật (phần kết nối đã viết, mới thử với máy chủ mô phỏng), số đo trên bản quét và chữ viết tay, thử nghiệm với chuyên viên đấu thầu.
 
-*Cách đo tìm gói.* Mỗi lần thử chỉ cho hệ thống biết những gói nhà thầu đã dự trước đó, rồi xếp 60 gói công bố gần thời điểm ấy. AI so nghĩa chỉ nâng thứ hạng của gói đúng (hạng nghịch đảo trung bình 0,41 so với 0,37); Embedding của VNPT phải vượt mốc này mới đáng dùng.
+*Giới hạn.* Bảy bộ hồ sơ thật đã dùng trong phát triển nên hồ sơ mới có thể cho kết quả thấp hơn. Thư bảo lãnh thử nghiệm được tạo từ biểu mẫu, chưa phải thư do ngân hàng phát hành. Câu kiểm thử điều khoản do tác giả biên soạn, cỡ mẫu nhỏ: 15/16 có khoảng tin cậy 95% từ 72 đến 99%.
 
-*Tập giữ riêng.* Luật kiểm được viết theo 91 lỗi từ 14 bài báo. Sau đó mới đo trên 74 lỗi từ 12 bài khác, chưa xem khi viết luật; đều là lỗi của bên mời thầu, như đòi giấy phép bán hàng hay đặt mức hợp đồng tương tự quá cao, và do Báo Đấu thầu chỉ ra, không phải tác giả. Bản đầu đạt 0/74 vì lúc đó chưa có các phép kiểm này.
+## 6. Mục tiêu MVP và kế hoạch
 
-*Đã có:* trọn luồng từ tìm gói tới kiểm hồ sơ trên giao diện web, 375 bài kiểm thử tự động đều đạt. *Chưa có:* kết quả với dịch vụ VNPT thật (phần kết nối đã viết, mới thử với máy chủ mô phỏng), số đo trên thư bảo lãnh bản quét và chữ viết tay, thử nghiệm với người làm đấu thầu.
+Quy trình chính cho vòng 2: tìm gói phù hợp, đọc yêu cầu, rà soát thư bảo lãnh trước khi nộp, do trợ lý nối thành một lần thao tác. Quy trình này đã chạy được; vòng 2 tập trung tích hợp dịch vụ VNPT, đo lại và thử nghiệm với chuyên viên đấu thầu.
 
-*Giới hạn.* Bảy bộ hồ sơ thật cũng được dùng khi cải tiến bộ đọc, nên hồ sơ mới có thể cho kết quả thấp hơn. Thư bảo lãnh trong phép thử là lỗi tạo có hệ thống từ mẫu, chưa phải thư ngân hàng thật. Các câu soát điều khoản do tác giả soạn, chưa có chuyên gia duyệt; cỡ mẫu nhỏ nên 15/16 có khoảng tin cậy 95% từ 72 đến 99%. Kết quả này cho thấy AI đáng làm, chưa phải độ chính xác khi vận hành.
+*Bảng 9. Mục tiêu khi nộp MVP ngày 02/01/2027*
 
-## 7. Phạm vi MVP và kế hoạch
+| Chỉ số | Hiện tại | Mục tiêu | Phương pháp đo |
+| --- | --- | --- | --- |
+| Gói đúng trong 10 gói đầu | 66/100, tương đương chỉ dùng địa bàn và quy mô | Vượt mức cơ sở có ý nghĩa thống kê | Từ 300 lần thử, cùng bộ dữ liệu |
+| Vi phạm được phát hiện | 0/16 với quy tắc, 15/16 với mô hình tạm thời | Từ 80% với mô hình VNPT, phát hiện sai dưới 10% | 60 điều khoản mới, có và không có mô hình |
+| Độ chính xác của cảnh báo | 17/17 câu với quy tắc | Từ 85%, gồm cả quy tắc và AI | Cùng 60 điều khoản |
+| Yêu cầu trích xuất đúng | 70/71, trên tập phát triển | Từ 90% | 3 bộ hồ sơ độc lập |
+| Thời gian rà soát mỗi bộ | Chưa đo | Giảm từ 30% | 3 đến 5 chuyên viên đấu thầu |
 
-*Một luồng chính cho vòng 2:* tìm gói hợp với công ty, đọc yêu cầu của hồ sơ mời thầu, kiểm thư bảo lãnh trước khi nộp, do trợ lý nối lại thành một lần thao tác. Luồng này đã chạy được; vòng 2 tập trung nối dịch vụ VNPT thật, đo lại và cho người làm thầu dùng thử.
-
-*Bảng 10. Phạm vi MVP*
-
-| Bắt buộc có | Có thì tốt | Không làm |
-| --- | --- | --- |
-| Trợ lý điều phối; tìm và xếp hạng gói; đọc yêu cầu, so năng lực; soát điều khoản có AI; kiểm thư bảo lãnh; trích dẫn mở được | Hỏi bằng giọng nói; kế hoạch nhiều gói; tra cứu đối thủ | Nộp thầu thay người dùng; kết luận chữ ký, con dấu là thật; thay tư vấn pháp lý |
+*Phạm vi.* Bắt buộc: trợ lý điều phối, xếp hạng gói, trích xuất yêu cầu, rà soát điều khoản có AI, rà soát thư bảo lãnh, trích dẫn mở được. Mở rộng: phương án giá chào, hỏi đáp bằng giọng nói, kế hoạch nhiều gói, tra cứu đối thủ. Ngoài phạm vi: nộp thầu thay, xác thực chữ ký và con dấu, thay thế tư vấn pháp lý.
 
 ![Kế hoạch](figures/plan.svg)
 
-*Hình 11. Kế hoạch từ sau khi nộp đề xuất đến hạn nộp MVP*
+*Hình 10. Kế hoạch từ sau khi nộp đề xuất đến hạn nộp MVP*
 
-*Điểm quyết định tối 30/12.* Nếu mô hình VNPT giúp phát hiện nhiều hơn quy tắc trên bộ 60 điều khoản mới và ít nhất 85% cảnh báo đúng thì được đưa cảnh báo trong luồng chính. Nếu không, mô hình chỉ gợi ý đoạn cần đọc, còn cảnh báo lấy từ quy tắc. Từ 03/01 đến 07/01/2027 là thời gian chuẩn bị chung kết: sửa theo phản hồi, tập trình diễn, bản dự phòng khi mất mạng.
+*Mốc quyết định 30/12.* Mô hình VNPT được dùng để cảnh báo nếu phát hiện vượt quy tắc trên 60 điều khoản mới và đạt độ chính xác từ 85%. Nếu không, mô hình chỉ gợi ý đoạn cần đọc. Từ 03/01 đến 07/01/2027: hoàn thiện theo phản hồi, diễn tập trình bày, chuẩn bị phương án ngoại tuyến.
 
-## 8. Thị trường và lộ trình triển khai
+## 7. Thị trường và lộ trình triển khai
 
-*Bảng 11. Quy mô thị trường*
+*Bảng 10. Quy mô thị trường*
 
 | Phân khúc | Cơ sở ước tính | Quy mô |
 | --- | --- | --- |
 | Toàn thị trường | Tổng số nhà thầu theo nguồn công khai [19] | Khoảng 225.000 nhà thầu |
-| Nhóm phục vụ ban đầu | Giả định 10% số nhà thầu dự thầu thường xuyên | 22.500 nhà thầu |
+| Nhóm phục vụ ban đầu | Giả định 10% dự thầu thường xuyên | 22.500 nhà thầu |
 | Mục tiêu cuối năm đầu | Khoảng 1,3% nhóm phục vụ ban đầu | 300 đơn vị sử dụng |
 
-*Nhu cầu rà soát hồ sơ.* Năm 2025 có khoảng 163.300 gói không phải chỉ định thầu [3]. Giả sử tỷ lệ gói có một, hai và từ ba nhà thầu (51,56%, 20,91%, 27,53%) áp dụng cho nhóm này, số hồ sơ dự thầu ít nhất là 163.300 × (0,5156 × 1 + 0,2091 × 2 + 0,2753 × 3) ≈ 287.000. Mỗi hồ sơ đều cần được rà soát trước khi nộp.
+*Nhu cầu rà soát.* Năm 2025 có khoảng 163.300 gói không phải chỉ định thầu [3]. Áp dụng tỷ lệ gói có một, hai và từ ba nhà thầu (51,56%, 20,91%, 27,53%), số hồ sơ dự thầu ít nhất là 163.300 × (0,5156 × 1 + 0,2091 × 2 + 0,2753 × 3) ≈ 287.000. Mỗi hồ sơ đều cần được rà soát trước khi nộp.
 
-*Bảng 12. Lộ trình đưa sản phẩm vào sử dụng*
+*Bảng 11. Lộ trình đưa sản phẩm vào sử dụng*
 
-| Giai đoạn | Trọng tâm | Nội dung |
+| Giai đoạn | Nội dung |
+| --- | --- |
+| 1. Hoàn thiện MVP | Tích hợp dịch vụ VNPT, đo lại độ chính xác và chi phí gọi AI mỗi hồ sơ |
+| 2. Thử nghiệm | Triển khai với doanh nghiệp, đo thời gian và sai sót phát hiện được |
+| 3. Cải tiến | Hoàn thiện theo phản hồi; tách dữ liệu từng khách hàng và mã hóa |
+| 4. Mở rộng | Cung cấp rộng rãi; lập kế hoạch kinh doanh từ số liệu thử nghiệm |
+
+*Mười đơn vị thử nghiệm đầu tiên.* Trong dữ liệu có 76 nhà thầu dự từ hai gói trở lên, phần lớn làm xây lắp. ClauseBid đề nghị rà soát thử một thư bảo lãnh thực tế cho nhóm này; mục tiêu trong 60 ngày là 10 đơn vị thử nghiệm, 3 đơn vị tiếp tục sử dụng.
+
+*Kênh phát triển.* Tích hợp với chữ ký số, hóa đơn điện tử qua VNPT tỉnh, thành phố vì cùng nhóm khách hàng; hiệp hội nhà thầu; bài phân tích sai sót hồ sơ hằng tuần.
+
+## 8. Dữ liệu, rủi ro và pháp lý
+
+*Bảng 12. Dữ liệu và quyền sử dụng*
+
+| Dữ liệu | Nguồn | Quyền và cách xử lý |
 | --- | --- | --- |
-| 1 | Hoàn thiện MVP | Tích hợp dịch vụ VNPT, đánh giá lại độ chính xác, đo chi phí gọi AI trên mỗi bộ hồ sơ |
-| 2 | Thử nghiệm | Triển khai với doanh nghiệp dự thầu, đo thời gian rà soát và sai sót phát hiện được |
-| 3 | Cải tiến | Hoàn thiện theo phản hồi; tách dữ liệu từng khách hàng và mã hóa |
-| 4 | Mở rộng | Cung cấp cho doanh nghiệp; lập kế hoạch kinh doanh dựa trên số liệu thử nghiệm |
+| Gói đang mời thầu | Báo Đấu thầu, cập nhật hằng ngày; hoặc người dùng nhập | Chỉ truy cập trang cho phép đọc tự động, chỉ lưu dữ kiện và liên kết. Không lấy tự động từ Hệ thống mạng đấu thầu quốc gia vì có captcha; kết nối trực tiếp cần cơ quan quản lý hoặc VNPT hỗ trợ |
+| Hồ sơ mời thầu, kết quả thầu | 7 bộ hồ sơ công khai; 292 gói có kết quả từ báo chí | Lưu liên kết nguồn cho từng mục |
+| Văn bản pháp luật | 16 văn bản, 5 văn bản có toàn văn; văn bản mới từ Cổng văn bản Chính phủ, Công báo | Văn bản công khai của Nhà nước |
+| Hồ sơ doanh nghiệp | Người dùng tải lên | Lưu trên hạ tầng của khách hàng, xóa được, có nhật ký. MVP phục vụ một doanh nghiệp mỗi bản cài và chưa mã hóa tệp; bản dùng chung phải tách dữ liệu và mã hóa trước khi cung cấp rộng rãi |
 
-*Mười đơn vị thử nghiệm đầu tiên.* Trong dữ liệu có 76 nhà thầu dự từ hai gói trở lên, phần lớn làm xây lắp. ClauseBid liên hệ nhóm này, đề nghị rà soát thử một thư bảo lãnh thực tế. Mục tiêu trong 60 ngày là 10 đơn vị thử nghiệm, 3 đơn vị tiếp tục sử dụng.
+*Bảng 13. Rủi ro chính và biện pháp*
 
-*Nếu tính năng bị làm theo.* Hệ thống quốc gia có thể tự kiểm mẫu bảo lãnh, đối thủ có thể thêm so từng chữ. ClauseBid vẫn còn ba điểm: kiểm trước khi ngân hàng phát hành, lúc còn sửa được; đối chiếu chéo cả bộ hồ sơ; và đứng về phía nhà thầu. Từ năm thứ hai, tài sản chính là kho lỗi thật đã ẩn danh, thu khi khách đồng ý, dùng để cảnh báo lỗi hay gặp theo loại gói.
-
-*Kênh mở rộng.* Kết hợp với chữ ký số, hóa đơn điện tử qua VNPT tỉnh, thành phố vì cùng tệp khách hàng; hiệp hội nhà thầu; bài phân tích lỗi hồ sơ hằng tuần để thu hút người dùng.
-
-## 9. Dữ liệu, rủi ro và pháp lý
-
-*Bảng 13. Dữ liệu và quyền sử dụng*
-
-| Dữ liệu | Nguồn | Quyền và cách dùng |
-| --- | --- | --- |
-| Gói đang mời thầu | Tự lấy mỗi ngày từ mục đấu thầu của Báo Đấu thầu; người dùng nhập bảng Excel hoặc dán thông báo | Chỉ đọc trang cho phép đọc tự động, chỉ giữ dữ kiện và liên kết. Không lấy tự động từ Hệ thống mạng đấu thầu quốc gia vì ô tìm kiếm có captcha; nối trực tiếp cần cơ quan quản lý hoặc VNPT hỗ trợ |
-| Hồ sơ mời thầu, kết quả thầu | 7 bộ hồ sơ công khai; 292 gói có kết quả từ báo | Giữ liên kết nguồn cho từng mục |
-| Văn bản pháp luật | 16 văn bản, 5 văn bản có toàn văn; văn bản mới tự lấy từ Cổng văn bản Chính phủ và Công báo | Văn bản công khai của Nhà nước |
-| Hồ sơ của công ty | Người dùng tải lên | Nằm trên máy hoặc máy chủ của họ, xóa được, có nhật ký thao tác. MVP phục vụ một công ty mỗi bản cài và chưa tự mã hóa tệp; bản dùng chung phải tách kho, mã hóa khi lưu và khi truyền trước khi cung cấp rộng rãi |
-
-*Bảng 14. Rủi ro chính và cách xử lý*
-
-| Rủi ro | Mức | Cách giảm | Phương án B |
+| Rủi ro | Mức | Biện pháp giảm thiểu | Phương án dự phòng |
 | --- | --- | --- | --- |
-| AI bịa hoặc trích sai | Cao | Trích dẫn phải khớp nguyên văn; con số trong câu trả lời phải có trong đoạn trích | Loại kết luận đó, chỉ hiện đoạn gốc |
-| Tài liệu cài chỉ dẫn để điều khiển AI | Vừa | Tìm và chặn câu nhắm vào AI trước khi gửi; mô hình không có quyền nộp, gửi, xóa | Chỉ dùng quy tắc với tệp đó |
-| ClauseBid bỏ sót lỗi, khách bị loại | Cao | Mỗi lượt kiểm ghi lại tệp, mẫu, ngày áp dụng và kết quả từng mục; ghi rõ phần chưa kiểm | Dựng lại ca lỗi, thêm vào bộ kiểm thử, báo cho khách có hồ sơ cùng dạng |
-| Lộ dữ liệu cá nhân (Luật 91/2025, Nghị định 356/2025) | Vừa | Che họ tên, số định danh, điện thoại, tài khoản trước khi gửi AI | Chạy hoàn toàn tại máy, tắt dịch vụ ngoài |
-| Quy định thay đổi, luật kiểm hiểu sai | Cao | Luật kiểm gắn ngày hiệu lực, tự khóa khi văn bản đổi; mời người có chuyên môn duyệt | Chuyển người xem đến khi cập nhật |
-| Người dùng tin tuyệt đối | Vừa | Không ghi “hợp lệ”; chữ ký, con dấu luôn chuyển người xem | Bắt buộc xác nhận trước khi xuất |
-| Luật Trí tuệ nhân tạo 134/2025, hiệu lực từ 01/03/2026 [20] | Vừa | Người dùng biết mình đang dùng AI (khoản 1 Điều 11), xem được bằng chứng và luôn là người quyết định | Tắt mô hình, chỉ dùng quy tắc |
-| Thiếu dữ liệu gói mới | Cao | Tự lấy tin mỗi ngày, nhập bảng; ghi rõ là một phần thị trường | Hợp tác lấy dữ liệu chính thức |
+| AI tạo thông tin hoặc trích dẫn sai | Cao | Trích dẫn và số liệu phải khớp nguyên văn | Loại kết luận, chỉ hiển thị đoạn gốc |
+| Tài liệu chứa chỉ dẫn điều khiển AI | Vừa | Chặn trước khi gửi; mô hình không có quyền nộp, gửi, xóa | Chỉ áp dụng quy tắc với tệp đó |
+| Bỏ sót sai sót, khách hàng bị loại | Cao | Lưu vết tệp, mẫu, thời điểm, kết quả và phần chưa kiểm tra | Tái hiện, bổ sung kiểm thử, báo khách hàng |
+| Rò rỉ dữ liệu cá nhân | Vừa | Che họ tên, số định danh, điện thoại, tài khoản trước khi gửi AI | Vận hành hoàn toàn cục bộ |
+| Quy định thay đổi hoặc diễn giải sai | Cao | Quy tắc gắn ngày hiệu lực, tự khóa khi luật đổi; mời chuyên gia thẩm định | Chuyển người xem đến khi cập nhật |
+| Người dùng phụ thuộc vào kết quả | Vừa | Không kết luận “hợp lệ”; chữ ký, con dấu do người dùng xác nhận | Bắt buộc xác nhận trước khi xuất |
+| Tuân thủ Luật Trí tuệ nhân tạo 134/2025 [20] | Vừa | Thông báo việc sử dụng AI (khoản 1 Điều 11), cung cấp bằng chứng, người dùng quyết định | Tắt mô hình, chỉ áp dụng quy tắc |
+| Thiếu dữ liệu gói thầu mới | Cao | Cập nhật hằng ngày, nhập bảng; công bố phạm vi dữ liệu | Hợp tác khai thác dữ liệu chính thức |
 
-Trang quét gửi SmartReader là ảnh nên chưa che được dữ liệu cá nhân; giao diện ghi rõ điều này. Thư viện mã nguồn mở được ghi kèm giấy phép; PyMuPDF dùng giấy phép AGPL nên bản thương mại phải mua giấy phép hoặc thay thư viện khác. ClauseBid chỉ đưa khuyến nghị, người dùng quyết định và chịu trách nhiệm nộp.
+Dữ liệu cá nhân được xử lý theo Luật 91/2025 và Nghị định 356/2025. Trang quét gửi đến SmartReader ở dạng ảnh nên chưa che được dữ liệu cá nhân; giao diện có thông báo rõ. PyMuPDF theo giấy phép AGPL: bản thương mại cần mua giấy phép hoặc thay thế. ClauseBid chỉ đưa khuyến nghị; người dùng quyết định và chịu trách nhiệm nộp hồ sơ.
 
 ## Tài liệu tham khảo
 
