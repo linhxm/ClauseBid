@@ -4,3 +4,10 @@ __pycache__/
 *.pyc
 .env
 .pytest_cache/
+
+# Tài liệu nộp và video chỉ để ở máy
+docs/*.docx
+docs/*.pdf
+docs/*.pptx
+docs/*.mp4
+docs/video/

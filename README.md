@@ -5,7 +5,7 @@ Trợ lý kiểm chứng hồ sơ thầu cho nhà thầu (Track 1) và harness c
 - **ClauseBid** giúp nhà thầu tìm gói hợp với công ty, tìm điều khoản cần hỏi trong hồ sơ mời thầu, soạn và kiểm giấy tờ trước khi nộp. **Trợ lý** nối các bước đó lại, tự kiểm kết quả của mình và chỉ dừng khi cần người quyết định.
 - **Harness** chỉ cho agent báo xong khi cổng kiểm lại từng điều kiện của đề và đều đạt.
 
-Bản đề xuất song ngữ để nộp: [Word](docs/ClauseBid-Proposal.docx), bản [PDF](docs/ClauseBid-Proposal.pdf) để xem. Nguồn là [tiếng Việt](docs/ClauseBid-Proposal.md) và [tiếng Anh](docs/ClauseBid-Proposal-EN.md).
+Bản đề xuất: [tiếng Anh](docs/ClauseBid-Proposal-EN.md) và [tiếng Việt](docs/ClauseBid-Proposal.md). Tệp Word, PDF, slide và video chỉ lưu ở máy, không đưa lên kho; tệp Word và PDF dựng lại được từ hai nguồn này.
 
 ## Cài và chạy
 
