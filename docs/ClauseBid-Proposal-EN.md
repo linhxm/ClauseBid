@@ -255,34 +255,32 @@ Five checks rely on the general provision in Article 26(2), so they are shown on
 
 *Decision point on the evening of 30/12.* If the VNPT model detects more than the rules on the 60 new clauses and at least 85% of its warnings are correct, it is enabled in the main flow. Otherwise it only suggests passages to read, and warnings come from the rules. The days from 03/01 to 07/01/2027 are for the final round: fixes from feedback, rehearsal, and an offline backup.
 
-## 8. Market and business model
+## 8. Market and rollout roadmap
 
-*Table 11. Market size, annualised revenue*
+*Table 11. Market size*
 
-| Layer | Calculation | Value |
+| Segment | Basis of estimate | Size |
 | --- | --- | --- |
-| Total market (TAM) | About 225,000 bidders [19] × VND 299,000 × 12 months | VND 807 billion |
-| Serviceable market (SAM) | Assumes 10% bid regularly and would pay: 22,500 bidders | VND 81 billion |
-| Target at the end of year one (SOM) | 300 paying customers, about 1.3% of the SAM; annualised as if all 300 paid for 12 months | VND 1.1 billion |
+| Total market | Total number of bidders from public sources [19] | About 225,000 bidders |
+| Initial target group | Assumes that 10% of bidders bid regularly | 22,500 bidders |
+| Target at the end of year one | About 1.3% of the initial target group | 300 companies using it |
 
-*Cross-check by number of bids.* About 163,300 tenders in 2025 were not direct appointments [3]. Assuming the shares of tenders with one, two and three or more bidders (51.56%, 20.91%, 27.53%) apply to this group, the number of bids is at least 163,300 × (0.5156 × 1 + 0.2091 × 2 + 0.2753 × 3) ≈ 287,000. At VND 200,000 to 500,000 per bid this gives VND 57 to 144 billion, the same order as the SAM.
+*Demand for bid review.* About 163,300 tenders in 2025 were not direct appointments [3]. Assuming the shares of tenders with one, two and three or more bidders (51.56%, 20.91%, 27.53%) apply to this group, the number of bids is at least 163,300 × (0.5156 × 1 + 0.2091 × 2 + 0.2753 × 3) ≈ 287,000. Each of them needs to be reviewed before submission.
 
-*Table 12. Planned pricing*
+*Table 12. Rollout roadmap*
 
-| Plan | Monthly price | Includes |
+| Phase | Focus | Activities |
 | --- | --- | --- |
-| Free | VND 0 | Tender finder, 3 bid bond checks |
-| Per tender | VND 199,000 per tender | For companies that bid a few times a year: reading the bidding documents and checking the bid for that tender |
-| Basic | VND 299,000 | Assistant; 100 bid checks; review of 10 bidding documents |
-| Business | VND 999,000 | Several users, multi-tender plan, installation on a private server |
+| 1 | Complete the MVP | Integrate VNPT services, re-evaluate accuracy, measure the AI cost per document |
+| 2 | Trial | Deploy with bidding companies, measure review time and errors detected |
+| 3 | Improve | Refine from feedback; separate and encrypt each customer's data |
+| 4 | Expand | Offer the product to companies; build the business plan from trial data |
 
-Prices sit within the range ThauSo currently charges, VND 199,000 to 1,499,000 [12]. ClauseBid does not charge by win rate or number of warnings, so it gains nothing from raising more of them. The AI cost per document will be measured in Round 2, with a target below 20% of the price.
+*First ten trial companies.* The data contains 76 bidders that entered two or more tenders, mostly in construction. ClauseBid will contact this group, offering a trial review of one actual bid bond. The 60-day target is 10 companies on trial and 3 that continue to use the product.
 
-*First ten customers.* The data contains 76 bidders that entered two or more tenders, mostly in construction. ClauseBid will contact this group, offering a free check of one real bid bond. The 60-day target is 10 trial users and 3 paying customers.
+*If the features are copied.* The national system could check bond forms itself, and competitors could add word-by-word comparison. ClauseBid would still have three advantages: it checks before the bank issues the letter, while changes are possible; it cross-checks the whole bid; and it works for the bidder. From the second year, the main asset is a library of real, anonymised errors, collected with customers' consent and used to warn about common errors by type of tender and document.
 
-*If the features are copied.* The national system could check bond forms itself, and competitors could add word-by-word comparison. ClauseBid would still have three advantages: it checks before the bank issues the letter, while changes are possible; it cross-checks the whole bid, not one letter; and it works for the bidder. From the second year, the main asset is a library of real, anonymised errors, collected with customers' consent and used to warn about common errors by type of tender and document.
-
-*Growth channels.* Bundling with digital signatures and e-invoices through VNPT's provincial offices, which serve the same business customers; contractor associations; and a weekly analysis of common bid errors to attract free users.
+*Growth channels.* Bundling with digital signatures and e-invoices through VNPT's provincial offices, which serve the same business customers; contractor associations; and a weekly analysis of common bid errors to attract users.
 
 ## 9. Data, risks and legal matters
 

@@ -10,7 +10,7 @@ Mỗi người khoảng 20 phút, cần 3 đến 5 người đang trực tiếp 
 6. Trước khi nộp, ai kiểm lại thư bảo lãnh, đơn, bảng giá? Kiểm thế nào?
 7. Đang dùng phần mềm hay dịch vụ nào, trả bao nhiêu, còn thiếu gì?
 8. Mở ClauseBid, đưa một hồ sơ mời thầu và một thư bảo lãnh: đúng chỗ nào, sai chỗ nào?
-9. Nếu dùng thật, tính năng nào dùng đầu tiên? Mức 299.000 đồng mỗi tháng là rẻ, vừa hay đắt?
+9. Nếu dùng thật, tính năng nào dùng đầu tiên?
 10. Có thể thử với một gói thật trong tuần này không?
 
 ## Ghi lại

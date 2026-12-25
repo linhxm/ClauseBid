@@ -255,34 +255,32 @@ Năm luật dựa vào quy định chung ở khoản 2 nên chỉ nêu là đi�
 
 *Điểm quyết định tối 30/12.* Nếu mô hình VNPT giúp phát hiện nhiều hơn quy tắc trên bộ 60 điều khoản mới và ít nhất 85% cảnh báo đúng thì được đưa cảnh báo trong luồng chính. Nếu không, mô hình chỉ gợi ý đoạn cần đọc, còn cảnh báo lấy từ quy tắc. Từ 03/01 đến 07/01/2027 là thời gian chuẩn bị chung kết: sửa theo phản hồi, tập trình diễn, bản dự phòng khi mất mạng.
 
-## 8. Thị trường và mô hình kinh doanh
+## 8. Thị trường và lộ trình triển khai
 
-*Bảng 11. Quy mô thị trường, doanh thu quy đổi theo năm*
+*Bảng 11. Quy mô thị trường*
 
-| Lớp | Cách tính | Giá trị |
+| Phân khúc | Cơ sở ước tính | Quy mô |
 | --- | --- | --- |
-| Toàn thị trường (TAM) | Khoảng 225.000 nhà thầu [19] × 299.000 đồng × 12 tháng | 807 tỷ đồng |
-| Phục vụ được (SAM) | Giả định 10% dự thầu thường xuyên và chịu trả phí: 22.500 nhà thầu | 81 tỷ đồng |
-| Mục tiêu cuối năm đầu (SOM) | 300 khách trả phí, khoảng 1,3% của SAM; quy đổi như thể cả 300 khách trả đủ 12 tháng | 1,1 tỷ đồng |
+| Toàn thị trường | Tổng số nhà thầu theo nguồn công khai [19] | Khoảng 225.000 nhà thầu |
+| Nhóm phục vụ ban đầu | Giả định 10% số nhà thầu dự thầu thường xuyên | 22.500 nhà thầu |
+| Mục tiêu cuối năm đầu | Khoảng 1,3% nhóm phục vụ ban đầu | 300 đơn vị sử dụng |
 
-*Đối chiếu theo số hồ sơ.* Năm 2025 có khoảng 163.300 gói không phải chỉ định thầu [3]. Giả sử tỷ lệ gói có một, hai và từ ba nhà thầu (51,56%, 20,91%, 27,53%) áp dụng cho nhóm này, số hồ sơ dự thầu ít nhất là 163.300 × (0,5156 × 1 + 0,2091 × 2 + 0,2753 × 3) ≈ 287.000. Nếu mỗi hồ sơ trả 200.000 đến 500.000 đồng thì được 57 đến 144 tỷ đồng, cùng cỡ với SAM.
+*Nhu cầu rà soát hồ sơ.* Năm 2025 có khoảng 163.300 gói không phải chỉ định thầu [3]. Giả sử tỷ lệ gói có một, hai và từ ba nhà thầu (51,56%, 20,91%, 27,53%) áp dụng cho nhóm này, số hồ sơ dự thầu ít nhất là 163.300 × (0,5156 × 1 + 0,2091 × 2 + 0,2753 × 3) ≈ 287.000. Mỗi hồ sơ đều cần được rà soát trước khi nộp.
 
-*Bảng 12. Gói dịch vụ dự kiến*
+*Bảng 12. Lộ trình đưa sản phẩm vào sử dụng*
 
-| Gói | Giá mỗi tháng | Nội dung |
+| Giai đoạn | Trọng tâm | Nội dung |
 | --- | --- | --- |
-| Miễn phí | 0 đồng | Tìm gói, 3 lượt kiểm thư bảo lãnh |
-| Theo gói thầu | 199.000 đồng một gói | Cho công ty chỉ dự vài gói mỗi năm: đọc hồ sơ mời thầu và kiểm hồ sơ dự thầu của gói đó |
-| Cơ bản | 299.000 đồng | Trợ lý; 100 lượt kiểm hồ sơ dự thầu; soát 10 bộ hồ sơ mời thầu |
-| Doanh nghiệp | 999.000 đồng | Nhiều người dùng, kế hoạch nhiều gói, cài trên máy chủ riêng |
+| 1 | Hoàn thiện MVP | Tích hợp dịch vụ VNPT, đánh giá lại độ chính xác, đo chi phí gọi AI trên mỗi bộ hồ sơ |
+| 2 | Thử nghiệm | Triển khai với doanh nghiệp dự thầu, đo thời gian rà soát và sai sót phát hiện được |
+| 3 | Cải tiến | Hoàn thiện theo phản hồi; tách dữ liệu từng khách hàng và mã hóa |
+| 4 | Mở rộng | Cung cấp cho doanh nghiệp; lập kế hoạch kinh doanh dựa trên số liệu thử nghiệm |
 
-Mức giá đặt trong khoảng ThauSo đang bán, từ 199.000 đến 1.499.000 đồng [12]. ClauseBid không thu phí theo tỷ lệ trúng thầu hay số cảnh báo, để không có lợi ích trong việc báo nhiều. Chi phí gọi AI trên mỗi bộ hồ sơ sẽ đo ở vòng 2, mục tiêu dưới 20% giá bán.
+*Mười đơn vị thử nghiệm đầu tiên.* Trong dữ liệu có 76 nhà thầu dự từ hai gói trở lên, phần lớn làm xây lắp. ClauseBid liên hệ nhóm này, đề nghị rà soát thử một thư bảo lãnh thực tế. Mục tiêu trong 60 ngày là 10 đơn vị thử nghiệm, 3 đơn vị tiếp tục sử dụng.
 
-*Mười khách hàng đầu tiên.* Trong dữ liệu có 76 nhà thầu dự từ hai gói trở lên, phần lớn làm xây lắp. ClauseBid liên hệ nhóm này, đề nghị kiểm miễn phí một thư bảo lãnh thật. Mục tiêu trong 60 ngày là 10 đơn vị dùng thử, 3 đơn vị trả phí.
+*Nếu tính năng bị làm theo.* Hệ thống quốc gia có thể tự kiểm mẫu bảo lãnh, đối thủ có thể thêm so từng chữ. ClauseBid vẫn còn ba điểm: kiểm trước khi ngân hàng phát hành, lúc còn sửa được; đối chiếu chéo cả bộ hồ sơ; và đứng về phía nhà thầu. Từ năm thứ hai, tài sản chính là kho lỗi thật đã ẩn danh, thu khi khách đồng ý, dùng để cảnh báo lỗi hay gặp theo loại gói.
 
-*Nếu tính năng bị làm theo.* Hệ thống quốc gia có thể tự kiểm mẫu bảo lãnh, đối thủ có thể thêm so từng chữ. ClauseBid vẫn còn ba điểm: kiểm trước khi ngân hàng phát hành, lúc còn sửa được; đối chiếu chéo cả bộ hồ sơ, không riêng một lá thư; và đứng về phía nhà thầu. Từ năm thứ hai, tài sản chính là kho lỗi thật đã ẩn danh, thu khi khách đồng ý, dùng để cảnh báo dạng lỗi hay gặp theo loại gói và loại giấy tờ.
-
-*Kênh mở rộng.* Bán kèm chữ ký số, hóa đơn điện tử qua VNPT tỉnh, thành phố vì cùng tệp khách hàng; hiệp hội nhà thầu; bài phân tích lỗi hồ sơ hằng tuần để thu hút người dùng miễn phí.
+*Kênh mở rộng.* Kết hợp với chữ ký số, hóa đơn điện tử qua VNPT tỉnh, thành phố vì cùng tệp khách hàng; hiệp hội nhà thầu; bài phân tích lỗi hồ sơ hằng tuần để thu hút người dùng.
 
 ## 9. Dữ liệu, rủi ro và pháp lý
 
