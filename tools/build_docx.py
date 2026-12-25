@@ -2,7 +2,7 @@
 
     python tools/build_docx.py docs/ClauseBid-Proposal.docx docs/ClauseBid-Proposal.md docs/ClauseBid-Proposal-EN.md
 
-Mẫu: Times New Roman, đen trắng, bảng kẻ mảnh, chữ đậm chỉ ở đề mục và hàng đầu bảng. Hình SVG được chuyển thành ảnh bằng Chrome hoặc Edge.
+Mỗi ngôn ngữ mở đầu bằng trang bìa, trang mục lục, rồi vào nội dung. Mẫu: Times New Roman, đen trắng (trừ bìa), bảng kẻ mảnh, chữ đậm chỉ ở đề mục và hàng đầu bảng. Hình SVG được chuyển thành ảnh bằng Chrome hoặc Edge.
 """
 import os
 import re
@@ -15,8 +15,10 @@ from pathlib import Path
 import pymupdf
 from docx import Document
 from docx.enum.section import WD_SECTION
+from docx.enum.style import WD_STYLE_TYPE
 from docx.enum.table import WD_TABLE_ALIGNMENT
 from docx.enum.text import WD_ALIGN_PARAGRAPH as AL
+from docx.enum.text import WD_TAB_ALIGNMENT, WD_TAB_LEADER
 from docx.opc.constants import RELATIONSHIP_TYPE as RT
 from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
@@ -28,7 +30,8 @@ BROWSERS = [os.getenv("CHROME", ""), r"C:\Program Files\Google\Chrome\Applicatio
 FONT, WIDE, GREY = "Times New Roman", 165, RGBColor(0x55, 0x55, 0x55)
 SHARE = {3: (26, 36, 38), 4: (24, 24, 26, 26), 2: (30, 70), 5: (21, 16, 16, 23, 24)}
 SIZE = {"feature-map": 130, "screen-find": 108, "screen-bid-check": 124, "screen-review": 138}  # thu nhỏ để các hình của cùng một bước nằm chung trang
-NOTE = {"vi": "Tài liệu gồm hai phần cùng nội dung: tiếng Việt, sau đó là tiếng Anh (Part 2: English).", "en": "Part 2: English version, with the same content as the Vietnamese part."}
+WHITE, SOFT = RGBColor(0xFF, 0xFF, 0xFF), RGBColor(0xCB, 0xD3, 0xDD)  # chữ trên nền bìa
+TOC, PART2 = {"vi": "Mục lục", "en": "Contents"}, "Part 2: English version"
 
 
 def el(tag: str, **a):
@@ -61,6 +64,7 @@ def picture(src: Path, tmp: Path) -> Path:
 class Book:
     def __init__(self, tmp: Path):
         self.d, self.tmp, self.mark = Document(), tmp, 0
+        self.pages = {}  # tên dấu trang của đề mục: ô chữ ghi số trang trong mục lục
         s = self.d.styles["Normal"]
         s.font.name, s.font.size = FONT, Pt(11.5)
         s.element.rPr.rFonts.set(qn("w:eastAsia"), FONT)
@@ -76,6 +80,11 @@ class Book:
             h.paragraph_format.space_before, h.paragraph_format.space_after, h.paragraph_format.keep_with_next = Pt(before), Pt(after), True
             if (b := h.element.pPr.find(qn("w:pBdr"))) is not None:
                 h.element.pPr.remove(b)
+        for name, left, before, bold in (("toc 1", 0, 9, True), ("toc 2", 7, 3, False)):
+            h = self.d.styles.add_style(name, WD_STYLE_TYPE.PARAGRAPH)
+            h.base_style, h.font.size, h.font.bold = s, Pt(12 if bold else 11.5), bold
+            h.paragraph_format.left_indent, h.paragraph_format.space_before, h.paragraph_format.space_after = Mm(left), Pt(before), Pt(2)
+            h.paragraph_format.tab_stops.add_tab_stop(Mm(WIDE), WD_TAB_ALIGNMENT.RIGHT, WD_TAB_LEADER.DOTS)
         self.setup(self.d.sections[0])
 
     @staticmethod
@@ -95,6 +104,101 @@ class Book:
                         x = el("w:instrText")
                         x.text = t
                     r._r.append(x)
+
+    # ---- bìa và mục lục ----
+    def bookmark(self, p, name: str):
+        self.mark += 1
+        p._p.append(el("w:bookmarkStart", id=self.mark, name=name))
+        p._p.append(el("w:bookmarkEnd", id=self.mark))
+
+    def cover(self, art: Path, head: str, lang: str):
+        """Ảnh nền tràn trang nằm sau chữ; chữ là chữ thật của Word nên chọn, tìm và sửa được."""
+        from docx.oxml import parse_xml
+        self.d.sections[-1].footer.is_linked_to_previous = False
+        p = self.d.add_paragraph()
+        p.paragraph_format.space_after, p.paragraph_format.line_spacing = Pt(0), Pt(1)
+        self.bookmark(p, f"part_{lang}")
+        p.add_run().add_picture(str(picture(art, self.tmp)), width=Mm(211), height=Mm(298))
+        inline = p._p.find(".//" + qn("wp:inline"))
+        inline.find(qn("wp:docPr")).set("descr", "Hình minh họa: thư bảo lãnh thiếu hai chữ so với mẫu" if lang == "vi" else "Illustration: a bid bond with two words missing")
+        a = parse_xml('<wp:anchor xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="0" behindDoc="1" locked="0" layoutInCell="1" allowOverlap="1">'
+                      '<wp:simplePos x="0" y="0"/><wp:positionH relativeFrom="page"><wp:posOffset>-18000</wp:posOffset></wp:positionH><wp:positionV relativeFrom="page"><wp:posOffset>-18000</wp:posOffset></wp:positionV></wp:anchor>')
+        for x in list(inline):
+            a.append(x)
+            if x.tag == qn("wp:extent"):
+                a.append(parse_xml('<wp:wrapNone xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing"/>'))
+        inline.getparent().replace(inline, a)
+        info = [[c.strip() for c in x.strip("| ").split(" | ")][1] for x in head.splitlines() if x.startswith("|")][2:]
+        contest, authors, contact = info
+        for text, style, size, color, before, right in ((re.search(r"^# (.+)$", head, re.M)[1], "Title", 50, WHITE, 62, 0), (re.search(r"^\*(.+)\*$", head, re.M)[1], None, 17, WHITE, 4, 45),
+                                                        (authors, None, 13, WHITE, 0, 0), (contact, None, 11.5, SOFT, 0, 0), (contest, None, 11.5, SOFT, 0, 0)):
+            p = self.d.add_paragraph(style=style)
+            p.alignment, p.paragraph_format.space_before, p.paragraph_format.space_after, p.paragraph_format.right_indent = AL.LEFT, Pt(before), Pt(3), Mm(right)
+            r = p.add_run(text)
+            r.font.size, r.font.color.rgb = Pt(size), color
+            if text in info:  # khối tác giả nằm cố định cuối trang, không phụ thuộc độ dài câu giới thiệu
+                later = ("w:widowControl", "w:numPr", "w:pBdr", "w:shd", "w:tabs", "w:spacing", "w:ind", "w:jc", "w:rPr")
+                pr = p._p.get_or_add_pPr()
+                pr.insert_element_before(el("w:framePr", w=6800, hSpace=0, wrap="around", vAnchor="page", hAnchor="margin", x=1, y=14160), *later)
+                if text == authors:
+                    line = el("w:pBdr")
+                    line.append(el("w:top", val="single", sz=6, space=8, color="6F7F96"))
+                    pr.insert_element_before(line, *later[3:])
+
+    def entry(self, level: int, text: str, name: str):
+        """Một dòng mục lục: bấm được, số trang là trường PAGEREF."""
+        p = self.d.add_paragraph(style=f"toc {level}")
+        h = el("w:hyperlink", anchor=name, history=1)
+        p._p.append(h)
+
+        def run(*xs):
+            r = p.add_run()
+            for x in xs:
+                r._r.append(x)
+            h.append(r._r)
+
+        def words(tag, s):
+            x = el(tag)
+            x.text = s
+            return x
+        num = words("w:t", "0")
+        run(words("w:t", text))
+        run(el("w:tab"))
+        run(el("w:fldChar", fldCharType="begin"))
+        run(words("w:instrText", f"PAGEREF {name} \\h"))
+        run(el("w:fldChar", fldCharType="separate"))
+        run(num)
+        run(el("w:fldChar", fldCharType="end"))
+        self.pages[name] = num
+        return p
+
+    def contents(self, heads: list[tuple[int, str]], lang: str):
+        p = self.d.add_paragraph()
+        p.paragraph_format.space_after = Pt(8)
+        r = p.add_run(TOC[lang])
+        r.bold, r.font.size = True, Pt(18)
+        rows = [self.entry(k, t, f"toc_{lang}_{i}") for i, (k, t) in enumerate(heads)]
+        # bọc cả danh sách trong trường TOC để cập nhật được bằng Word (F9)
+        code = el("w:instrText")
+        code.set(qn("xml:space"), "preserve")
+        code.text = f' TOC \\o "1-2" \\h \\z \\b body_{lang} '
+        for at, x in enumerate((el("w:fldChar", fldCharType="begin"), code, el("w:fldChar", fldCharType="separate"))):
+            r = el("w:r")
+            r.append(x)
+            rows[0]._p.insert(1 + at, r)
+        r = el("w:r")
+        r.append(el("w:fldChar", fldCharType="end"))
+        rows[-1]._p.append(r)
+        if lang == "vi":
+            self.entry(1, PART2, "part_en").paragraph_format.space_before = Pt(20)
+
+    def fill_pages(self, outline: list):
+        """Ghi số trang thật (lấy từ PDF do Word xuất) vào mục lục, để mở tệp ra là đúng ngay."""
+        names = [n for n in self.pages if n.startswith("toc_")]
+        assert len(names) == len(outline), (len(names), len(outline))
+        for n, (_, _, page) in zip(names, outline):
+            self.pages[n].text = str(page)
+        self.pages["part_en"].text = str(int(self.pages["toc_en_0"].text) - 2)
 
     # ---- chữ trong dòng ----
     def link(self, p, href: str, text: str, size=None):
@@ -215,40 +319,25 @@ class Book:
         head, body = text.split("\n## ", 1)
         if not first:
             self.setup(self.d.add_section(WD_SECTION.NEW_PAGE))
+        self.cover(src.parent / "figures" / ("cover.svg" if lang == "vi" else "cover-en.svg"), head, lang)
+        self.setup(self.d.add_section(WD_SECTION.NEW_PAGE))
         self.footer(self.d.sections[-1], {"vi": "Trang", "en": "Page"}[lang])
-        for s, style, size in ((re.search(r"^# (.+)$", head, re.M)[1], "Title", None), (re.search(r"^\*(.+)\*$", head, re.M)[1], None, 12.5)):
-            p = self.d.add_paragraph(style=style)
-            p.alignment = AL.CENTER
-            r = p.add_run(s)
-            if size:
-                r.italic, r.font.size = True, Pt(size)
-        rows = [[c.strip() for c in x.strip("| ").split(" | ")] for x in head.splitlines() if x.startswith("|")][2:]
-        p = self.d.add_paragraph()
-        p.alignment, p.paragraph_format.space_after = AL.CENTER, Pt(3)
-        for i, (k, v) in enumerate(rows):
-            if i == 2:
-                p.add_run().add_break()
-            for s, grey in ((("    " if i % 2 else "") + k + ": ", True), (v, False)):
-                r = p.add_run(s)
-                r.font.size = Pt(10)
-                if grey:
-                    r.font.color.rgb = GREY
-        x = el("w:pBdr")
-        for side in ("top", "bottom"):
-            x.append(el("w:" + side, val="single", sz=6, space=4, color="111111"))
-        p._p.get_or_add_pPr().append(x)
-        p = self.d.add_paragraph()
-        p.alignment, p.paragraph_format.space_before = AL.CENTER, Pt(5)
-        r = p.add_run(NOTE[lang])
-        r.italic, r.font.size, r.font.color.rgb = True, Pt(10), GREY
         toks, i, kind = MarkdownIt("commonmark").enable("table").parse("## " + body), 0, ""
         quote = refs = False
-        n = 0
+        n = at = 0
+        self.contents([(1 if t.tag == "h2" else 2, toks[k + 1].content) for k, t in enumerate(toks) if t.type == "heading_open"], lang)
         while i < len(toks):
             t = toks[i]
             if t.type == "heading_open":
                 h = self.d.add_heading(level=1 if t.tag == "h2" else 2)
+                h.paragraph_format.page_break_before = at == 0 or None
+                if at == 0:
+                    self.mark += 1
+                    span = self.mark
+                    h._p.append(el("w:bookmarkStart", id=span, name=f"body_{lang}"))
+                self.bookmark(h, f"toc_{lang}_{at}")
                 h.add_run(toks[i + 1].content)
+                at += 1
                 refs = toks[i + 1].content in ("Tài liệu tham khảo", "References")
                 i += 2
             elif t.type == "html_block":
@@ -298,6 +387,7 @@ class Book:
                         nxt = toks[i + 2] if i + 2 < len(toks) else None
                         p.paragraph_format.keep_with_next = bool(nxt and nxt.type == "html_block")
             i += 1
+        self.d.paragraphs[-1]._p.append(el("w:bookmarkEnd", id=span))
 
 
 def main() -> None:
@@ -305,24 +395,26 @@ def main() -> None:
     out, parts = Path(sys.argv[1]).resolve(), [Path(x).resolve() for x in sys.argv[2:]]
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as d:
         b = Book(Path(d))
-        svg = {x.parent / f for x in parts for f in re.findall(r"\]\((figures/[\w-]+\.svg)\)", x.read_text(encoding="utf-8"))}
+        svg = {x.parent / f for x in parts for f in re.findall(r"\]\((figures/[\w-]+\.svg)\)", x.read_text(encoding="utf-8")) + ["figures/cover.svg", "figures/cover-en.svg"]}
         with ThreadPoolExecutor(3) as pool:
             list(pool.map(lambda f: picture(f, Path(d)), sorted(svg)))
         for i, x in enumerate(parts):
             b.add(x, i == 0)
         c = b.d.core_properties
-        c.title, c.author, c.language, c.comments = "ClauseBid Proposal", "Nguyễn Văn Linh", "vi-VN", ""
+        c.title, c.author, c.language, c.comments = "ClauseBid Proposal", "Nguyễn Văn Linh, Nguyễn Minh Nhật", "vi-VN", ""
         b.d.save(out)
     print(f"Đã ghi {out.name}")
     if os.name == "nt":
-        ps = (f"$w=New-Object -ComObject Word.Application;$w.Visible=$false;$w.DisplayAlerts=0;try{{$d=$w.Documents.Open('{out}',$false,$true);"
+        ps = (f"$w=New-Object -ComObject Word.Application;$w.Visible=$false;$w.DisplayAlerts=0;try{{$d=$w.Documents.Open('{out}',$false,$true);$d.Repaginate();foreach($f in $d.Fields){{if($f.Type -eq 37){{[void]$f.Update()}}}};"
               f"$d.ExportAsFixedFormat('{out.with_suffix('.pdf')}',17,$false,0,0,1,1,0,$true,$true,1);$d.Close(0)}}finally{{$w.Quit()}}")
         r = subprocess.run(["powershell", "-NoProfile", "-Command", ps], capture_output=True, timeout=150)
         if r.returncode == 0 and out.with_suffix(".pdf").is_file():
             with pymupdf.open(out.with_suffix(".pdf")) as p:
+                b.fill_pages(p.get_toc())
+                b.d.save(out)
                 print(f"Đã xuất {out.stem}.pdf, {len(p)} trang")
         else:
-            print("Không xuất được PDF bằng Word:", r.stderr.decode("utf-8", "replace")[:200])
+            print("Không xuất được PDF bằng Word, số trang trong mục lục chưa điền (mở tệp, Ctrl+A rồi F9):", r.stderr.decode("utf-8", "replace")[:200])
 
 
 if __name__ == "__main__":

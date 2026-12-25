@@ -6,7 +6,7 @@ import re
 from pathlib import Path
 
 OUT = Path(__file__).resolve().parent.parent / "docs" / "figures"
-# Hình chỉ dùng đen, trắng, xám; nhấn bằng nét đậm. Màu chỉ có trong ảnh chụp giao diện.
+# Hình chỉ dùng đen, trắng, xám; nhấn bằng nét đậm. Màu chỉ có ở trang bìa và ảnh chụp giao diện.
 DARK, LINE, RULE, FILL, PALE, INK, MUT = "#333", "#8c8c8c", "#d6d6d6", "#e4e4e4", "#f3f3f3", "#111", "#555"
 # Trang có nội dung riêng của bộ hồ sơ 171 trang, lấy từ thẻ Đọc nhanh.
 OWN = {1, 2, 10, 25, 36, 37, 38, 40, 41, 43, 44, 45, 46, 47, 48, 50, 51, 60, 61, 62, 63, 64, 65, 66, 130, 131, 132, 133, 149, 152, 158, 159, 169, 170}
@@ -55,6 +55,7 @@ EN = {
     "Dùng thử với người làm thầu, ghi thời gian": "Trial with bid staff, record time", "Giờ trước và sau": "Hours before, after", "Đưa lên máy chủ, tài liệu, nộp": "Deploy, document, submit", "Đường dẫn chạy được": "Working link",
     "Tối 30/12: quyết định cách dùng mô hình": "Evening of 30/12: decide how the model is used", "Kế hoạch làm MVP từ 27/12/2026 đến 02/01/2027": "MVP plan, 27/12/2026 to 02/01/2027",
 }
+EN["Thiếu 2 chữ so với mẫu"] = "2 words missing"
 LANG, USED = "vi", set()
 
 
@@ -223,8 +224,22 @@ def plan():
     save("plan.svg", 252, "Kế hoạch làm MVP từ 27/12/2026 đến 02/01/2027", b)
 
 
+def cover():
+    """Nền trang bìa khổ A4, cùng kiểu với bìa của bản trình chiếu. Chữ của bìa do Word đặt lên trên."""
+    navy, orange, deep, paper, bar, tint = "#1C2E4A", "#E07B2E", "#B9571A", "#F3F5F8", "#CBD3DD", "#E5EAF0"
+    x, y = 372, 420
+    r = lambda dx, dy, w, h, c, more="": f'<rect x="{x + dx}" y="{y + dy}" width="{w}" height="{h}" fill="{c}" {more}/>'
+    b = [f'<rect width="794" height="1123" fill="{navy}"/>', r(0, 0, 346, 488, paper, 'rx="5"'), r(40, 40, 152, 16, navy)]
+    b += [r(40, dy, w, 9, bar) for dy, w in ((84, 266), (109, 249), (134, 266), (159, 195), (210, 84), (248, 116), (273, 96), (298, 116), (323, 72))] + [r(224, 210, 82, 9, bar)]
+    b += [r(134, 198, 80, 32, "none", f'rx="4" stroke="{orange}" stroke-width="2.6" stroke-dasharray="9 6"'), r(173, 230, 2, 143, orange),
+          r(40, 373, 266, 67, tint, f'rx="4" stroke="{orange}" stroke-width="1.4"'),
+          f'<circle cx="{x + 66}" cy="{y + 403}" r="8.5" fill="none" stroke="{deep}" stroke-width="4"/><path d="M{x + 72.5} {y + 409.5}l8 8" stroke="{deep}" stroke-width="5" stroke-linecap="round"/>',
+          f'<text x="{x + 94}" y="{y + 413}" style="font-size:16.5px;font-weight:600;fill:{navy}">{say("Thiếu 2 chữ so với mẫu")}</text>']
+    (OUT / ("cover.svg" if LANG == "vi" else "cover-en.svg")).write_text(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 794 1123" role="img"><style>{CSS}</style>{"".join(b)}</svg>', encoding="utf-8")
+
+
 for LANG in ("vi", "en"):
-    for f in (highlights, feature_map, architecture, loop, gate, results, plan):
+    for f in (cover, highlights, feature_map, architecture, loop, gate, results, plan):
         f()
 if (left := set(EN) - USED):
     print("Bản dịch không dùng tới:", left)
