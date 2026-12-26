@@ -106,12 +106,14 @@ def _spell_check(k: _Checker, id_: str, pairs: list[tuple], how: str) -> None:
     for num, wrd, raw, ev in pairs:
         groups.setdefault((num, wrd, raw.lower()), []).append(ev)
     for (num, wrd, raw), ev in groups.items():
-        if wrd is None:
-            k.add(id_, ten, None, f"Không đọc được phần chữ: “{raw}”.", ev, "Đối chiếu bằng mắt.")
+        if num is None:
+            k.add(id_, ten, False, f"Số tiền bằng số viết sai dạng nên không đọc được, phần chữ là “{raw}”.", ev, "Ghi lại số tiền, đủ ba chữ số giữa hai dấu chấm.")
+        elif wrd is None:
+            k.add(id_, ten, None, f"Không đọc được phần chữ: “{raw}”.", ev, "Đối chiếu lại với bản gốc.")
         elif wrd != num:
             k.add(id_, ten, False, f"Bằng số là {fmt_money(num)} nhưng bằng chữ “{raw}” đọc ra {fmt_money(wrd)}, lặp ở {len(ev)} chỗ.", ev,
                   f"{how}: “{number_to_words(num).capitalize()} đồng”.")
-    if all(w == n for n, w, *_ in pairs):
+    if all(w == n is not None for n, w, *_ in pairs):
         k.add(id_, ten, True, f"Khớp ở cả {len(pairs)} chỗ: {fmt_money(pairs[0][0])}.", [pairs[0][3]])
 
 
@@ -225,10 +227,10 @@ def check_guarantee(p: Package, doc: Document, gate: Gate, others: list[Document
         m, ev = k.find(r"(?:số tiền|tổng số tiền|giá trị)[^\n]{0,60}?(?P<v>\d[\d.,]* ?(?:tỷ|triệu)? ?(?:đồng|vnđ|vnd))")
         k.add("BL-SOCHU", "Số tiền bằng số khớp bằng chữ", None if not m else False,
               "Không tìm thấy phần số tiền ghi bằng chữ.", [ev], "Yêu cầu ngân hàng ghi rõ số tiền cả bằng số và bằng chữ.")
-        amounts = [money_value(MONEY.search(m["v"]))] if m else []
+        amounts = [v] if m and (v := money_value(MONEY.search(m["v"]))) is not None else []
         amount_ev = ev
     else:
-        amounts, amount_ev = [a for a, *_ in pairs], pairs[0][3]
+        amounts, amount_ev = [a for a, *_ in pairs if a is not None], pairs[0][3]
         _spell_check(k, "BL-SOCHU", pairs, "Yêu cầu ngân hàng phát hành lại, phần chữ đúng là")
     if req and amounts:
         low = min(amounts)
