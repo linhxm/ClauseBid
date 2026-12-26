@@ -20,17 +20,11 @@ EN = {
     "Đọc 34 trang thay vì 171": "Read 34 pages, not 171", "Ẩn nội dung theo mẫu ban hành, giữ": "Hides standard-form text and keeps", "phần chủ đầu tư viết riêng.": "what the buyer actually wrote.",
     "Phát hiện lỗi khiến bị loại": "Catch disqualifying errors", "So từng chữ thư bảo lãnh với mẫu;": "Bid bonds matched word by word;", "kiểm số tiền, bảng giá, đơn dự thầu.": "amounts, prices, bid forms checked.",
     "2.500.000.000 đồng": "VND 2,500,000,000", "“hai tỷ, năm triệu đồng”": "“two billion, five million”",
-    "Luật đúng ngày của từng gói": "The right law for each date", "Văn bản đổi thì luật kiểm liên quan": "When a law changes, affected rules", "tự khóa, chờ người rà lại.": "lock until a person reviews them.",
-    "Luật 22/2023": "Law 22/2023", "Gói phát hành 14/12/2026": "Tender issued 14/12/2026",
-    "Bằng chứng mở được ngay": "Evidence one click away", "Bấm vào là tới đúng dòng trên trang": "Opens the exact line on the source", "gốc. Trích không khớp thì bị loại.": "page. Unmatched quotes are dropped.",
-    "Kết luận": "Finding", "đúng trang,": "right page,", "đúng dòng": "right line",
-    "Trợ lý tự làm phần việc tay": "An agent does the legwork", "Tự đọc, kiểm, soạn văn bản; chỉ": "Reads, checks and drafts, and stops", "dừng lại khi cần người quyết định.": "only when a person must decide.",
-    "3 tệp thả vào": "3 files in", "8 bước, tự đọc lại bằng chứng": "8 steps, evidence re-read", "văn bản": "documents", "soạn sẵn": "drafted", "việc cần": "decisions", "người quyết": "for you",
-    "Giao việc": "Assign", "tệp hoặc một câu": "files or a request", "Lập kế hoạch": "Plan", "chọn việc, thứ tự": "tasks and order", "Thực hiện": "Act", "9 công cụ có sẵn": "9 built-in tools", "Tự kiểm": "Self-check", "đọc lại bằng chứng": "re-reads evidence", "Người quyết định": "Human decision", "duyệt, tải, nộp": "approve, export, file",
+    "Giao việc": "Assign", "tệp hoặc một câu": "files or a request", "Lập kế hoạch": "Plan", "chọn việc, thứ tự": "tasks and order", "Thực hiện": "Act", "12 công cụ có sẵn": "12 built-in tools", "Tự kiểm": "Self-check", "đọc lại bằng chứng": "re-reads evidence", "Người quyết định": "Human decision", "duyệt, tải, nộp": "approve, export, file",
     "Chưa đạt hoặc hồ sơ thay đổi: lập lại kế hoạch": "Failed check or changed file: plan again", "Vòng làm việc của Trợ lý": "The Assistant's working loop",
     "Trợ lý": "Assistant", "tự làm, tự kiểm, biết dừng": "acts, checks, knows its limits", "Gọi công cụ": "Use tools", "Chuyển người": "Hand over",
     "Sáu tính năng chính của ClauseBid": "Six key features of ClauseBid",
-    "Giao diện": "Interface", "web, xuất Word, Excel, lịch": "web, Word, Excel, calendar", "Tìm và chọn gói": "Find and choose", "Đọc và hỏi": "Read and ask", "Lập hồ sơ": "Prepare the bid", "Kiểm trước khi nộp": "Check before filing",
+    "Giao diện": "Interface", "web, xuất Word, Excel, lịch": "web, Word, Excel, calendar", "Tìm và chọn gói": "Find and choose", "Đọc và hỏi": "Read and ask", "Lập hồ sơ": "Prepare the bid", "Kiểm và chấm thử": "Check, evaluate",
     "Kiểm chứng": "Verification", "phần riêng của ClauseBid": "built by ClauseBid", "Đối chiếu trích dẫn": "Quote matching", "Kiểm tra số liệu": "Figure checks", "Luật theo ngày": "Law by date", "Người dùng duyệt": "Human approval",
     "AI đọc hiểu": "AI reading", "VNPT AI, dự phòng tại máy": "VNPT AI, local fallback", "Mô hình ngôn ngữ": "Language model", "Embedding": "Embedding", "SmartReader": "SmartReader", "SmartVoice": "SmartVoice", "SmartBot": "SmartBot",
     "Dữ liệu": "Data", "có sẵn, cập nhật được": "built in, updatable", "Gói đang mời thầu": "Open tenders", "16 văn bản luật": "16 legal texts", "8 luật kiểm": "8 check rules", "38 mẫu hồ sơ": "38 forms", "292 gói kết quả": "292 awards",
@@ -43,7 +37,15 @@ EN = {
     "Dùng thử với người làm thầu, ghi thời gian": "Trial with bid staff, record time", "Giờ trước và sau": "Hours before, after", "Đưa lên máy chủ, tài liệu, nộp": "Deploy, document, submit", "Đường dẫn chạy được": "Working link",
     "Tối 30/12: quyết định cách dùng mô hình": "Evening of 30/12: decide how the model is used", "Kế hoạch làm MVP từ 27/12/2026 đến 02/01/2027": "MVP plan, 27/12/2026 to 02/01/2027",
 }
-EN["Thiếu 2 chữ so với mẫu"] = "2 words missing"
+EN |= {
+    "Thiếu 2 chữ so với mẫu": "2 words missing",
+    "Gợi ý đơn vị liên danh": "Suggest joint-venture partners", "Thiếu năng lực thì tìm đơn vị từng": "Short on capacity? Finds firms that", "trúng gói đủ cỡ, kèm nguồn.": "won tenders of that size, with links.",
+    "Cần 2 hợp đồng từ 55 tỷ đồng": "Needs 2 contracts, VND 55 bn+", "Đã có 1": "Has 1", "Còn thiếu 1": "1 missing", "5 đơn vị để hỏi": "5 firms to ask",
+    "Chấm thử như tổ chuyên gia": "Mock evaluation, round by round", "Báo hồ sơ dừng ở vòng nào, lỗi nào": "Shows the round where the bid stops", "hết cách sửa sau khi đóng thầu.": "and what cannot be fixed later.",
+    "Hợp lệ": "Validity", "Năng lực": "Capacity", "Kỹ thuật": "Technical", "Tài chính": "Financial", "Dừng ở đây": "Stops here", "Thiếu 1 hợp đồng": "1 contract short", "Cần người xem": "Needs a person", "Còn sửa được": "Can be fixed",
+    "Tự thử trên hồ sơ của bạn": "Self-test on your own bid", "Cài lỗi vào bản sao của chính thư đó": "Plants errors in copies of your bond", "để đo bộ kiểm có nhận ra không.": "to measure what the check catches.",
+    "lỗi cài vào": "planted errors", "được nêu ra": "reported", "5 cách viết vô hại: 0 cảnh báo sai": "5 harmless edits: 0 false alarms",
+}
 LANG, USED = "vi", set()
 
 
@@ -87,35 +89,35 @@ def highlights():
             out.append(rc(x + c * 11, y + 5 + r * 15, 8, 12, DARK if i + 1 in OWN else RULE))
         return out
 
-    def laws(x, y):
-        return [rc(x, y + 22, 176, 30, DARK), tx(x + 88, y + 43, "Luật 22/2023", "s m w"), rc(x + 180, y + 22, 92, 30, "#8a8a8a"), tx(x + 226, y + 43, "60/2026", "s m w"),
-                tx(x + 178, y + 14, "01/03/2027", "s m"), ln(x + 132, y + 58, x + 132, y + 84, INK, 2), f'<circle cx="{x + 132}" cy="{y + 57}" r="5" fill="{DARK}"/>',
-                tx(x + 132, y + 102, "Gói phát hành 14/12/2026", "s m")]
-
-    def proof(x, y):
-        out = [rc(x, y + 6, 150, 44, "#fff", LINE), tx(x + 10, y + 33, "Kết luận", ""), ln(x + 150, y + 28, x + 180, y + 55, DARK, 1.8, True), rc(x + 184, y + 2, 88, 108, "#fff", LINE)]
-        for i in range(7):
-            out.append(rc(x + 194, y + 14 + i * 13, 68 if i % 3 else 50, 5, RULE))
-        return out + [rc(x + 190, y + 47, 76, 19, "#cfcfcf"), rc(x + 194, y + 53, 68, 5, INK), tx(x, y + 82, "đúng trang,", "s"), tx(x, y + 102, "đúng dòng", "s")]
-
     def find(x, y):
         out = []
         for i, (t, n) in enumerate((("Đường nội buôn", 232), ("Trường 12 phòng", 170), ("Kênh thủy lợi", 104), ("Mua xe ô tô", 34))):
             out += [tx(x, y + 18 + i * 29, t, "s"), rc(x + 128, y + 5 + i * 29, 144, 16, "#fff", LINE), rc(x + 128, y + 5 + i * 29, n * 144 / 250, 16, DARK if i < 2 else "#8a8a8a" if i < 3 else RULE)]
         return out
 
-    def agent(x, y):
-        out = [rc(x, y + 6, 272, 28, "#fff", LINE), tx(x + 136, y + 26, "3 tệp thả vào", "s m"), ln(x + 136, y + 35, x + 136, y + 47, DARK, 1.8, True),
-               rc(x, y + 49, 272, 28, DARK), tx(x + 136, y + 69, "8 bước, tự đọc lại bằng chứng", "s m w")]
-        for k, (n, t1, t2) in enumerate((("5", "văn bản", "soạn sẵn"), ("7", "việc cần", "người quyết"))):
-            out += [tx(x + 4 + k * 138, y + 108, n, "b", 27), tx(x + 28 + k * 138, y + 96, t1, "s", 14), tx(x + 28 + k * 138, y + 112, t2, "s", 14)]
+    def allies(x, y):
+        out = [tx(x, y + 18, "Cần 2 hợp đồng từ 55 tỷ đồng", "s"), rc(x, y + 28, 130, 30, DARK), tx(x + 65, y + 49, "Đã có 1", "s m w"),
+               f'<rect x="{x + 142}" y="{y + 28}" width="130" height="30" fill="#fff" stroke="{INK}" stroke-width="1.6" stroke-dasharray="6 4"/>', tx(x + 207, y + 49, "Còn thiếu 1", "s m"),
+               ln(x + 207, y + 80, x + 207, y + 62, DARK, 1.8, True)]
+        return out + [rc(x + 142 + k * 27, y + 84, 22, 22, "#8a8a8a") for k in range(5)] + [tx(x, y + 101, "5 đơn vị để hỏi", "s")]
+
+    def rounds(x, y):
+        out = []
+        for i, (t, v) in enumerate((("Hợp lệ", "Dừng ở đây"), ("Năng lực", "Thiếu 1 hợp đồng"), ("Kỹ thuật", "Cần người xem"), ("Tài chính", "Còn sửa được"))):
+            yy = y + 3 + i * 28
+            out += [rc(x, yy, 104, 23, DARK if i == 0 else FILL), tx(x + 10, yy + 17, t, "s w" if i == 0 else "s", 14.5), tx(x + 116, yy + 17, v, "b" if i == 0 else "s", 14.5)]
         return out
+
+    def trial(x, y):
+        out = [rc(x + (i % 18) * 9.6, y + 6 + (i // 18) * 14, 7, 11, DARK) for i in range(71)]
+        return out + [tx(x + 186, y + 32, "71/71", "b", 27), tx(x + 186, y + 53, "lỗi cài vào", "s", 14), tx(x + 186, y + 70, "được nêu ra", "s", 14),
+                      rc(x, y + 78, 272, 28, "#fff", LINE), tx(x + 136, y + 98, "5 cách viết vô hại: 0 cảnh báo sai", "s m")]
     tiles = [("Tìm gói hợp với công ty", ("Xếp gói đang mời thầu theo việc đã", "làm, địa phương và quy mô."), find),
              ("Đọc 34 trang thay vì 171", ("Ẩn nội dung theo mẫu ban hành, giữ", "phần chủ đầu tư viết riêng."), pages),
+             ("Gợi ý đơn vị liên danh", ("Thiếu năng lực thì tìm đơn vị từng", "trúng gói đủ cỡ, kèm nguồn."), allies),
              ("Phát hiện lỗi khiến bị loại", ("So từng chữ thư bảo lãnh với mẫu;", "kiểm số tiền, bảng giá, đơn dự thầu."), mismatch),
-             ("Trợ lý tự làm phần việc tay", ("Tự đọc, kiểm, soạn văn bản; chỉ", "dừng lại khi cần người quyết định."), agent),
-             ("Luật đúng ngày của từng gói", ("Văn bản đổi thì luật kiểm liên quan", "tự khóa, chờ người rà lại."), laws),
-             ("Bằng chứng mở được ngay", ("Bấm vào là tới đúng dòng trên trang", "gốc. Trích không khớp thì bị loại."), proof)]
+             ("Chấm thử như tổ chuyên gia", ("Báo hồ sơ dừng ở vòng nào, lỗi nào", "hết cách sửa sau khi đóng thầu."), rounds),
+             ("Tự thử trên hồ sơ của bạn", ("Cài lỗi vào bản sao của chính thư đó", "để đo bộ kiểm có nhận ra không."), trial)]
     body = []
     for i, (h, t, pic) in enumerate(tiles):
         x, y = (i % 3) * 318, (i // 3) * 226
@@ -124,7 +126,7 @@ def highlights():
 
 
 def architecture():
-    rows = [("Giao diện", "web, xuất Word, Excel, lịch", PALE, ["Tìm và chọn gói", "Đọc và hỏi", "Lập hồ sơ", "Kiểm trước khi nộp"]),
+    rows = [("Giao diện", "web, xuất Word, Excel, lịch", PALE, ["Tìm và chọn gói", "Đọc và hỏi", "Lập hồ sơ", "Kiểm và chấm thử"]),
             ("Trợ lý", "tự làm, tự kiểm, biết dừng", PALE, ["Lập kế hoạch", "Gọi công cụ", "Tự kiểm", "Chuyển người"]),
             ("Kiểm chứng", "phần riêng của ClauseBid", FILL, ["Đối chiếu trích dẫn", "Kiểm tra số liệu", "Luật theo ngày", "Người dùng duyệt"]),
             ("AI đọc hiểu", "VNPT AI, dự phòng tại máy", PALE, ["Mô hình ngôn ngữ", "Embedding", "SmartReader", "SmartVoice", "SmartBot"]),
@@ -144,7 +146,7 @@ def architecture():
 
 
 def loop():
-    steps = [("Giao việc", "tệp hoặc một câu"), ("Lập kế hoạch", "chọn việc, thứ tự"), ("Thực hiện", "9 công cụ có sẵn"), ("Tự kiểm", "đọc lại bằng chứng"), ("Người quyết định", "duyệt, tải, nộp")]
+    steps = [("Giao việc", "tệp hoặc một câu"), ("Lập kế hoạch", "chọn việc, thứ tự"), ("Thực hiện", "12 công cụ có sẵn"), ("Tự kiểm", "đọc lại bằng chứng"), ("Người quyết định", "duyệt, tải, nộp")]
     b = []
     for i, (h, d) in enumerate(steps):
         x, mid = i * 193, 0 < i < 4

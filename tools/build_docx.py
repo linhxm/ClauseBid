@@ -28,7 +28,7 @@ from markdown_it import MarkdownIt
 BROWSERS = [os.getenv("CHROME", ""), r"C:\Program Files\Google\Chrome\Application\chrome.exe",
             r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe", "/usr/bin/google-chrome", "/usr/bin/chromium"]
 FONT, WIDE, GREY = "Times New Roman", 165, RGBColor(0x55, 0x55, 0x55)
-SIZE = {"screen-find": 100, "screen-bid-check": 100, "screen-review": 112, "screen-price": 84, "agent-loop": 146, "gate": 146, "architecture": 146, "plan": 150}  # thu nhỏ để các hình của cùng một bước nằm chung trang
+SIZE = {"screen-find": 100, "screen-panel": 122, "screen-bid-check": 100, "screen-review": 112, "screen-price": 84, "agent-loop": 146, "gate": 146, "architecture": 146, "plan": 150}  # thu nhỏ để các hình của cùng một bước nằm chung trang
 WHITE, SOFT = RGBColor(0xFF, 0xFF, 0xFF), RGBColor(0xCB, 0xD3, 0xDD)  # chữ trên nền bìa
 TOC, PART2 = {"vi": "Mục lục", "en": "Contents"}, {"vi": "Part 2: Vietnamese version", "en": "Phần 2: Bản tiếng Anh"}  # dòng dẫn ở mục lục phần đầu, theo ngôn ngữ của phần sau
 
@@ -288,6 +288,12 @@ class Book:
         n = len(rows[0])
         w = [max(5, sum(len(r[k].content) for r in rows) / len(rows)) ** .62 for k in range(n)]
         w = [max(x / sum(w), .44 / n) for x in w]
+        # từ dài nhất phải nằm trọn một dòng (khoảng 2 mm mỗi chữ cái, cộng lề ô); phần thêm lấy từ các cột còn dư
+        least = [(3.6 + 2.0 * max(len(x) for r in rows for x in re.sub(r"\]\([^)]*\)", "", r[k].content).split() or [""])) / WIDE for k in range(n)]
+        w = [x / sum(w) for x in w]
+        lack = sum(max(0, m - x) for x, m in zip(w, least))
+        room = sum(max(0, x - m) for x, m in zip(w, least))
+        w = [m if x < m else x - (x - m) * lack / room for x, m in zip(w, least)] if 0 < lack < room else w
         return [100 * x / sum(w) for x in w]
 
     def gap(self, pt: float):
