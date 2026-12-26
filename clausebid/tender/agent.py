@@ -22,11 +22,11 @@ from typing import Callable
 from ..core import shield
 from ..core.ledger import Evidence
 from ..core.llm import LLMError
-from ..core.textvi import MONEY, money_value, rx, words_to_number
+from ..core.textvi import MONEY, fmt_money, money_value, rx, words_to_number
 from ..core.trace import Trace
 from . import bid, draft, extract, ingest, plan, report
 
-MOST, SECONDS = 14, 90          # số bước và số giây tối đa của một lượt
+MOST, SECONDS = 24, 90          # số bước và số giây tối đa của một lượt
 SYS = ("Bạn lập kế hoạch cho trợ lý làm hồ sơ thầu. Chỉ chọn trong danh sách công cụ, mỗi công cụ tối đa một lần, xếp theo thứ tự nên làm. "
        'Trả JSON: {"ke_hoach":[{"cong_cu":"...","vi_sao":"một câu ngắn"}]}')
 BLOCK, SOON, LOOK = 0, 1, 2     # chặn việc nộp; có hạn; nên xem
@@ -106,6 +106,31 @@ def _fit(s: State) -> str:
     return f"Đạt {n['dat']} trên {n['tong']} yêu cầu năng lực. Bảng đáp ứng có {len(rows)} dòng."
 
 
+def _ally(s: State) -> str:
+    got = s.svc.allies(s.rid, s.profile.get("ten", ""))
+    if not got or not got["don_vi"]:
+        return "Chưa có đơn vị nào trong dữ liệu từng trúng gói cùng lĩnh vực đủ cỡ."
+    who = [x["ten"] for x in got["don_vi"]]
+    for x in s.todo:                        # việc bổ sung năng lực đã có: thêm cách làm cụ thể, không tạo việc trùng
+        if x["ten"].startswith(("Bổ sung hợp đồng", "Bổ sung doanh thu")):
+            x["vi_sao"] += f" Đã tìm được {len(who)} đơn vị để hỏi: {', '.join(who[:3])}" + (f" và {len(who) - 3} đơn vị nữa." if len(who) > 3 else ".")
+            x["tab"] = "panel"
+    return f"Tìm trong {got['so_goi']} gói cùng lĩnh vực từ {fmt_money(got['muc'])} trở lên, nêu {len(who)} đơn vị để hỏi liên danh."
+
+
+def _selftest(s: State) -> str:
+    t = s.svc.selftest(s.rid, s.profile.get("ten", ""), s.write)
+    if not t:
+        return "Thư còn trang chưa đọc được nên chưa thử được."
+    if t["sot"] or t["bao_nham"]:
+        s.task(LOOK, f"Đọc kỹ thư bảo lãnh ở {len(t['sot'])} loại chỗ bộ kiểm chưa nhận ra" if t["sot"] else "Đọc lại thư bảo lãnh, bộ kiểm có thể báo nhầm", "; ".join((t["sot"] or t["bao_nham"])[:3]) + ".", "panel", _milestone(s, "Kiểm hồ sơ"))
+    return f"Cài {t['cai']} lỗi vào bản sao của thư này, bộ kiểm nêu ra {t['bat']}. {t['vo_hai']} cách viết vô hại, báo nhầm {len(t['bao_nham'])}."
+
+
+def _grade(s: State) -> str:
+    return s.svc.panel(s.rid, s.profile.get("ten", ""))["tom_tat"]
+
+
 def _ask(s: State) -> str:
     ph, late = s.r["phat_hien"], (s.r["han"].get("han_lam_ro") or "9999") < dt.date.today().isoformat()
     han = s.r["han"].get("han_lam_ro") or ""
@@ -133,7 +158,7 @@ def _bid(s: State) -> str:
         s.task(SOON, t, "Thiếu tài liệu này thì hồ sơ chưa đủ để nộp.", "bid", _milestone(s, "Kiểm hồ sơ"))
     see = [i for d in h["tai_lieu"] for i in d["muc"] if i["status"] == "CAN_XEM"]
     if see:
-        s.task(LOOK, f"Xem bằng mắt {len(see)} mục máy không kết luận", "; ".join(dict.fromkeys(i["ten"] for i in see)) + ".", "bid", _milestone(s, "Kiểm hồ sơ"))
+        s.task(LOOK, f"Đọc và xác nhận {len(see)} mục máy không kết luận", "; ".join(dict.fromkeys(i["ten"] for i in see)) + ".", "bid", _milestone(s, "Kiểm hồ sơ"))
     return f"Kiểm {len(h['tai_lieu'])} tệp: {h['dem']['LOI']} lỗi, {h['dem']['CAN_XEM']} mục cần người xem."
 
 
@@ -182,6 +207,13 @@ def _quotes(s: State) -> tuple[bool, str]:
     return not bad, f"{bad} trên {len(ev)} trích dẫn không khớp tệp gốc." if bad else f"{len(ev)} trích dẫn khớp tệp gốc."
 
 
+def _backed(s: State) -> tuple[bool, str]:
+    """Mỗi điểm trừ của phần chấm thử phải mở được trang gốc."""
+    pts = [p for v in s.svc.panel(s.rid)["vong"] for p in v["diem"] if p["muc"] != "CAN_XEM"]
+    bare = sum(not p["evidence"] for p in pts)
+    return not bare, f"{bare} trên {len(pts)} điểm trừ chưa có đoạn trích." if bare else f"{len(pts)} điểm trừ đều có đoạn trích và số trang."
+
+
 def _own_draft(s: State) -> tuple[bool, str]:
     """Thư bảo lãnh do trợ lý điền phải qua chính bộ kiểm dùng cho thư của ngân hàng."""
     data, _ = draft.docx_file("04A", s.p, s.profile.get("ten", ""), [])
@@ -212,16 +244,21 @@ TOOLS: dict[str, Tool] = {
     "an_toan": Tool("Tìm chỉ dẫn ẩn", "tìm câu trong tài liệu cố điều khiển AI", _shield),
     "thong_tin": Tool("Kiểm thông tin gói", "xem còn thiếu ngày, tên, trang ảnh nào chưa đọc", _facts, _quotes),
     "nang_luc": Tool("So năng lực công ty", "so yêu cầu với năng lực, lập bảng đáp ứng", _fit),
+    "doi_tac": Tool("Tìm đơn vị liên danh", "tìm đơn vị từng trúng gói đủ cỡ để bù phần năng lực còn thiếu", _ally,
+                    skip=lambda s: "" if any(x["status"] == "THIEU" and x["loai"] in ("hop_dong_tt", "doanh_thu") for x in (s.r["nang_luc"] or {}).get("dong", [])) else "Không thiếu hợp đồng tương tự hay doanh thu"),
     "cau_hoi": Tool("Soạn câu hỏi làm rõ", "soạn câu hỏi gửi chủ đầu tư từ các phát hiện", _ask),
     "kiem_hsdt": Tool("Kiểm hồ sơ dự thầu", "kiểm thư bảo lãnh, đơn, bảng giá, thỏa thuận liên danh", _bid, _quotes, lambda s: "" if s.r["hsdt"] else "Chưa có tệp hồ sơ dự thầu"),
+    "tu_thu": Tool("Tự thử bộ kiểm trên thư này", "cài lỗi vào bản sao thư bảo lãnh rồi đếm số lỗi bắt được", _selftest, skip=lambda s: "" if _has(s, "bao_lanh") else "Chưa có thư bảo lãnh"),
     "ngan_hang": Tool("Soạn văn bản gửi ngân hàng", "soạn đề nghị phát hành hoặc sửa thư bảo lãnh", _bank, _own_letter,
                       lambda s: "" if (report.bank_faults(s.r) or (s.p.find("bao_dam_gia_tri") and not _has(s, "bao_lanh"))) else "Không phát hiện lỗi ở thư bảo lãnh, hoặc gói không ghi giá trị bảo lãnh"),
     "giay_to": Tool("Điền giấy tờ theo mẫu", "điền sẵn thư bảo lãnh và giấy ủy quyền", _papers, _own_draft),
+    "cham_thu": Tool("Chấm thử như tổ chuyên gia", "chấm theo bốn vòng của luật, xem hồ sơ dừng ở đâu và lỗi nào không cứu được sau đóng thầu", _grade, _backed),
     "lich": Tool("Lập lịch", "tính các mốc từ ngày đóng thầu", _dates),
 }
 ORDER = list(TOOLS)
 # Yêu cầu bằng lời của người dùng ứng với công cụ nào, khi không có mô hình ngôn ngữ
-WORDS = ((r"ngân hàng|bảo lãnh|bảo đảm dự thầu", ("kiem_hsdt", "ngan_hang", "giay_to")), (r"câu hỏi|làm rõ|chủ đầu tư", ("cau_hoi",)), (r"lịch|mốc|thời hạn", ("lich",)),
+WORDS = ((r"chấm thử|tổ chuyên gia|bị loại|dừng ở vòng", ("kiem_hsdt", "nang_luc", "cham_thu")), (r"đối tác|tìm (?:đơn vị|thành viên)", ("nang_luc", "doi_tac")), (r"tự thử|thử bộ kiểm", ("kiem_hsdt", "tu_thu")),
+         (r"ngân hàng|bảo lãnh|bảo đảm dự thầu", ("kiem_hsdt", "ngan_hang", "giay_to")), (r"câu hỏi|làm rõ|chủ đầu tư", ("cau_hoi",)), (r"lịch|mốc|thời hạn", ("lich",)),
          (r"năng lực|nhân sự|thiết bị|đáp ứng", ("nang_luc",)), (r"ủy quyền|giấy tờ|mẫu", ("giay_to",)), (r"đơn dự thầu|bảng giá|liên danh|hồ sơ dự thầu|trước khi nộp", ("kiem_hsdt",)))
 _DO = rx(r"^(?:hãy |giúp (?:tôi |mình )?|nhờ (?:bạn )?)?(?:soạn|kiểm|lập|chuẩn bị|điền|viết|làm|tạo|soát|rà|xem lại|lên)\b")
 
@@ -239,7 +276,8 @@ def _vn(day: str) -> str:
 
 
 def _milestone(s: State, start: str) -> str:
-    return next((x["ngay"] for x in plan.steps(s.r) if x["ten"].startswith(start)), "")
+    day, now, close = next((x["ngay"] for x in plan.steps(s.r) if x["ten"].startswith(start)), ""), dt.date.today().isoformat(), str(s.r["goi"]["dong_thau"] or "")
+    return now if day and day < now <= close else day           # mốc chuẩn bị đã qua nhưng gói còn mở: làm ngay hôm nay
 
 
 def wanted(goal: str) -> list[str]:

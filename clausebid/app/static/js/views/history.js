@@ -9,6 +9,12 @@ const TEXT = {
   duyet: (x) => ["Chọn điều cần hỏi", `${x.id}: ${x.gia_tri || "bỏ lựa chọn"}`],
   phan_cong: (x) => ["Giao người phụ trách", x.cho || "chưa giao"],
   nhap_chu: (x) => ["Nhập chữ cho trang ảnh", `${x.tep}, trang ${x.trang}, ${x.so_ky_tu} ký tự`],
+  van_tay: (x) => ["Ghi dấu kết quả", x.dau],
+  tro_ly: (x) => [`Trợ lý, bước ${x.buoc}`, `${x.ket_qua}${x.kiem ? ` Tự kiểm: ${x.kiem}` : ""}`],
+  tro_ly_xong: (x) => ["Trợ lý làm xong một lượt", `${x.so_buoc} bước, ${x.so_viec} việc cần người quyết, ${x.giay} giây`],
+  tu_thu: (x) => ["Tự thử bộ kiểm", `${x.tep}: nêu ra ${x.bat} trên ${x.cai} lỗi cài vào, báo nhầm ${x.bao_nham}`],
+  hoi: (x) => ["Hỏi hồ sơ", x.hoi],
+  sua_doi_hsmt: (x) => ["Nạp bản sửa đổi của chủ đầu tư", `${x.tep_cu} thành ${x.tep_moi}`],
   kiem_hsdt: (x) => ["Kiểm hồ sơ dự thầu", `${x.tep.join(", ")}. ${x.LOI} lỗi, ${x.CAN_XEM} mục cần người xem, ${x.DAT} mục đạt`],
 };
 export default async function ({ id }) {

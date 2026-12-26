@@ -9,12 +9,13 @@ import review from "./review.js";
 import capability from "./capability.js";
 import clarification from "./clarification.js";
 import bid from "./bid.js";
+import panel from "./panel.js";
 import rivals from "./rivals.js";
 import changes from "./changes.js";
 import history from "./history.js";
 
 const TABS = [["", "Tổng quan", summary], ["own", "Đọc nhanh", own], ["ask", "Hỏi hồ sơ", ask], ["changes", "Bản sửa đổi", changes], ["images", "Trang ảnh", images], ["review", "Soát HSMT", review], ["capability", "Bảng đáp ứng", capability],
-  ["rivals", "Đối thủ và giá", rivals], ["clarification", "Đề nghị làm rõ", clarification], ["bid", "Hồ sơ dự thầu", bid], ["history", "Nhật ký", history]];
+  ["rivals", "Đối thủ và giá", rivals], ["clarification", "Đề nghị làm rõ", clarification], ["bid", "Hồ sơ dự thầu", bid], ["panel", "Chấm thử", panel], ["history", "Nhật ký", history]];
 
 export default async function (ctx) {
   const r = await api.report(ctx.id), g = r.goi, cur = TABS.find((t) => t[0] === (ctx.tab || "") && (t[0] !== "changes" || r.sua_doi)) || TABS[0];

@@ -23,6 +23,8 @@ export const T = {
   fit: { NEN_DU: ["Nên dự", "ok", "check"], HOI_TRUOC: ["Hỏi trước", "info", "ask"], CAN_BO_SUNG: ["Cần bổ sung", "warn", "warn"], KHONG_NEN: ["Không nên dự", "bad", "cross"], CHUA_DU_DU_LIEU: ["Chưa đủ dữ liệu", "gray", "dash"] },
   find: { NEN_XEM: ["Nên xem trước", "ok", "check"], DANG_XEM: ["Đáng xem", "info", "info"], IT_KHOP: ["Ít khớp", "gray", "dash"], KHAC_LINH_VUC: ["Khác lĩnh vực", "gray", "dash"] },
   item: { DAT: ["Đạt", "ok", "check"], LOI: ["Lỗi", "bad", "cross"], THIEU: ["Thiếu", "bad", "cross"], CAN_XEM: ["Cần người xem", "warn", "ask"], CHUA_RO: ["Chưa rõ", "gray", "dash"] },
+  round: { DUNG: ["Có điểm bị loại", "bad", "cross"], DE_DUNG: ["Dễ bị dừng", "warn", "warn"], CON_CUU: ["Còn sửa được", "info", "info"], CAN_XEM: ["Cần người xem", "warn", "ask"], CHUA_CHAM: ["Chưa chấm", "gray", "dash"], QUA: ["Không thấy điểm trừ", "ok", "check"] },
+  point: { DUNG: ["Bị loại", "bad", "cross"], DE_DUNG: ["Có thể bị loại", "warn", "warn"], CON_CUU: ["Còn sửa được", "info", "info"], CAN_XEM: ["Cần người xem", "gray", "ask"] },
   quote: { DAT: ["Đạt mức lãi", "ok", "check"], DUOI_SAN: ["Dưới giá sàn", "warn", "warn"], LO: ["Lỗ", "bad", "cross"] },
   law: { IN_FORCE: ["Còn hiệu lực", "ok", "check"], AMENDED: ["Đã sửa đổi", "warn", "warn"], REPLACED: ["Hết hiệu lực", "bad", "cross"], ENACTED_NOT_EFFECTIVE: ["Chưa có hiệu lực", "info", "info"], UNKNOWN: ["Chưa rõ", "gray", "dash"] },
 };

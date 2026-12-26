@@ -20,7 +20,7 @@ from ..core.gate import VERIFIER_VERSION, Gate
 from ..core.llm import Gateway
 from ..core.textvi import nfc
 from ..core.trace import ACTOR, Trace, verify_chain
-from . import agent, ask, bid, checks, compare, draft, extract, feed, find, fit, ingest, laws, market, matrix, plan, rules, template
+from . import agent, ally, ask, bid, checks, compare, draft, extract, feed, find, fit, ingest, laws, market, matrix, mutate, panel, plan, rules, template
 
 NOTICE = {"ten_goi": "Tên gói thầu", "chu_dau_tu": "Chủ đầu tư", "loai": "Lĩnh vực", "gia": "Giá gói thầu",
           "phat_hanh": "Ngày phát hành HSMT", "dong_thau": "Thời điểm đóng thầu", "bao_dam": "Giá trị bảo đảm dự thầu",
@@ -301,6 +301,29 @@ class Service:
     def matrix(self, rid: str) -> list[dict]:
         r = self.get(rid)
         return matrix.build(self.desk(rid).p, r["nang_luc"], self.own(rid), r["hsdt"])
+
+    # ---- chấm thử, đối tác liên danh, tự thử bộ kiểm ----
+    def panel(self, rid: str, company: str = "") -> dict:
+        r = self.get(rid)
+        return panel.grade(r["nang_luc"], r["hsdt"], self.matrix(rid), r["dap_ung"]) | {"doi_tac": self.allies(rid, company), "tu_thu": (r["hsdt"] or {}).get("tu_thu")}
+
+    def allies(self, rid: str, company: str = "") -> dict | None:
+        return ally.suggest(self.awards(), self.desk(rid).p, self.get(rid)["nang_luc"], company)
+
+    def selftest(self, rid: str, company: str = "", write: bool = True) -> dict | None:
+        """Cài lỗi vào bản sao thư bảo lãnh của gói rồi đếm số lỗi bắt được. Thư gốc không bị đụng tới."""
+        with self.busy[rid]:
+            docs = [ingest.load(d["path"]) for d in (self.get(rid)["hsdt"] or {}).get("tai_lieu", []) if Path(d["path"]).is_file()]
+            if not (letter := next((d for d in docs if bid.kind_of(d) == "bao_lanh"), None)):
+                return None
+            got = mutate.run(self.desk(rid).p, letter, self.gate(), docs, company)
+            if got and write:
+                Trace(self.var / "trace" / f"{rid}.jsonl").log("tu_thu", tep=letter.name, sha256=letter.sha256, cai=got["cai"], bat=got["bat"], bao_nham=len(got["bao_nham"]))
+                with self.mutex:
+                    r = self.get(rid)
+                    r["hsdt"]["tu_thu"] = got
+                    self.save(r)
+            return got
 
     def mark(self, rid: str, item: str, xong: bool, ghi_chu: str) -> dict:
         """Đánh dấu một dòng của bảng đáp ứng. Mã dòng tính từ nội dung nên soát lại vẫn giữ được."""

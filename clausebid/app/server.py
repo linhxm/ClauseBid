@@ -21,7 +21,7 @@ from pydantic import BaseModel, Field
 from ..core import vnpt
 from ..core.textvi import nfc
 from ..core.trace import ACTOR
-from ..tender import ask, draft, feed, find, ingest, laws, market, matrix, plan, report, rules
+from ..tender import ally, ask, draft, feed, find, ingest, laws, market, matrix, plan, report, rules
 from ..tender.pipeline import Service, replace_file
 from .auth import COOKIE, HOURS, PERMS, ROLES, AuthError, Users, can
 
@@ -487,6 +487,36 @@ async def own(rid: str):
 async def get_matrix(rid: str):
     r = fetch(rid)
     return {"nhom": matrix.GROUPS, "dong": await guarded(svc.matrix, rid), "da_danh_dau": r.get("dap_ung", {})}
+
+
+@app.get("/api/reports/{rid}/panel")
+async def get_panel(rid: str):
+    fetch(rid)
+    return await guarded(svc.panel, rid, profile()["ten"])
+
+
+@app.post("/api/reports/{rid}/selftest", dependencies=[need("package.write")])
+async def selftest(rid: str):
+    fetch(rid)
+    if not (got := await guarded(svc.selftest, rid, profile()["ten"])):
+        raise HTTPException(422, "Cần một thư bảo lãnh đọc được chữ ở thẻ Hồ sơ dự thầu để thử")
+    return got
+
+
+@app.get("/api/ally/accuracy")
+async def ally_accuracy():
+    return await guarded(ally_score)
+
+
+def ally_score() -> dict:
+    """Kiểm ngược mất vài giây nên chỉ tính lại khi dữ liệu kết quả đổi."""
+    rows = svc.awards()
+    if ALLY.get("so") != len(rows):
+        ALLY.update(so=len(rows), kq=ally.backtest(rows))
+    return ALLY["kq"]
+
+
+ALLY: dict = {}
 
 
 class Mark(BaseModel):

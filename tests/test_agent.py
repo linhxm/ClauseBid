@@ -35,7 +35,7 @@ def steps(o):
 
 def test_whole_package_in_one_go(svc, road):
     o = svc.agent(road, PROF)
-    assert steps(o) == ["an_toan", "thong_tin", "nang_luc", "cau_hoi", "ngan_hang", "giay_to", "lich"] and all(b["dat"] for b in o["buoc"])
+    assert steps(o) == ["an_toan", "thong_tin", "nang_luc", "doi_tac", "cau_hoi", "ngan_hang", "giay_to", "cham_thu", "lich"] and all(b["dat"] for b in o["buoc"])
     assert {x["url"].rsplit("/", 1)[1] for x in o["tep"]} == {"matrix.xlsx", "bank.docx", "04A.docx", "UQ.docx", "plan.ics"}
     assert [v["muc"] for v in o["viec"]] == sorted(v["muc"] for v in o["viec"]) and any(len(v.get("nhan", [])) == 2 for v in o["viec"])
 
@@ -78,7 +78,7 @@ def test_reader_never_writes(svc, road):
 def test_model_may_reorder_but_not_skip_or_invent(svc, road):
     svc.llm = Fake(json.dumps({"ke_hoach": [{"cong_cu": "nop_thau", "vi_sao": "nộp luôn"}, {"cong_cu": "lich", "vi_sao": "Xem hạn trước."}, {"cong_cu": "xoa_goi"}]}))
     o = svc.agent(road, PROF)
-    assert steps(o)[0] == "lich" and o["buoc"][0]["vi_sao"] == "Xem hạn trước." and set(steps(o)) == {"an_toan", "thong_tin", "nang_luc", "cau_hoi", "ngan_hang", "giay_to", "lich"}
+    assert steps(o)[0] == "lich" and o["buoc"][0]["vi_sao"] == "Xem hạn trước." and set(steps(o)) == {"an_toan", "thong_tin", "nang_luc", "doi_tac", "cau_hoi", "ngan_hang", "giay_to", "cham_thu", "lich"}
 
 
 def test_planner_never_sees_document_text(svc):
@@ -93,16 +93,16 @@ def test_planner_never_sees_document_text(svc):
 @pytest.mark.parametrize("answer", ["không phải JSON", '{"ke_hoach": "x"}', '{"khac": 1}', '{"ke_hoach": [1, 2]}'])
 def test_broken_plan_falls_back_to_rules(svc, road, answer):
     svc.llm = Fake(answer)
-    assert len(svc.agent(road, PROF)["buoc"]) == 7
+    assert len(svc.agent(road, PROF)["buoc"]) == 9
 
 
 def test_no_tool_acts_outside_the_machine():
-    assert set(agent.TOOLS) == {"doc_lai", "an_toan", "thong_tin", "nang_luc", "cau_hoi", "kiem_hsdt", "ngan_hang", "giay_to", "lich"}
+    assert set(agent.TOOLS) == {"doc_lai", "an_toan", "thong_tin", "nang_luc", "doi_tac", "cau_hoi", "kiem_hsdt", "tu_thu", "ngan_hang", "giay_to", "cham_thu", "lich"}
     src = Path(agent.__file__).read_text(encoding="utf-8")
     assert not any(x in src for x in (".decide(", ".delete(", ".mark(", "requests", "urllib", "httpx", "smtplib"))
 
 
-@pytest.mark.parametrize("goal,want", [("", 7), ("Soạn thư gửi ngân hàng", {"ngan_hang", "giay_to"}), ("lập lịch giúp mình", {"lich"}), ("chuẩn bị trọn gói", 7), ("Bảo đảm dự thầu bao nhiêu tiền?", {"hoi"})])
+@pytest.mark.parametrize("goal,want", [("", 9), ("Soạn thư gửi ngân hàng", {"ngan_hang", "giay_to"}), ("lập lịch giúp mình", {"lich"}), ("chuẩn bị trọn gói", 9), ("Bảo đảm dự thầu bao nhiêu tiền?", {"hoi"})])
 def test_plain_words_choose_the_work(svc, road, goal, want):
     o = svc.agent(road, PROF, goal)
     assert len(o["buoc"]) == want if isinstance(want, int) else set(steps(o)) == want
