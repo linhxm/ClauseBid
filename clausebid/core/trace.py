@@ -4,10 +4,13 @@ from __future__ import annotations
 import datetime as dt
 import hashlib
 import json
+import threading
 from contextvars import ContextVar
 from pathlib import Path
 
 ACTOR: ContextVar[str] = ContextVar("actor", default="")       # người đang thao tác, do máy chủ đặt theo phiên đăng nhập
+
+_WRITE = threading.Lock()
 
 
 class Trace:
@@ -17,17 +20,31 @@ class Trace:
         self._prev, self._n = "0" * 64, 0
         if self.path:
             self.path.parent.mkdir(parents=True, exist_ok=True)
-            if self.path.is_file():         # chạy lại thì nối tiếp chuỗi cũ, nếu không chuỗi hash sẽ đứt giữa chừng
-                lines = self.path.read_text(encoding="utf-8").splitlines()
-                self._n = len(lines)
-                if lines:
-                    self._prev = hashlib.sha256(lines[-1].encode()).hexdigest()
+
+    def _catch_up(self) -> None:
+        """Nối tiếp dòng cuối đang có trong tệp. Trợ lý và từng công cụ cùng ghi một tệp, nên phải đọc lại ngay trước khi ghi."""
+        if self.path and self.path.is_file() and (size := self.path.stat().st_size):
+            with self.path.open("rb") as f:
+                back = 4096
+                while True:
+                    f.seek(max(0, size - back))
+                    tail = f.read().rstrip(b"\r\n").splitlines()
+                    if len(tail) > 1 or back >= size:
+                        break
+                    back *= 4
+            self._prev, self._n = hashlib.sha256(tail[-1]).hexdigest(), json.loads(tail[-1])["i"] + 1
 
     def log(self, event: str, **data) -> dict:
-        row = {"i": self._n + len(self.rows), "at": dt.datetime.now().isoformat(timespec="milliseconds"),
+        with _WRITE:
+            self._catch_up()
+            return self._log(event, data)
+
+    def _log(self, event: str, data: dict) -> dict:
+        row = {"i": self._n, "at": dt.datetime.now().isoformat(timespec="milliseconds"),
                "event": event, **data, **({"nguoi": who} if (who := ACTOR.get()) else {}), "prev": self._prev}
         line = json.dumps(row, ensure_ascii=False, sort_keys=True, default=str)
         self._prev = hashlib.sha256(line.encode()).hexdigest()
+        self._n += 1
         self.rows.append(row)
         if self.path:
             with self.path.open("a", encoding="utf-8") as f:
