@@ -40,11 +40,12 @@ So nghĩa bằng AI khi chưa có khóa VNPT (không bắt buộc, tải khoản
 4. Thẻ **Hồ sơ dự thầu**: thử các mẫu thư bảo lãnh. Hai mẫu dựng lại vụ thật báo đã nêu: thiếu hai chữ “hoặc không” (Vĩnh Long) và thiếu câu cam kết cuối (Phú Thọ).
 5. Vẫn ở thẻ đó, bấm **Chọn tệp** và tải `data/extra/guarantee-photo.jpg`. Thẻ **Trang ảnh** hiện ra để chép chữ từ ảnh.
 6. Vẫn ở thẻ đó, thử mẫu bảng giá có lỗi, rồi tải thư bảo lãnh soạn sẵn bản Word ở cuối trang.
-7. Thẻ **Đối thủ và giá**: ai từng trúng gói giống thế này, mức giảm thường gặp, dự báo đã đúng bao nhiêu lần. Nhập giá vốn và lãi tối thiểu ở mục **Phương án giá chào** để xem giá sàn và lãi còn lại ở từng mức giảm.
-8. Thẻ **Tổng quan**, nạp bản sửa đổi `data/extra/road-a-revised.pdf`. Thẻ **Bản sửa đổi** chỉ ra từng câu và con số đổi.
-9. **Kế hoạch**: lịch lùi từ ngày đóng thầu, các gói dùng trùng nhân sự hoặc thiết bị.
-10. Với hồ sơ thật: thêm gói từ `data/public/vista-phanmem.pdf` (171 trang), mở **Đọc nhanh** và **Soát HSMT**.
-11. **Văn bản pháp luật**, ô **Có văn bản sửa đổi mới?**: tải `data/extra/amendment-sample.txt` (văn bản giả lập), xem lại rồi lưu. Các luật kiểm dựa vào điều bị sửa sẽ bị khóa, gói đã dùng chúng cần soát lại. Mở khóa từng luật ở **Luật kiểm**. Xong thì bấm **Bỏ văn bản** để trả bảng hiệu lực về như cũ.
+7. Thẻ **Chấm thử**: hồ sơ dừng ở vòng nào trong bốn vòng xét, lỗi nào còn sửa được sau khi đóng thầu, đơn vị có thể hỏi liên danh. Bấm nút thử bộ kiểm để cài lỗi vào bản sao của chính thư bảo lãnh vừa tải và xem bộ kiểm nêu ra bao nhiêu.
+8. Thẻ **Đối thủ và giá**: ai từng trúng gói giống thế này, mức giảm thường gặp, dự báo đã đúng bao nhiêu lần. Nhập giá vốn và lãi tối thiểu ở mục **Phương án giá chào** để xem giá sàn và lãi còn lại ở từng mức giảm.
+9. Thẻ **Tổng quan**, nạp bản sửa đổi `data/extra/road-a-revised.pdf`. Thẻ **Bản sửa đổi** chỉ ra từng câu và con số đổi.
+10. **Kế hoạch**: lịch lùi từ ngày đóng thầu, các gói dùng trùng nhân sự hoặc thiết bị.
+11. Với hồ sơ thật: thêm gói từ `data/public/vista-phanmem.pdf` (171 trang), mở **Đọc nhanh** và **Soát HSMT**.
+12. **Văn bản pháp luật**, ô **Có văn bản sửa đổi mới?**: tải `data/extra/amendment-sample.txt` (văn bản giả lập), xem lại rồi lưu. Các luật kiểm dựa vào điều bị sửa sẽ bị khóa, gói đã dùng chúng cần soát lại. Mở khóa từng luật ở **Luật kiểm**. Xong thì bấm **Bỏ văn bản** để trả bảng hiệu lực về như cũ.
 
 Với hồ sơ thật, điền ngày phát hành và ngày đóng thầu ở thẻ **Tổng quan**; các thông tin này thường không có trong tệp.
 
@@ -64,6 +65,7 @@ Với hồ sơ thật, điền ngày phát hành và ngày đóng thầu ở th�
 | Đối thủ và giá | Nhà thầu có thể gặp, khoảng giảm giá, phương án giá chào theo giá vốn, các gói tương tự kèm link bài báo |
 | Đề nghị làm rõ | Văn bản Word gửi chủ đầu tư |
 | Hồ sơ dự thầu | So từng chữ thư bảo lãnh với mẫu đang có hiệu lực; kiểm đơn, liên danh, bảng giá; soạn thư bảo lãnh, giấy ủy quyền và văn bản đề nghị ngân hàng phát hành lại |
+| Chấm thử | Xét theo bốn vòng của Điều 32 Nghị định 214/2025, gợi ý đơn vị liên danh, thử bộ kiểm trên chính thư bảo lãnh. Vòng kỹ thuật chỉ liệt kê điều kiện để người xem |
 | Kế hoạch | Lịch lùi, trùng nguồn lực giữa các gói, tổ hợp gói nên làm, xuất lịch `.ics` |
 | Thị trường | Thống kê kết quả thầu, thêm bảng kết quả của công ty |
 | Hồ sơ năng lực | Doanh thu, hợp đồng, nhân sự, thiết bị, chứng chỉ |
@@ -120,9 +122,9 @@ Mô hình chỉ đề cử. Kết luận do quy tắc tất định đưa ra. Kh
 
 ## Trợ lý
 
-Vòng làm việc: lập kế hoạch, gọi một trong chín công cụ, tự kiểm, làm lại khi tệp thay đổi, rồi chuyển người. Mã ở `clausebid/tender/agent.py`.
+Vòng làm việc: lập kế hoạch, gọi một trong 12 công cụ, tự kiểm, làm lại khi tệp thay đổi, rồi chuyển người. Mã ở `clausebid/tender/agent.py`.
 
-- Không nộp thầu, không gửi thư, không duyệt, không xóa. Mỗi lượt tối đa 14 bước và 90 giây.
+- Không nộp thầu, không gửi thư, không duyệt, không xóa. Mỗi lượt tối đa 24 bước và 90 giây.
 - Chưa có khóa VNPT thì kế hoạch theo thứ tự định sẵn. Có khóa thì mô hình được đổi thứ tự và nêu lý do, không được thêm công cụ, và không thấy chữ của tài liệu khi lập kế hoạch.
 - Câu trong tài liệu nhằm điều khiển AI bị chặn ở `clausebid/core/shield.py` trước khi gửi mô hình. Thử với `data/extra/hidden-instruction.pdf`.
 
@@ -137,9 +139,10 @@ python -m clausebid.harness --task task.txt --workdir /app --out /app/output --l
 ## Kiểm tra và dựng tài liệu
 
 ```powershell
-.venv\Scripts\python tests\run_all.py       # 377 bài kiểm
+.venv\Scripts\python tests\run_all.py       # 389 bài kiểm
 .venv\Scripts\python bench\eval_real.py     # hồ sơ thật và lỗi thật do báo chỉ ra
 .venv\Scripts\python bench\eval_letter.py   # thư bảo lãnh bị bỏ từng chữ
+.venv\Scripts\python bench\eval_selftest.py # cài lỗi vào 16 thư theo tên gói thật rồi đếm số lỗi nêu ra
 .venv\Scripts\python bench\eval_ai.py       # tìm gói, và vì sao quy tắc cần thêm mô hình ngôn ngữ
 .venv\Scripts\python bench\eval_llm.py       # soát điều khoản có và không có mô hình, cần llama-server chạy tại máy, xem đầu tệp
 .venv\Scripts\python bench\eval_rules.py    # precision và recall trên bộ câu tự soạn
@@ -159,6 +162,10 @@ Kết quả đo ngoại tuyến. Qwen3.5 4B chỉ thay thế tạm cho mô hình
 | 2.284 thư bị bỏ một chữ bất kỳ trong phần cam kết: báo lỗi; chuyển người xem; ghi chú chữ phụ; không báo | 1.740; 376; 156; 12 |
 | Tên bên mời thầu, tên gói, tên nhà thầu của 16 gói thật: bỏ một chữ; sai dấu một chữ | báo lỗi 1.364/1.364; 1.055/1.055 |
 | 112 thư viết khác cách nhưng đủ ý, hoặc ghi đúng tên: báo nhầm | 0 |
+| Tự thử trên 16 thư theo tên gói thật, 1.671 lỗi cài vào: báo lỗi; chuyển người xem; lọt; báo nhầm trên 80 cách viết vô hại | 1.622; 49; 0; 0 |
+| Gợi ý liên danh, kiểm ngược 172 gói: đơn vị được gợi ý trúng tiếp gói đủ cỡ; chọn ngẫu nhiên trong đơn vị từng trúng gói đủ cỡ | 135/853 (15,8%); 7,3% |
+| Cùng phép thử: liên danh thật có thành viên nằm trong gợi ý | 6/113 |
+| Trợ lý trên 7 hồ sơ thật: số bước, số tệp soạn, số việc còn lại, giây | 7 đến 9; 3 đến 5; 2 đến 7; 1 đến 3,5 |
 | Tìm văn bản mới: giấu 5 văn bản đã biết rồi cho tự tìm trong 266 văn bản | thấy 4, đề xuất thừa 0; 1 văn bản cũ hơn khoảng danh sách hiển thị |
 | Bộ câu tự soạn, chỉ quy tắc: cảnh báo đúng; phát hiện vi phạm | 17/17; 17/32 |
 | 32 câu mới (`bench/labels-fresh.yaml`), chỉ quy tắc: phát hiện; nhắc thừa | 0/16; 0/16 |
