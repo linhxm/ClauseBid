@@ -142,7 +142,7 @@ Finally, the checker is tested on the bid bond just uploaded. ClauseBid makes up
 
 ![Partner suggestions](figures/screen-partner.png) ![Self-test](figures/screen-selftest.png)
 
-*Figure 9. Left: two of five suggested firms, from real award results. Right: self-test on a sample bid bond*
+*Figure 9. Left: two of five suggested firms, from real award results, names replaced. Right: self-test on a sample bid bond*
 
 ### 4.3 The role of AI and what is new
 

@@ -142,7 +142,7 @@ Sau cùng, bộ kiểm được thử trên chính thư bảo lãnh vừa tải 
 
 ![Gợi ý đơn vị liên danh](figures/screen-partner.png) ![Tự thử bộ kiểm](figures/screen-selftest.png)
 
-*Hình 9. Trái: hai trong năm đơn vị được gợi ý, lấy từ kết quả thầu thật. Phải: tự thử trên thư bảo lãnh mẫu*
+*Hình 9. Trái: hai trong năm đơn vị được gợi ý, lấy từ kết quả thầu thật, tên đã được thay. Phải: tự thử trên thư bảo lãnh mẫu*
 
 ### 4.3 Vai trò của AI và điểm mới
 
